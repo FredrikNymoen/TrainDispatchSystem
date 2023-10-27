@@ -31,11 +31,11 @@ public class TrainDispatchApp {
       switch (choice){
         case 1-> visualization.getDepartures();
         case 2-> visualization.setDeparture();
-        case 3-> station.setTrack();
-        case 4-> station.setDelay();
-        case 5-> station.searchForTrainByNumber();
-        case 6-> station.searchForTrainByDestination();
-        //case 7-> station.setTime();
+        case 3-> visualization.setTrack();
+        case 4-> visualization.setDelay();
+        case 5-> visualization.searchForTrainByNumber();
+        case 6-> visualization.searchForTrainByDestination();
+        case 7-> visualization.setTime();
         case 8-> visualization.quit();
         default-> visualization.wrongNumber();
       }

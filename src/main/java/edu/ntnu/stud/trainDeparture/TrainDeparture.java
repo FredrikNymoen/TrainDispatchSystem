@@ -3,12 +3,12 @@ package edu.ntnu.stud.trainDeparture;
 import java.time.LocalTime;
 
 public class TrainDeparture {
-  private int track;
-  private String line;
+  private int track; //4
+  private String line; //RE30
   private int trainNumber;
   private String destination;
   private LocalTime departureTime;
-  private String delay;
+  private LocalTime delay;
 
   public TrainDeparture(int track, String line, int trainNumber, String destination,
       LocalTime departureTime) {
@@ -17,7 +17,7 @@ public class TrainDeparture {
     this.trainNumber = trainNumber;
     this.destination = destination;
     this.departureTime = departureTime;
-    this.delay = "00:00";
+    this.delay = LocalTime.parse("00:00");
   }
 
   public int getTrack() {
@@ -60,11 +60,11 @@ public class TrainDeparture {
     this.departureTime = departureTime;
   }
 
-  public String getDelay() {
+  public LocalTime getDelay() {
     return delay;
   }
 
-  public void setDelay(String deplay) {
+  public void setDelay(LocalTime deplay) {
     this.delay = deplay;
   }
 }

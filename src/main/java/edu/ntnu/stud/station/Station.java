@@ -3,13 +3,15 @@ package edu.ntnu.stud.station;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.stream.Collectors;
 
 
 public class Station {
   private LocalTime time=LocalTime.parse("00:00");
 
-  private static HashMap<Integer, TrainDeparture> departures= new HashMap<>();
+  private HashMap<Integer, TrainDeparture> departures= new HashMap<>();
 
   public void setDeparture(int trainNumber,String destination,String line,
       LocalTime departureTime,int track){
@@ -18,17 +20,11 @@ public class Station {
   }
 
   public ArrayList<TrainDeparture> getDepartures() {
-    ArrayList<TrainDeparture> sortedDepartures = new ArrayList<>();
-    int minutesOfTheDay = time.getHour()*60+time.getMinute();
-    int minutesForTheRestOfTheDay = 24*60-minutesOfTheDay;
-    for (int i = minutesOfTheDay;i<minutesForTheRestOfTheDay;i++) {
-      for (TrainDeparture trainDeparture : departures.values()) {
-        int trainDepartureTimeInMinutes= trainDeparture.getDepartureTime().getHour()*60+trainDeparture.getDepartureTime().getMinute();
-        if (trainDepartureTimeInMinutes==i) {
-          sortedDepartures.add(trainDeparture);
-        }
-      }
-    }
+    ArrayList<TrainDeparture> sortedDepartures = departures.values()
+        .stream() //gjør om til stream
+        .filter(traindeparture -> !traindeparture.getDepartureTime().isBefore(time)) //filtrerer ut alle avganger som er før klokken
+        .sorted(Comparator.comparing(TrainDeparture::getDepartureTime)) //sorterer etter avgangstid
+        .collect(Collectors.toCollection(ArrayList::new)); //legger tilbake i en arraylist
 
     return sortedDepartures;
   }
@@ -44,20 +40,28 @@ public class Station {
 
 
 
-  public void setTrack(){
-
+  public void setTrack(int trainNumber,int track){
+    TrainDeparture trainDeparture = departures.get(trainNumber);
+    trainDeparture.setTrack(track);
   }
 
-  public void setDelay(){
 
+  public void setDelay(int trainNumber,LocalTime delay){
+    TrainDeparture trainDeparture = departures.get(trainNumber);
+    trainDeparture.setDelay(delay);
   }
 
-  public void searchForTrainByNumber(){
-
+  public TrainDeparture searchForTrainByNumber(int trainNumber){
+    TrainDeparture trainDeparture = departures.get(trainNumber);
+    return trainDeparture;
   }
 
-  public void searchForTrainByDestination(){
+  public ArrayList<TrainDeparture> searchForTrainByDestination(String destination){
+    ArrayList<TrainDeparture> destinationTrains = departures.values()
+            .stream().filter(traindeparture -> traindeparture.getDestination().equals(destination))
+            .collect(Collectors.toCollection(ArrayList::new));
 
+    return destinationTrains;
   }
 
 }
