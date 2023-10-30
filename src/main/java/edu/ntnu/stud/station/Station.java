@@ -10,9 +10,12 @@ import java.util.stream.Collectors;
 
 public class Station {
   private LocalTime time=LocalTime.parse("00:00");
+  private HashMap<Integer, TrainDeparture> departures;
 
-  private HashMap<Integer, TrainDeparture> departures= new HashMap<>();
-
+  public Station()
+  {
+    departures= new HashMap<>();
+  }
   public void setDeparture(int trainNumber,String destination,String line,
       LocalTime departureTime,int track){
     TrainDeparture trainDeparture = new TrainDeparture(track,line,trainNumber,destination,departureTime);

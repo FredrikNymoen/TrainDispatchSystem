@@ -7,8 +7,14 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Visualization {
-  Scanner inputReader = new Scanner(System.in);
-  Station station = new Station();
+  Scanner inputReader;
+  Station station;
+
+  public Visualization()
+  {
+     inputReader = new Scanner(System.in);
+     station = new Station();
+  }
   String trainOutputPlacement="%-14s | %-4s | %-12s | %-12s | %-5s | %-8s";
 
   public void menu(){

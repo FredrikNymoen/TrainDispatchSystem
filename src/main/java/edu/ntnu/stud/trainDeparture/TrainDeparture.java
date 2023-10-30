@@ -5,7 +5,7 @@ import java.time.LocalTime;
 public class TrainDeparture {
   private int track; //4
   private String line; //RE30
-  private int trainNumber;
+  private int trainNumber; //61,63,
   private String destination;
   private LocalTime departureTime;
   private LocalTime delay;
