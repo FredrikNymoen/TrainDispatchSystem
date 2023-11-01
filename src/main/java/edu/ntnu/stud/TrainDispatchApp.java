@@ -8,10 +8,10 @@ import edu.ntnu.stud.station.Station;
  * This is the main class for the train dispatch application.
  */
 public class TrainDispatchApp {
-  Visualization visualization;
-  Station station;
-  Scanner inputReader;
-  String choice="0";
+  private Visualization visualization;
+  private Station station;
+  private Scanner inputReader;
+  private String choice="0";
 
 
   public void init(){
