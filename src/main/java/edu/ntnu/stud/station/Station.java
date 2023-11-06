@@ -5,11 +5,13 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.stream.Collectors;
 
 
 public class Station {
   private LocalTime time=LocalTime.parse("00:00");
+
   private HashMap<Integer, TrainDeparture> departures;
 
   public Station()
@@ -21,15 +23,15 @@ public class Station {
     TrainDeparture trainDeparture = new TrainDeparture(track,line,trainNumber,destination,departureTime);
     departures.put(trainNumber,trainDeparture);
   }
+  public HashMap<Integer, TrainDeparture> getDepartures() {
+    return departures;
+  }
 
-  public ArrayList<TrainDeparture> getDepartures() {
-    ArrayList<TrainDeparture> sortedDepartures = departures.values()
-        .stream() //gjør om til stream
+  public List<TrainDeparture> getSortedDepartures() {
+    return departures.values().stream() //gjør om til stream
         .filter(traindeparture -> !traindeparture.getDepartureTime().isBefore(time)) //filtrerer ut alle avganger som er før klokken
         .sorted(Comparator.comparing(TrainDeparture::getDepartureTime)) //sorterer etter avgangstid
         .collect(Collectors.toCollection(ArrayList::new)); //legger tilbake i en arraylist
-
-    return sortedDepartures;
   }
 
 

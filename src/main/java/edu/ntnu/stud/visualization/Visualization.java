@@ -2,18 +2,22 @@ package edu.ntnu.stud.visualization;
 
 import edu.ntnu.stud.station.Station;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
+import edu.ntnu.stud.userInputValidator.UserInputValidator;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Visualization {
   Scanner inputReader;
   Station station;
+  UserInputValidator validator;
 
   public Visualization()
   {
      inputReader = new Scanner(System.in);
      station = new Station();
+     validator = new UserInputValidator();
   }
   String trainOutputPlacement="%-14s | %-4s | %-12s | %-12s | %-5s | %-8s";
 
@@ -64,15 +68,20 @@ public class Visualization {
   public void setDeparture(){
     System.out.println();
     System.out.println("Write a train number");
-    int trainNumber = Integer.parseInt(inputReader.nextLine());
+    int trainNumber = validator.readValidTrainNumber("Write a train number",station);
+
     System.out.println("Write a destination");
-    String destination = inputReader.nextLine();
+    String destination = validator.readValidString("Write a destination");
+
     System.out.println("Type a line for the train");
-    String line = inputReader.nextLine();
+    String line = validator.readValidString("Type a line for the train");
+
     System.out.println("What is the departure time?");
     LocalTime departureTime = LocalTime.parse(inputReader.nextLine());
+
     System.out.println("Type a track number");
-    int track = Integer.parseInt(inputReader.nextLine());
+    int track = validator.readValidTrack("Type a track number");
+
 
     station.setDeparture(trainNumber, destination, line, departureTime, track);
     showNewDeparture(trainNumber);
@@ -85,7 +94,7 @@ public class Visualization {
   }
 
   public void getDepartures(){
-    ArrayList<TrainDeparture>sortedDepartures =station.getDepartures();
+    ArrayList<TrainDeparture> sortedDepartures = (ArrayList<TrainDeparture>) station.getSortedDepartures();
     header();
     sortedDepartures.forEach(this::printTrainDeparture);
     pause();
@@ -137,5 +146,8 @@ public class Visualization {
     System.out.println("Goodbye!");
   }
 
+  public void errorMessage(){
+    System.err.println();
+  }
 
 }

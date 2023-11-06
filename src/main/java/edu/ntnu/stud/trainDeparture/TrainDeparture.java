@@ -1,10 +1,14 @@
-package edu.ntnu.stud.trainDeparture;
+/**
+ * TrainDeparture class is resposible for holding information about a train departure.
+ * It holds information about the track, line, train number, destination, departure time and delay.
+ */
 
+package edu.ntnu.stud.trainDeparture;
 import java.time.LocalTime;
 
 public class TrainDeparture {
   private int track; //4
-  private String line; //RE30
+  private String line; //RE30, 999, 340
   private int trainNumber; //61,63,
   private String destination;
   private LocalTime departureTime;
