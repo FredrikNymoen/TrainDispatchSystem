@@ -51,6 +51,7 @@ public class UserInputValidator {
   public int readValidTrainNumber(String test, Station station){
     String testInput = inputReader.nextLine();
     flag = true;
+
     while (flag){
       try {
         int trainNumber = Integer.parseInt(testInput);
@@ -64,7 +65,6 @@ public class UserInputValidator {
       catch (NumberFormatException e){
         //System.out.println(e.getMessage());
         System.out.println(test);
-
         testInput = inputReader.nextLine();
       }
     }

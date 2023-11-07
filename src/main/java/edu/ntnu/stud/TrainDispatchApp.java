@@ -1,6 +1,6 @@
 package edu.ntnu.stud;
 
-import edu.ntnu.stud.visualization.Visualization;
+import edu.ntnu.stud.userInputHandler.UserInputHandler;
 import java.util.Scanner;
 import edu.ntnu.stud.station.Station;
 
@@ -8,32 +8,32 @@ import edu.ntnu.stud.station.Station;
  * This is the main class for the train dispatch application.
  */
 public class TrainDispatchApp {
-  private Visualization visualization;
+  private UserInputHandler userInputHandler;
   private Station station;
   private Scanner inputReader;
   private String choice="0";
 
 
   public void init(){
-    visualization = new Visualization();
+    userInputHandler = new UserInputHandler();
     station = new Station();
     inputReader = new Scanner(System.in);
   }
   public void start(){
     while (!choice.equals("8")){
-      visualization.menu();
+      userInputHandler.menu();
       choice=inputReader.nextLine();
 
       switch (choice){
-        case "1"-> visualization.getDepartures();
-        case "2"-> visualization.setDeparture();
-        case "3"-> visualization.setTrack();
-        case "4"-> visualization.setDelay();
-        case "5"-> visualization.searchForTrainByNumber();
-        case "6"-> visualization.searchForTrainByDestination();
-        case "7"-> visualization.setTime();
-        case "8"-> visualization.quit();
-        default-> visualization.wrongNumber();
+        case "1"-> userInputHandler.getDepartures();
+        case "2"-> userInputHandler.setDeparture();
+        case "3"-> userInputHandler.setTrack();
+        case "4"-> userInputHandler.setDelay();
+        case "5"-> userInputHandler.searchForTrainByNumber();
+        case "6"-> userInputHandler.searchForTrainByDestination();
+        case "7"-> userInputHandler.setTime();
+        case "8"-> userInputHandler.quit();
+        default-> userInputHandler.wrongNumber();
       }
     }
   }
