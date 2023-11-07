@@ -1,5 +1,5 @@
 /**
- * TrainDeparture class is resposible for holding information about a train departure.
+ * TrainDeparture class is responsible for holding information about a train departure.
  * It holds information about the track, line, train number, destination, departure time and delay.
  */
 

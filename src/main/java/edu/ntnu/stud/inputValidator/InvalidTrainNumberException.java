@@ -1,4 +1,4 @@
-package edu.ntnu.stud.userInputValidator;
+package edu.ntnu.stud.inputValidator;
 
 public class InvalidTrainNumberException extends RuntimeException{
   public InvalidTrainNumberException(){

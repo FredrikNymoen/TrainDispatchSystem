@@ -2,8 +2,8 @@ package edu.ntnu.stud.userInputHandler;
 
 import edu.ntnu.stud.station.Station;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
-import edu.ntnu.stud.userInputValidator.UserInputValidator;
-import edu.ntnu.stud.visualization.Visualization;
+import edu.ntnu.stud.inputValidator.InputValidator;
+import edu.ntnu.stud.printer.Printer;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -11,15 +11,15 @@ import java.util.Scanner;
 public class UserInputHandler {
   Scanner inputReader;
   Station station;
-  UserInputValidator validator;
-  Visualization visualization;
+  InputValidator validator;
+  Printer printer;
 
   public UserInputHandler()
   {
      inputReader = new Scanner(System.in);
      station = new Station();
-     validator = new UserInputValidator();
-     visualization = new Visualization();
+     validator = new InputValidator();
+     printer = new Printer();
   }
   String trainOutputPlacement="%-14s | %-4s | %-12s | %-12s | %-5s | %-8s";
 
@@ -70,25 +70,87 @@ public class UserInputHandler {
   public void setDeparture(){
     System.out.println();
 
-    System.out.println("Write a train number");
-    int trainNumber = validator.readValidTrainNumber("Write a train number",station);
-
-    System.out.println("Write a destination");
-    String destination = validator.readValidString("Write a destination");
-
-    System.out.println("Type a line for the train");
-    String line = validator.readValidString("Type a line for the train");
-
-    System.out.println("What is the departure time?");
-    LocalTime departureTime = LocalTime.parse(inputReader.nextLine());
-
-    System.out.println("Type a track number");
-    int track = validator.readValidTrack("Type a track number");
-
+    int trainNumber = askForTrainNumber(true);
+    String destination = askForDestination();
+    String line = askForLine();
+    LocalTime departureTime = askForTime("departure time");
+    int track = askForTrackNumber();
 
     station.setDeparture(trainNumber, destination, line, departureTime, track);
     showNewDeparture(trainNumber);
   }
+
+  public int askForTrainNumber(boolean invalidIfNumberExist){
+    while (true) {
+      System.out.println("Write a train number");
+      String trainNumber = inputReader.nextLine();
+      String returnString = validator.readValidTrainNumber(trainNumber,station,invalidIfNumberExist);
+      if (returnString.equals("valid")){
+        return Integer.parseInt(trainNumber);
+      }
+      else {
+        System.out.println(returnString);
+      }
+    }
+  }
+
+  public String askForDestination(){
+    while (true) {
+      System.out.println("Write a destination");
+      String destination = inputReader.nextLine();
+      String returnString = validator.readValidString(destination);
+      if (returnString.equals("valid")){
+        return destination;
+      }
+      else {
+        System.out.println(returnString);
+      }
+    }
+  }
+
+  public String askForLine(){
+    while (true) {
+      System.out.println("Type a line for the train");
+      String line = inputReader.nextLine();
+      String returnString = validator.readValidString(line);
+      if (returnString.equals("valid")){
+        return line;
+      }
+      else {
+        System.out.println(returnString);
+      }
+    }
+  }
+
+  public LocalTime askForTime(String typeOfTime){
+    while (true) {
+      System.out.println("What is the " + typeOfTime + "?");
+      String time = inputReader.nextLine();
+      String returnString = validator.readValidLocalTime(time);
+      if (returnString.equals("valid")){
+        return LocalTime.parse(time);
+      }
+      else {
+        System.out.println(returnString);
+      }
+    }
+  }
+
+  public int askForTrackNumber(){
+    while (true) {
+      System.out.println("Type a track number");
+      String track = inputReader.nextLine();
+      String returnString = validator.readValidTrack(track);
+      if (returnString.equals("valid")){
+        return Integer.parseInt(track);
+      }
+      else {
+        System.out.println(returnString);
+      }
+    }
+  }
+
+
   public void showNewDeparture(int trainNumber){
     TrainDeparture trainDeparture = station.searchForTrainByNumber(trainNumber);
     header();
@@ -104,32 +166,28 @@ public class UserInputHandler {
   }
 
   public void setTrack(){
-    System.out.println("Type the train number to the train you want to change the track to");
-    int trainNumber = Integer.parseInt(inputReader.nextLine());
+    int trainNumber = askForTrainNumber(false);
     System.out.println("Type the new track number");
-    int track = Integer.parseInt(inputReader.nextLine());
+    int track = askForTrackNumber();
     station.setTrack(trainNumber,track);
   }
 
   public void setDelay(){
     System.out.println("Type the train number to the train you want to delay");
-    int trainNumber = Integer.parseInt(inputReader.nextLine());
-    System.out.println("Type the new delay");
-    LocalTime delay = LocalTime.parse(inputReader.nextLine());
+    int trainNumber = askForTrainNumber(false);
+    LocalTime delay = askForTime("delay");
     station.setDelay(trainNumber,delay);
   }
 
   public void setTime(){
-    System.out.println("Current time is "+station.getTime());
-    System.out.println("Type the new time");
-    LocalTime time = LocalTime.parse(inputReader.nextLine());
+    System.out.println("Current time is " + station.getTime());
+    LocalTime time = askForTime("new time");
     station.setTime(time);
     pause();
   }
 
   public void searchForTrainByNumber(){
-    System.out.println("Type the train number");
-    int trainNumber = Integer.parseInt(inputReader.nextLine());
+    int trainNumber = askForTrainNumber(false);
     TrainDeparture traindeparture = station.searchForTrainByNumber(trainNumber);
     header();
     printTrainDeparture(traindeparture);
@@ -137,8 +195,7 @@ public class UserInputHandler {
   }
 
   public void searchForTrainByDestination(){
-    System.out.println("Type the destination");
-    String destination = inputReader.nextLine();
+    String destination = askForDestination();
     ArrayList<TrainDeparture> destinationTrains=station.searchForTrainByDestination(destination);
     header();
     destinationTrains.forEach(this::printTrainDeparture);
@@ -147,10 +204,6 @@ public class UserInputHandler {
 
   public void quit(){
     System.out.println("Goodbye!");
-  }
-
-  public void errorMessage(){
-    System.err.println();
   }
 
 }

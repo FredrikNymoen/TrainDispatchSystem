@@ -57,16 +57,13 @@ public class Station {
   }
 
   public TrainDeparture searchForTrainByNumber(int trainNumber){
-    TrainDeparture trainDeparture = departures.get(trainNumber);
-    return trainDeparture;
+    return departures.get(trainNumber);
   }
 
   public ArrayList<TrainDeparture> searchForTrainByDestination(String destination){
-    ArrayList<TrainDeparture> destinationTrains = departures.values()
+    return departures.values()
             .stream().filter(traindeparture -> traindeparture.getDestination().equals(destination))
             .collect(Collectors.toCollection(ArrayList::new));
-
-    return destinationTrains;
   }
 
 }
