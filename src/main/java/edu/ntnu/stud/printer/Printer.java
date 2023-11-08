@@ -1,5 +1,6 @@
 package edu.ntnu.stud.printer;
 
+import edu.ntnu.stud.stringUtility.StringUtility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
 
 public class Printer {
@@ -12,14 +13,10 @@ public class Printer {
   }
 
   public void printMenu(){
-    System.out.println("Type 1: Show all the train departures");
-    System.out.println("Type 2: Add a new train departure");
-    System.out.println("Type 3: Set a new track to a train departure");
-    System.out.println("Type 4: Delay a train departure");
-    System.out.println("Type 5: Search for a train departure based on train number");
-    System.out.println("Type 6: Search for a train departure based on destination");
-    System.out.println("Type 7: Update the time");
-    System.out.println("Type 8: Quit the application");
+    for(String option : StringUtility.OPTIONS){
+      System.out.println(option);
+    }
+    emptyPrint();
   }
   public void printWrongNumber(){
     System.out.println("####################");
@@ -33,9 +30,9 @@ public class Printer {
   }
 
   public void printPause(){
-    System.out.println();
+    emptyPrint();
     System.out.println("Please wait...");
-    System.out.println();
+    emptyPrint();
     try{
       Thread.sleep(2000);
     }
@@ -56,6 +53,10 @@ public class Printer {
 
   public void printMessage(String message){
     System.out.println(message);
+  }
+
+  public void printErrorMessage(String message){
+    System.err.println(message);
   }
 
 

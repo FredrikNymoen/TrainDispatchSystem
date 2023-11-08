@@ -1,6 +1,7 @@
 package edu.ntnu.stud.inputValidator;
 
 import edu.ntnu.stud.station.Station;
+import edu.ntnu.stud.stringUtility.StringUtility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
@@ -8,11 +9,6 @@ import java.util.HashMap;
 
 public class InputValidator {
 
-  private final String valid;
-
-  public InputValidator() {
-    valid = "valid";
-  }
 
 
   public String readValidTrack(String track){
@@ -22,7 +18,7 @@ public class InputValidator {
         throw new NumberFormatException("Track number cannot be negative or zero");
       }
       else {
-        return valid;
+        return StringUtility.VALID;
       }
     }
     catch (NumberFormatException e){
@@ -33,7 +29,7 @@ public class InputValidator {
   public String readValidLocalTime(String time) {
     try {
       LocalTime localTime = LocalTime.parse(time);
-      return valid;
+      return StringUtility.VALID;
     } catch (DateTimeParseException | IllegalArgumentException e) {
       return e.getMessage();
     }
@@ -46,7 +42,7 @@ public class InputValidator {
       if (checkIfExist && departures.containsKey(trainNumber)){
         throw new InvalidTrainNumberException();
       } else {
-        return valid;
+        return StringUtility.VALID;
       }
     }
     catch (NumberFormatException e){
@@ -61,7 +57,7 @@ public class InputValidator {
         throw new IllegalArgumentException("Input string cannot be empty");
       }
       else {
-        return valid;
+        return StringUtility.VALID;
       }
     }
     catch (IllegalArgumentException e){

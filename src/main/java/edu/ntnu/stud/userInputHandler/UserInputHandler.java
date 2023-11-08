@@ -1,6 +1,7 @@
 package edu.ntnu.stud.userInputHandler;
 
 import edu.ntnu.stud.station.Station;
+import edu.ntnu.stud.stringUtility.StringUtility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
 import edu.ntnu.stud.inputValidator.InputValidator;
 import edu.ntnu.stud.printer.Printer;
@@ -49,7 +50,6 @@ public class UserInputHandler {
     String destination = askForDestination();
     String line = askForLine();
     LocalTime departureTime = askForTime("departure time");
-    //int track = askForTrackNumber();
 
     station.setDeparture(trainNumber, destination, line, departureTime);
     showNewDeparture(trainNumber);
@@ -60,11 +60,11 @@ public class UserInputHandler {
       printer.printMessage("Write a train number");
       String trainNumber = inputReader.nextLine();
       String returnString = validator.readValidTrainNumber(trainNumber,station,invalidIfNumberExist);
-      if (returnString.equals("valid")){
+      if (returnString.equals(StringUtility.VALID)){
         return Integer.parseInt(trainNumber);
       }
       else {
-        printer.printMessage(returnString);
+        printer.printErrorMessage(returnString);
       }
     }
   }
@@ -74,11 +74,11 @@ public class UserInputHandler {
       printer.printMessage("Write a destination");
       String destination = inputReader.nextLine();
       String returnString = validator.readValidString(destination);
-      if (returnString.equals("valid")){
+      if (returnString.equals(StringUtility.VALID)){
         return destination;
       }
       else {
-        printer.printMessage(returnString);
+        printer.printErrorMessage(returnString);
       }
     }
   }
@@ -88,11 +88,11 @@ public class UserInputHandler {
       printer.printMessage("Type a line for the train");
       String line = inputReader.nextLine();
       String returnString = validator.readValidString(line);
-      if (returnString.equals("valid")){
+      if (returnString.equals(StringUtility.VALID)){
         return line;
       }
       else {
-        printer.printMessage(returnString);
+        printer.printErrorMessage(returnString);
       }
     }
   }
@@ -102,11 +102,11 @@ public class UserInputHandler {
       printer.printMessage("What is the " + typeOfTime + "?");
       String time = inputReader.nextLine();
       String returnString = validator.readValidLocalTime(time);
-      if (returnString.equals("valid")){
+      if (returnString.equals(StringUtility.VALID)){
         return LocalTime.parse(time);
       }
       else {
-        printer.printMessage(returnString);
+        printer.printErrorMessage(returnString);
       }
     }
   }
@@ -116,27 +116,25 @@ public class UserInputHandler {
       printer.printMessage("Type a track number");
       String track = inputReader.nextLine();
       String returnString = validator.readValidTrack(track);
-      if (returnString.equals("valid")){
+      if (returnString.equals(StringUtility.VALID)){
         return Integer.parseInt(track);
       }
       else {
-        printer.printMessage(returnString);
+        printer.printErrorMessage(returnString);
       }
     }
   }
 
 
   public void showNewDeparture(int trainNumber){
-    TrainDeparture trainDeparture = station.searchForTrainByNumber(trainNumber);
     header();
-    printTrainDeparture(trainDeparture);
+    printTrainDeparture(station.searchForTrainByNumber(trainNumber));
     pause();
   }
 
   public void getDepartures(){
-    ArrayList<TrainDeparture> sortedDepartures = (ArrayList<TrainDeparture>) station.getSortedDepartures();
     header();
-    sortedDepartures.forEach(this::printTrainDeparture);
+    ((ArrayList<TrainDeparture>) station.getSortedDepartures()).forEach(this::printTrainDeparture);
     pause();
   }
 
@@ -180,5 +178,4 @@ public class UserInputHandler {
   public void quit(){
     printer.printMessage("Goodbye!");
   }
-
 }
