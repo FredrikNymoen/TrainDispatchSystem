@@ -1,7 +1,7 @@
 package edu.ntnu.stud.userInputHandler;
 
 import edu.ntnu.stud.station.Station;
-import edu.ntnu.stud.stringUtility.StringUtility;
+import edu.ntnu.stud.utility.Utility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
 import edu.ntnu.stud.inputValidator.InputValidator;
 import edu.ntnu.stud.printer.Printer;
@@ -60,11 +60,11 @@ public class UserInputHandler {
       printer.printMessage("Write a train number");
       String trainNumber = inputReader.nextLine();
       String returnString = validator.readValidTrainNumber(trainNumber,station,invalidIfNumberExist);
-      if (returnString.equals(StringUtility.VALID)){
+      if (returnString.equals(Utility.VALID)){
         return Integer.parseInt(trainNumber);
       }
       else {
-        printer.printErrorMessage(returnString);
+        printer.printErrorMessage("train number");
       }
     }
   }
@@ -74,11 +74,11 @@ public class UserInputHandler {
       printer.printMessage("Write a destination");
       String destination = inputReader.nextLine();
       String returnString = validator.readValidString(destination);
-      if (returnString.equals(StringUtility.VALID)){
+      if (returnString.equals(Utility.VALID)){
         return destination;
       }
-      else {
-        printer.printErrorMessage(returnString);
+      else{
+        printer.printErrorMessage("destination");
       }
     }
   }
@@ -88,11 +88,11 @@ public class UserInputHandler {
       printer.printMessage("Type a line for the train");
       String line = inputReader.nextLine();
       String returnString = validator.readValidString(line);
-      if (returnString.equals(StringUtility.VALID)){
+      if (returnString.equals(Utility.VALID)){
         return line;
       }
       else {
-        printer.printErrorMessage(returnString);
+        printer.printErrorMessage("line");
       }
     }
   }
@@ -102,11 +102,11 @@ public class UserInputHandler {
       printer.printMessage("What is the " + typeOfTime + "?");
       String time = inputReader.nextLine();
       String returnString = validator.readValidLocalTime(time);
-      if (returnString.equals(StringUtility.VALID)){
+      if (returnString.equals(Utility.VALID)){
         return LocalTime.parse(time);
       }
       else {
-        printer.printErrorMessage(returnString);
+        printer.printErrorMessage("time");
       }
     }
   }
@@ -116,11 +116,11 @@ public class UserInputHandler {
       printer.printMessage("Type a track number");
       String track = inputReader.nextLine();
       String returnString = validator.readValidTrack(track);
-      if (returnString.equals(StringUtility.VALID)){
+      if (returnString.equals(Utility.VALID)){
         return Integer.parseInt(track);
       }
       else {
-        printer.printErrorMessage(returnString);
+        printer.printErrorMessage("track");
       }
     }
   }

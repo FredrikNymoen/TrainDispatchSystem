@@ -1,6 +1,6 @@
-package edu.ntnu.stud.stringUtility;
+package edu.ntnu.stud.utility;
 
-public class StringUtility {
+public class Utility {
   public static final String SHOW_DEPARTURES = "1";
   public static final String SET_DEPARTURE = "2";
   public static final String SET_TRACK = "3";
@@ -11,6 +11,7 @@ public class StringUtility {
   public static final String QUIT = "8";
 
   public static final String VALID = "valid";
+  public static final String INVALID = "INVALID";
 
   public static final String[] OPTIONS = {
       "Type 1: Show all the train departures",
