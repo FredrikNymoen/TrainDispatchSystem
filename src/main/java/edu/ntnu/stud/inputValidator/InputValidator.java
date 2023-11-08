@@ -55,9 +55,9 @@ public class InputValidator {
   }
 
 
-  public String readValidString(String destination){
+  public String readValidString(String string){
     try {
-      if (destination.trim().isEmpty()){
+      if (string.trim().isEmpty()){
         throw new IllegalArgumentException("Input string cannot be empty");
       }
       else {

@@ -1,5 +1,6 @@
 package edu.ntnu.stud;
 
+import edu.ntnu.stud.stringUtility.StringUtility;
 import edu.ntnu.stud.userInputHandler.UserInputHandler;
 import java.util.Scanner;
 import edu.ntnu.stud.station.Station;
@@ -9,30 +10,28 @@ import edu.ntnu.stud.station.Station;
  */
 public class TrainDispatchApp {
   private UserInputHandler userInputHandler;
-  private Station station;
   private Scanner inputReader;
-  private String choice="0";
+  private String choice="";
 
 
   public void init(){
     userInputHandler = new UserInputHandler();
-    station = new Station();
     inputReader = new Scanner(System.in);
   }
   public void start(){
-    while (!choice.equals("8")){
+    while (!choice.equals(StringUtility.QUIT)){
       userInputHandler.menu();
       choice=inputReader.nextLine();
 
       switch (choice){
-        case "1"-> userInputHandler.getDepartures();
-        case "2"-> userInputHandler.setDeparture();
-        case "3"-> userInputHandler.setTrack();
-        case "4"-> userInputHandler.setDelay();
-        case "5"-> userInputHandler.searchForTrainByNumber();
-        case "6"-> userInputHandler.searchForTrainByDestination();
-        case "7"-> userInputHandler.setTime();
-        case "8"-> userInputHandler.quit();
+        case StringUtility.SHOW_DEPARTURES -> userInputHandler.getDepartures();
+        case StringUtility.SET_DEPARTURE -> userInputHandler.setDeparture();
+        case StringUtility.SET_TRACK ->  userInputHandler.setTrack();
+        case StringUtility.SET_DELAY -> userInputHandler.setDelay();
+        case StringUtility.SEARCH_TRAIN_BY_NUMBER -> userInputHandler.searchForTrainByNumber();
+        case StringUtility.SEARCH_TRAIN_BY_DESTINATION -> userInputHandler.searchForTrainByDestination();
+        case StringUtility.SET_TIME -> userInputHandler.setTime();
+        case StringUtility.QUIT -> userInputHandler.quit();
         default-> userInputHandler.wrongNumber();
       }
     }

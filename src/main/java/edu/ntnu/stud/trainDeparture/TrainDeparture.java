@@ -14,14 +14,14 @@ public class TrainDeparture {
   private LocalTime departureTime;
   private LocalTime delay;
 
-  public TrainDeparture(int track, String line, int trainNumber, String destination,
+  public TrainDeparture(String line, int trainNumber, String destination,
       LocalTime departureTime) {
-    this.track = track;
     this.line = line;
     this.trainNumber = trainNumber;
     this.destination = destination;
     this.departureTime = departureTime;
     this.delay = LocalTime.parse("00:00");
+    this.track = -1;
   }
 
   public int getTrack() {
@@ -68,7 +68,9 @@ public class TrainDeparture {
     return delay;
   }
 
-  public void setDelay(LocalTime deplay) {
-    this.delay = deplay;
+  public void setDelay(LocalTime delay) {
+    this.delay = this.delay.plusHours(delay.getHour()).plusMinutes(delay.getMinute());
+    LocalTime newDepartureTime = departureTime.plusHours(delay.getHour()).plusMinutes(delay.getMinute());
+    setDepartureTime(newDepartureTime);
   }
 }

@@ -19,8 +19,8 @@ public class Station {
     departures= new HashMap<>();
   }
   public void setDeparture(int trainNumber,String destination,String line,
-      LocalTime departureTime,int track){
-    TrainDeparture trainDeparture = new TrainDeparture(track,line,trainNumber,destination,departureTime);
+      LocalTime departureTime){
+    TrainDeparture trainDeparture = new TrainDeparture(line,trainNumber,destination,departureTime);
     departures.put(trainNumber,trainDeparture);
   }
   public HashMap<Integer, TrainDeparture> getDepartures() {
