@@ -28,7 +28,7 @@ public class InputValidator {
 
   public String readValidLocalTime(String time) {
     try {
-      LocalTime localTime = LocalTime.parse(time);
+      LocalTime.parse(time);
       return Utility.VALID;
     } catch (DateTimeParseException | IllegalArgumentException e) {
       return e.getMessage();
@@ -37,7 +37,7 @@ public class InputValidator {
 
   public String readValidTrainNumber(String trainNumber, Station station, boolean checkIfExist){
     try {
-      int trainNumberInt = Integer.parseInt(trainNumber);
+      Integer.parseInt(trainNumber);
       HashMap<Integer, TrainDeparture> departures = station.getDepartures();
       if (checkIfExist && departures.containsKey(trainNumber)){
         throw new InvalidTrainNumberException();

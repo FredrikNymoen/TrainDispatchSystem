@@ -1,5 +1,6 @@
 package edu.ntnu.stud.printer;
 
+import edu.ntnu.stud.utility.TrainDepartureInfo;
 import edu.ntnu.stud.utility.Utility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
 
@@ -55,22 +56,16 @@ public class Printer {
     System.out.println(message);
   }
 
-  public void printErrorMessage(String string){
-    if(string.equals("train number")) {
-      System.err.println("The train number has to be a number");
+  public void printErrorMessage(TrainDepartureInfo trainDepartureInfo){
+    switch (trainDepartureInfo){
+      case TRAIN_NUMBER -> System.err.println("The train number has to be a number");
+      case DESTINATION -> System.err.println("The destination cannot be empty");
+      case LINE -> System.err.println("The line cannot be empty");
+      case TRACK -> System.err.println("The track has to be a number");
+      case TIME -> System.err.println("The time has to be in the format HH:MM");
     }
-    else if (string.equals("destination")){
-      System.err.println("The destination cannot be empty");
-    }
-    else if (string.equals("line")){
-      System.err.println("The line cannot be empty");
-    }
-    else if (string.equals("track")){
-      System.err.println("The track has to be a number");
-    }
-    else if (string.equals("time")){
-      System.err.println("The time has to be in the format HH:MM");
-    }
+
+    emptyPrint();
 
   }
 

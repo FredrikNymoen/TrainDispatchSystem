@@ -1,6 +1,7 @@
 package edu.ntnu.stud.userInputHandler;
 
 import edu.ntnu.stud.station.Station;
+import edu.ntnu.stud.utility.TrainDepartureInfo;
 import edu.ntnu.stud.utility.Utility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
 import edu.ntnu.stud.inputValidator.InputValidator;
@@ -64,7 +65,7 @@ public class UserInputHandler {
         return Integer.parseInt(trainNumber);
       }
       else {
-        printer.printErrorMessage("train number");
+        printer.printErrorMessage(TrainDepartureInfo.TRAIN_NUMBER);
       }
     }
   }
@@ -78,7 +79,7 @@ public class UserInputHandler {
         return destination;
       }
       else{
-        printer.printErrorMessage("destination");
+        printer.printErrorMessage(TrainDepartureInfo.DESTINATION);
       }
     }
   }
@@ -92,7 +93,7 @@ public class UserInputHandler {
         return line;
       }
       else {
-        printer.printErrorMessage("line");
+        printer.printErrorMessage(TrainDepartureInfo.LINE);
       }
     }
   }
@@ -106,7 +107,7 @@ public class UserInputHandler {
         return LocalTime.parse(time);
       }
       else {
-        printer.printErrorMessage("time");
+        printer.printErrorMessage(TrainDepartureInfo.TIME);
       }
     }
   }
@@ -120,7 +121,7 @@ public class UserInputHandler {
         return Integer.parseInt(track);
       }
       else {
-        printer.printErrorMessage("track");
+        printer.printErrorMessage(TrainDepartureInfo.TRACK);
       }
     }
   }
