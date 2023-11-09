@@ -76,7 +76,8 @@ public class UserInputHandler {
       String destination = inputReader.nextLine();
       String returnString = validator.readValidString(destination);
       if (returnString.equals(Utility.VALID)){
-        return destination;
+        return destination.substring(0,1).toUpperCase()
+            + destination.substring(1).toLowerCase();
       }
       else{
         printer.printErrorMessage(TrainDepartureInfo.DESTINATION);
