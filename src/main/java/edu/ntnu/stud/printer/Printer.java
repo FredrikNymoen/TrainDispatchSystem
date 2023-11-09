@@ -3,6 +3,7 @@ package edu.ntnu.stud.printer;
 import edu.ntnu.stud.utility.TrainDepartureInfo;
 import edu.ntnu.stud.utility.Utility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
+import java.time.LocalTime;
 
 public class Printer {
 
@@ -48,8 +49,8 @@ public class Printer {
         traindeparture.getLine(),
         traindeparture.getTrainNumber(),
         traindeparture.getDestination(),
-        traindeparture.getTrack(),
-        traindeparture.getDelay()));
+        (traindeparture.getTrack() == -1 ? "-" : traindeparture.getTrack()),
+        traindeparture.getDelay().equals(LocalTime.parse("00:00")) ? "" : traindeparture.getDelay()));
   }
 
   public void printMessage(String message){
@@ -58,7 +59,8 @@ public class Printer {
 
   public void printErrorMessage(TrainDepartureInfo trainDepartureInfo){
     switch (trainDepartureInfo){
-      case TRAIN_NUMBER -> System.err.println("The train number has to be a number");
+      case TRAIN_NUMBER_NOT_NUMBER -> System.err.println("The train number has to be a number");
+      case TRAIN_NUMBER_NOT_EXIST -> System.err.println("The train number does not exist");
       case DESTINATION -> System.err.println("The destination cannot be empty");
       case LINE -> System.err.println("The line cannot be empty");
       case TRACK -> System.err.println("The track has to be a number");

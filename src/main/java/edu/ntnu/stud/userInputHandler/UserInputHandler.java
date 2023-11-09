@@ -65,7 +65,7 @@ public class UserInputHandler {
         return Integer.parseInt(trainNumber);
       }
       else {
-        printer.printErrorMessage(TrainDepartureInfo.TRAIN_NUMBER);
+        printer.printErrorMessage(TrainDepartureInfo.TRAIN_NUMBER_NOT_NUMBER);
       }
     }
   }
@@ -152,6 +152,7 @@ public class UserInputHandler {
     int trainNumber = askForTrainNumber(false);
     LocalTime delay = askForTime("delay");
     station.setDelay(trainNumber,delay);
+    showNewDeparture(trainNumber);
   }
 
   public void setTime(){
@@ -163,10 +164,19 @@ public class UserInputHandler {
 
   public void searchForTrainByNumber(){
     int trainNumber = askForTrainNumber(false);
-    TrainDeparture traindeparture = station.searchForTrainByNumber(trainNumber);
-    header();
-    printTrainDeparture(traindeparture);
-    pause();
+    if (checkIfTrainNumberExist(trainNumber)){
+      header();
+      printTrainDeparture(station.searchForTrainByNumber(trainNumber));
+      pause();
+    }
+    else {
+      printer.printErrorMessage(TrainDepartureInfo.TRAIN_NUMBER_NOT_EXIST);
+      pause();
+    }
+  }
+
+  public boolean checkIfTrainNumberExist(int trainNumber){
+    return station.getDepartures().containsKey(trainNumber);
   }
 
   public void searchForTrainByDestination(){
