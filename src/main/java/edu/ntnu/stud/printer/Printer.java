@@ -63,7 +63,7 @@ public class Printer {
       case TRAIN_NUMBER_NOT_EXIST -> System.err.println("The train number does not exist");
       case DESTINATION -> System.err.println("The destination cannot be empty");
       case LINE -> System.err.println("The line cannot be empty");
-      case TRACK -> System.err.println("The track has to be a number");
+      case TRACK -> System.err.println("The track has to be a number over 0");
       case TIME -> System.err.println("The time has to be in the format HH:MM");
     }
 

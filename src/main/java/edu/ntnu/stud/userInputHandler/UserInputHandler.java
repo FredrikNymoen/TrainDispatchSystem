@@ -53,7 +53,7 @@ public class UserInputHandler {
     LocalTime departureTime = askForTime("departure time");
 
     station.setDeparture(trainNumber, destination, line, departureTime);
-    showNewDeparture(trainNumber);
+    showDeparture(trainNumber);
   }
 
   public int askForTrainNumber(boolean invalidIfNumberExist){
@@ -128,7 +128,7 @@ public class UserInputHandler {
   }
 
 
-  public void showNewDeparture(int trainNumber){
+  public void showDeparture(int trainNumber){
     header();
     printTrainDeparture(station.searchForTrainByNumber(trainNumber));
     pause();
@@ -142,17 +142,32 @@ public class UserInputHandler {
 
   public void setTrack(){
     int trainNumber = askForTrainNumber(false);
-    printer.printMessage("Type the new track number");
-    int track = askForTrackNumber();
-    station.setTrack(trainNumber,track);
+    if (checkIfTrainNumberExist(trainNumber)){
+      printer.printMessage("Type the new track number");
+      int track = askForTrackNumber();
+      station.setTrack(trainNumber,track);
+      header();
+      printTrainDeparture(station.searchForTrainByNumber(trainNumber));
+      pause();
+    }
+    else {
+      printer.printErrorMessage(TrainDepartureInfo.TRAIN_NUMBER_NOT_EXIST);
+    }
+
   }
 
   public void setDelay(){
     printer.printMessage("Type the train number to the train you want to delay");
     int trainNumber = askForTrainNumber(false);
-    LocalTime delay = askForTime("delay");
-    station.setDelay(trainNumber,delay);
-    showNewDeparture(trainNumber);
+    if (checkIfTrainNumberExist(trainNumber)){
+      LocalTime delay = askForTime("delay");
+      station.setDelay(trainNumber,delay);
+      showDeparture(trainNumber);
+    }
+    else {
+      printer.printErrorMessage(TrainDepartureInfo.TRAIN_NUMBER_NOT_EXIST);
+    }
+
   }
 
   public void setTime(){
@@ -165,13 +180,10 @@ public class UserInputHandler {
   public void searchForTrainByNumber(){
     int trainNumber = askForTrainNumber(false);
     if (checkIfTrainNumberExist(trainNumber)){
-      header();
-      printTrainDeparture(station.searchForTrainByNumber(trainNumber));
-      pause();
+      showDeparture(trainNumber);
     }
     else {
       printer.printErrorMessage(TrainDepartureInfo.TRAIN_NUMBER_NOT_EXIST);
-      pause();
     }
   }
 
@@ -182,9 +194,14 @@ public class UserInputHandler {
   public void searchForTrainByDestination(){
     String destination = askForDestination();
     ArrayList<TrainDeparture> destinationTrains=station.searchForTrainByDestination(destination);
-    header();
-    destinationTrains.forEach(this::printTrainDeparture);
-    pause();
+    if(destinationTrains.isEmpty()){
+      printer.printMessage("No trains to " + destination);
+    }
+    else{
+      header();
+      destinationTrains.forEach(this::printTrainDeparture);
+      pause();
+    }
   }
 
   public void quit(){
