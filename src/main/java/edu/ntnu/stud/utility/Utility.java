@@ -15,12 +15,12 @@ public class Utility {
   public static final String TRAIN_NUMBER_EXISTS = "Train number exists";
 
   public static final String[] OPTIONS = {
-      "Type 1: Show all the train departures",
-      "Type 2: Add a new train departure",
-      "Type 3: Set a new track to a train departure",
+      "Type 1: Show train departures",
+      "Type 2: Add train departure",
+      "Type 3: Set a track to a train departure",
       "Type 4: Delay a train departure",
-      "Type 5: Search for a train departure based on train number",
-      "Type 6: Search for a train departure based on destination",
+      "Type 5: Search for a train departure by train number",
+      "Type 6: Search for a train departure by destination",
       "Type 7: Update the time",
       "Type 8: Quit the application"};
   }

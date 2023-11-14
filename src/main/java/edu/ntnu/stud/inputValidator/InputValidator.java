@@ -12,27 +12,32 @@ public class InputValidator {
 
 
   public String readValidTrack(String track){
+    String response;
     try {
       int trackInt = Integer.parseInt(track);
       if (trackInt<=0){
-        throw new NumberFormatException("Track number cannot be negative or zero");
+        //throw new NumberFormatException("Track number cannot be negative or zero");
+        response = Utility.INVALID;
       }
       else {
-        return Utility.VALID;
+        response = Utility.VALID;
       }
     }
     catch (NumberFormatException e){
-      return Utility.INVALID;
+      response = Utility.INVALID;
     }
+    return response;
   }
 
   public String readValidLocalTime(String time) {
+    String response;
     try {
       LocalTime.parse(time);
-      return Utility.VALID;
+      response = Utility.VALID;
     } catch (DateTimeParseException | IllegalArgumentException e) {
-      return e.getMessage();
+      response = Utility.INVALID;
     }
+    return response;
   }
 
   public String readValidTrainNumber(String trainNumber, Station station, boolean checkIfExist){
@@ -54,21 +59,20 @@ public class InputValidator {
 
 
   public String readValidString(String string){
+    String response;
     try {
       if (string.trim().isEmpty()){
         throw new IllegalArgumentException();
       }
       else {
-        return Utility.VALID;
+        response = Utility.VALID;
       }
     }
     catch (IllegalArgumentException e){
       // logg feil melding e.getMessage()
-      return Utility.INVALID;
+      response = Utility.INVALID;
     }
+    return response;
   }
-
-
-
 
 }

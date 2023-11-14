@@ -15,14 +15,14 @@ public class UserInputHandler {
   private Station station;
   private InputValidator validator;
   private Printer printer;
-  boolean flag = false;
 
   public UserInputHandler()
   {
-     inputReader = new Scanner(System.in);
-     station = new Station();
-     validator = new InputValidator();
-     printer = new Printer();
+    inputReader = new Scanner(System.in);
+    station = new Station();
+    validator = new InputValidator();
+    printer = new Printer();
+    printer.printWelcome();
   }
 
   public void menu(){
@@ -59,9 +59,9 @@ public class UserInputHandler {
 
 
   public int askForTrainNumber(boolean invalidIfNumberExist){
-
+    boolean flag = false;
     String trainNumber = "";
-    while (!flag) {
+    do {
       printer.printMessage("Write a train number");
       trainNumber = inputReader.nextLine();
       String returnString = validator.readValidTrainNumber(trainNumber,station,invalidIfNumberExist);
@@ -72,12 +72,12 @@ public class UserInputHandler {
       } else {
         printer.printErrorMessage(TrainDepartureInfo.TRAIN_NUMBER_NOT_NUMBER);
       }
-    }
-    flag = false;
+    }while (!flag);
     return Integer.parseInt(trainNumber);
   }
 
   public String askForDestination(){
+    boolean flag = false;
     String destination = "";
     do {
       printer.printMessage("Write a destination");
@@ -90,13 +90,12 @@ public class UserInputHandler {
         printer.printErrorMessage(TrainDepartureInfo.DESTINATION);
       }
     } while (!flag);
-
-    flag = false;
     return destination.substring(0,1).toUpperCase()
         + destination.substring(1).toLowerCase();
   }
 
   public String askForLine(){
+    boolean flag = false;
     String line = "";
     do {
       printer.printMessage("Type a line for the train");
@@ -109,11 +108,11 @@ public class UserInputHandler {
         printer.printErrorMessage(TrainDepartureInfo.LINE);
       }
     } while (!flag);
-    flag = false;
     return line;
   }
 
   public LocalTime askForTime(String typeOfTime){
+    boolean flag = false;
     String time = "";
     do {
       printer.printMessage("What is the " + typeOfTime + "?");
@@ -130,6 +129,7 @@ public class UserInputHandler {
   }
 
   public int askForTrackNumber(){
+    boolean flag = false;
     String track = "";
     do {
       printer.printMessage("Type a track number");

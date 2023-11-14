@@ -1,5 +1,6 @@
 package edu.ntnu.stud.printer;
 
+import edu.ntnu.stud.utility.ColorPrint;
 import edu.ntnu.stud.utility.TrainDepartureInfo;
 import edu.ntnu.stud.utility.Utility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
@@ -16,9 +17,13 @@ public class Printer {
 
   public void printMenu(){
     for(String option : Utility.OPTIONS){
-      System.out.println(option);
+      printLightBlueText(option);
     }
     emptyPrint();
+  }
+  public void printWelcome(){
+    printCyanBackgroundText(ColorPrint.ANSI_BOLD + "Welcome to the Train Dispatch System!");
+    printLightBlueText("-----------------------------------------------");
   }
   public void printWrongNumber(){
     System.out.println("####################");
@@ -72,5 +77,11 @@ public class Printer {
 
   }
 
+  public void printLightBlueText(String text){
+    System.out.println(ColorPrint.ANSI_LIGHT_BLUE + text + ColorPrint.ANSI_RESET);
+  }
+  public void printCyanBackgroundText(String text){
+    System.out.println(ColorPrint.ANSI_CYAN_BACKGROUND + text + ColorPrint.ANSI_RESET);
+  }
 
 }
