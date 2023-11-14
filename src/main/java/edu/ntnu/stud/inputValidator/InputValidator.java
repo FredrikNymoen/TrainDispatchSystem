@@ -36,18 +36,20 @@ public class InputValidator {
   }
 
   public String readValidTrainNumber(String trainNumber, Station station, boolean checkIfExist){
+    String response;
     try {
-      Integer.parseInt(trainNumber);
-      HashMap<Integer, TrainDeparture> departures = station.getDepartures();
-      if (checkIfExist && departures.containsKey(trainNumber)){
-        throw new InvalidTrainNumberException();
-      } else {
-        return Utility.VALID;
+      int trainNumberInt = Integer.parseInt(trainNumber);
+      if (checkIfExist && station.getDepartures().containsKey(trainNumberInt)){
+        response=Utility.TRAIN_NUMBER_EXISTS;
+      }
+      else{
+        response=Utility.VALID;
       }
     }
-    catch (NumberFormatException e){
-      return Utility.INVALID;
+    catch(NumberFormatException e){
+      response=Utility.INVALID;
     }
+    return response;
   }
 
 

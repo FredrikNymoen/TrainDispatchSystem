@@ -12,6 +12,7 @@ public class Utility {
 
   public static final String VALID = "valid";
   public static final String INVALID = "INVALID";
+  public static final String TRAIN_NUMBER_EXISTS = "Train number exists";
 
   public static final String[] OPTIONS = {
       "Type 1: Show all the train departures",

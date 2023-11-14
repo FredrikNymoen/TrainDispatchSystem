@@ -61,6 +61,7 @@ public class Printer {
     switch (trainDepartureInfo){
       case TRAIN_NUMBER_NOT_NUMBER -> System.err.println("The train number has to be a number");
       case TRAIN_NUMBER_NOT_EXIST -> System.err.println("The train number does not exist");
+      case TRAIN_NUMBER_ALREADY_EXIST -> System.err.println("The train number already exist");
       case DESTINATION -> System.err.println("The destination cannot be empty");
       case LINE -> System.err.println("The line cannot be empty");
       case TRACK -> System.err.println("The track has to be a number over 0");
