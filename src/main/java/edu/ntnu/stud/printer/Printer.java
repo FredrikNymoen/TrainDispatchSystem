@@ -5,6 +5,7 @@ import edu.ntnu.stud.utility.ColorPrint;
 import edu.ntnu.stud.utility.TrainDepartureInfo;
 import edu.ntnu.stud.utility.Utility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
+import java.awt.Color;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
@@ -55,7 +56,7 @@ public class Printer {
 
   public void printTrainDeparture(TrainDeparture traindeparture){
     printMessage(String.format(trainOutputPlacementWhiteLines,
-        String.format("%s   %s", formatTime(traindeparture,"originalTime"), formatTime(traindeparture,"delayedTime")),
+        formatTime(traindeparture,"originalTime") + "   " + formatTime(traindeparture,"delayedTime") + " ",
         traindeparture.getLine(),
         traindeparture.getTrainNumber(),
         traindeparture.getDestination(),
@@ -63,16 +64,21 @@ public class Printer {
         traindeparture.getDelay().equals(LocalTime.parse("00:00")) ? "" : traindeparture.getDelay()));
   }
   private String formatTime(TrainDeparture trainDeparture,String type) {
+    String response="";
     if (type.equals("originalTime")) {
-      return trainDeparture.getDepartureTime().format(DateTimeFormatter.ofPattern("HH:mm"));
-    } else {
-      if (trainDeparture.getDelay().equals(LocalTime.parse("00:00"))) {
-        return "";
+      if(trainDeparture.getDelay().equals(LocalTime.parse("00:00"))){
+        response = trainDeparture.getDepartureTime().format(DateTimeFormatter.ofPattern("HH:mm"));
       }
       else{
-        return trainDeparture.getNewDepartureTime().format(DateTimeFormatter.ofPattern("HH:mm"));
+        response = ColorPrint.ANSI_STRIKETHROUGH + trainDeparture.getDepartureTime().format(DateTimeFormatter.ofPattern("HH:mm")) + ColorPrint.ANSI_RESET;
+      }
+
+    } else {
+      if (!trainDeparture.getDelay().equals(LocalTime.parse("00:00"))) {
+        response = ColorPrint.ANSI_YELLOW + trainDeparture.getNewDepartureTime().format(DateTimeFormatter.ofPattern("HH:mm")) + ColorPrint.ANSI_RESET;
       }
     }
+    return response;
   }
 
   public void printMessage(String message){
@@ -81,7 +87,7 @@ public class Printer {
 
   public void printErrorMessage(TrainDepartureInfo trainDepartureInfo){
     switch (trainDepartureInfo){
-      case TRAIN_NUMBER_NOT_NUMBER -> System.err.println("The train number has to be a number (lower than ");
+      case TRAIN_NUMBER_NOT_NUMBER -> System.err.println("The train number has to be a number");
       case TRAIN_NUMBER_NOT_EXIST -> System.err.println("The train number does not exist");
       case TRAIN_NUMBER_ALREADY_EXIST -> System.err.println("The train number already exist");
       case DESTINATION -> System.err.println("The destination cannot be empty");
@@ -90,6 +96,7 @@ public class Printer {
       case WRONG_TIME -> System.err.println("The time has to be in the format HH:MM");
       case WRONG_HOUR_OR_MINUTE -> System.err.println("The hour needs to be between 0 and 23 and the minutes needs to be between 0 and 59");
       case TIME_BEFORE_CURRENT_TIME -> System.err.println("The time cannot be before the current time");
+      case DELAY_TOO_LONG -> System.err.println("Train delays must be scheduled before midnight");
     }
 
     emptyPrint();
@@ -103,6 +110,7 @@ public class Printer {
   public void printWhiteText(String text){
     System.out.println(ColorPrint.ANSI_WHITE + text + ColorPrint.ANSI_RESET);
   }
+
 
 
 }

@@ -19,6 +19,8 @@ public class TrainDispatchApp {
 
   }
   public void start(){
+    userInputHandler.makeInitialDepartures();
+
     while (!choice.equals(Utility.QUIT)){
       userInputHandler.menu();
       choice=inputReader.nextLine();

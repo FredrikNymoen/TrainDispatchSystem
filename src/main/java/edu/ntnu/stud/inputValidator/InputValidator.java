@@ -29,24 +29,32 @@ public class InputValidator {
     return response;
   }
 
-  public String readValidLocalTime(String time, Station station) {
+  public String readValidLocalTime(String time, Station station,String typeOfTime) {
     String response="";
     try {
-      if(LocalTime.parse(time).isBefore(station.getTime())){
+      if (LocalTime.parse(time).isBefore(station.getTime()) && !typeOfTime.equals("delay")){
         response = Utility.TIME_BEFORE_CURRENT_TIME;
-      }
-      else{
+      } else {
         response = Utility.VALID;
       }
     } catch (DateTimeParseException e) {
       //logger.log(Level.WARNING, e.getMessage());
-        if (e.getMessage().contains("Text '" + time + "' could not be parsed at")){
-          response = Utility.INVALID;
-        } else{
-          response = Utility.WRONG_HOUR_OR_MINUTE;
-        }
-
+      if (e.getMessage().contains("Text '" + time + "' could not be parsed at")) {
+        response = Utility.INVALID;
+      } else {
+        response = Utility.WRONG_HOUR_OR_MINUTE;
       }
+    }
+    return response;
+  }
+
+  public String readValidDelay(TrainDeparture trainDeparture, LocalTime delay) {
+    String response = Utility.VALID;
+    int totalHours = delay.getHour() + trainDeparture.getLatestTime().getHour();
+    int totalMinutes = delay.getMinute() + trainDeparture.getLatestTime().getMinute();
+    if (totalHours + (totalMinutes/60)>=24) {
+      response = Utility.INVALID;
+    }
     return response;
   }
 

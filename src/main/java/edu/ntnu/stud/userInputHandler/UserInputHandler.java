@@ -119,7 +119,7 @@ public class UserInputHandler {
     do {
       printer.printWhiteText("What is the " + typeOfTime + "?");
       time = inputReader.nextLine();
-      String returnString = validator.readValidLocalTime(time,station);
+      String returnString = validator.readValidLocalTime(time,station,typeOfTime);
       if (returnString.equals(Utility.VALID)){
         flag=true;
       }
@@ -189,17 +189,24 @@ public class UserInputHandler {
   }
 
   public void setDelay(){
-    //getDepartures(false);
-    printer.printWhiteText("Type the train number to the train you want to delay");
+    boolean flag = false;
+    getDepartures(false);
+    printer.printWhiteText(ColorPrint.ANSI_UNDERLINE + "Type the train number to the train you want to delay" + ColorPrint.ANSI_RESET);
     int trainNumber = askForTrainNumber(false);
-    if (checkIfTrainNumberExist(trainNumber)){
-      LocalTime delay = askForTime("delay");
-      station.setDelay(trainNumber,delay);
-      showDeparture(trainNumber);
-    }
-    else {
-      printer.printErrorMessage(TrainDepartureInfo.TRAIN_NUMBER_NOT_EXIST);
-    }
+    do {
+      if (checkIfTrainNumberExist(trainNumber)) {
+        LocalTime delay = askForTime("delay");
+        String response = validator.readValidDelay(station.searchForTrainByNumber(trainNumber),
+            delay);
+        if (response.equals(Utility.VALID)) {
+          station.setDelay(trainNumber, delay);
+          showDeparture(trainNumber);
+          flag = true;
+        } else {
+          printer.printErrorMessage(TrainDepartureInfo.DELAY_TOO_LONG);
+        }
+      }
+    } while(!flag);
 
   }
 
@@ -235,6 +242,14 @@ public class UserInputHandler {
       destinationTrains.forEachRemaining(this::printTrainDeparture);
       pause();
     }
+  }
+
+  public void makeInitialDepartures(){
+    station.setDeparture(61,"Trondheim","RE30",LocalTime.parse("10:00"));
+    station.setDeparture(65, "Oslo", "RE31", LocalTime.parse("11:30"));
+    station.setDeparture(71, "Bergen", "L50", LocalTime.parse("13:45"));
+    station.setDeparture(74, "Stavanger", "L32", LocalTime.parse("15:15"));
+    station.setDeparture(78, "Drammen", "RE33", LocalTime.parse("17:30"));
   }
 
   public void quit(){

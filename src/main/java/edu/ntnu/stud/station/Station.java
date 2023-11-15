@@ -2,12 +2,9 @@ package edu.ntnu.stud.station;
 
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
 import java.time.LocalTime;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
-import java.util.List;
-import java.util.stream.Collectors;
 
 
 public class Station {
@@ -56,22 +53,14 @@ public class Station {
             .toList().iterator();
   }
 
-
-  /*public List<TrainDeparture> getSortedDepartures() {
-    return departures.values().stream() //gjør om til stream
-        .filter(traindeparture -> !traindeparture.getDepartureTime().isBefore(time)) //filtrerer ut alle avganger som er før klokken
-        .sorted(Comparator.comparing(TrainDeparture::getDepartureTime)) //sorterer etter avgangstid
-        .collect(Collectors.toCollection(ArrayList::new)); //legger tilbake i en arraylist
-  }
-
-   */
   public Iterator<TrainDeparture> getSortedDepartures() {
     return departures.values().stream() // Convert to stream
-        .filter(trainDeparture -> !trainDeparture.getDepartureTime().isBefore(time)) // Filter out departures before the specified time
-        .sorted(Comparator.comparing(TrainDeparture::getDepartureTime)) // Sort by departure time
+        .filter(trainDeparture -> !(trainDeparture.getLatestTime()).isBefore(time)) // Filter out departures before the specified time
+        .sorted(Comparator.comparing(TrainDeparture::getDepartureTime)) // Sort by departure time or the delayed time
         .toList() // Collect into a list
         .iterator(); // Obtain iterator from the list
   }
+
 
   public boolean checkIfTrainNumberExist(int trainNumber){
     return departures.containsKey(trainNumber);

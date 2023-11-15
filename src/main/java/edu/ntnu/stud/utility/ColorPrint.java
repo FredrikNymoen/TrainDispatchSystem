@@ -24,6 +24,7 @@ public class ColorPrint {
   public static final String ANSI_WHITE_BACKGROUND = "\u001B[47m";
   public static final String ANSI_BOLD_CYAN = "\u001B[1;96m";
   public static final String ANSI_BOLD_WHITE = "\u001B[1;97m";
+  public static final String ANSI_STRIKETHROUGH = "\u001B[9m";
 
 
   public static final String ANSI_BOLD = "\u001B[1m";
