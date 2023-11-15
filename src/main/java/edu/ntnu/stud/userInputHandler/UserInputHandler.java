@@ -9,6 +9,7 @@ import edu.ntnu.stud.inputValidator.InputValidator;
 import edu.ntnu.stud.printer.Printer;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.Scanner;
 
 public class UserInputHandler {
@@ -118,12 +119,18 @@ public class UserInputHandler {
     do {
       printer.printWhiteText("What is the " + typeOfTime + "?");
       time = inputReader.nextLine();
-      String returnString = validator.readValidLocalTime(time);
+      String returnString = validator.readValidLocalTime(time,station);
       if (returnString.equals(Utility.VALID)){
         flag=true;
       }
+      else if (returnString.equals(Utility.TIME_BEFORE_CURRENT_TIME)){
+        printer.printErrorMessage(TrainDepartureInfo.TIME_BEFORE_CURRENT_TIME);
+      }
+      else if (returnString.equals(Utility.WRONG_HOUR_OR_MINUTE)){
+        printer.printErrorMessage(TrainDepartureInfo.WRONG_HOUR_OR_MINUTE);
+      }
       else {
-        printer.printErrorMessage(TrainDepartureInfo.TIME);
+        printer.printErrorMessage(TrainDepartureInfo.WRONG_TIME);
       }
     } while (!flag);
     return LocalTime.parse(time);
@@ -155,7 +162,7 @@ public class UserInputHandler {
 
   public void getDepartures(boolean pause){
     header();
-    ((ArrayList<TrainDeparture>) station.getSortedDepartures()).forEach(this::printTrainDeparture);
+    station.getSortedDepartures().forEachRemaining(this::printTrainDeparture);
     if(pause){
       pause();
     }
@@ -182,7 +189,7 @@ public class UserInputHandler {
   }
 
   public void setDelay(){
-    getDepartures(false);
+    //getDepartures(false);
     printer.printWhiteText("Type the train number to the train you want to delay");
     int trainNumber = askForTrainNumber(false);
     if (checkIfTrainNumberExist(trainNumber)){
@@ -197,7 +204,7 @@ public class UserInputHandler {
   }
 
   public void setTime(){
-    printer.printWhiteText("Current time is " + station.getTime());
+    printer.printWhiteText(ColorPrint.ANSI_UNDERLINE + "Current time is " + station.getTime() + ColorPrint.ANSI_RESET);
     LocalTime time = askForTime("new time");
     station.setTime(time);
     pause();
@@ -214,18 +221,18 @@ public class UserInputHandler {
   }
 
   public boolean checkIfTrainNumberExist(int trainNumber){
-    return station.getDepartures().containsKey(trainNumber);
+    return station.checkIfTrainNumberExist(trainNumber);
   }
 
   public void searchForTrainByDestination(){
     String destination = askForDestination();
-    ArrayList<TrainDeparture> destinationTrains=station.searchForTrainByDestination(destination);
-    if(destinationTrains.isEmpty()){
+    Iterator<TrainDeparture> destinationTrains=station.searchForTrainByDestination(destination);
+    if(!destinationTrains.hasNext()){
       printer.printWhiteText("No trains to " + destination);
     }
     else{
       header();
-      destinationTrains.forEach(this::printTrainDeparture);
+      destinationTrains.forEachRemaining(this::printTrainDeparture);
       pause();
     }
   }

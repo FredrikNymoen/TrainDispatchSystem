@@ -13,6 +13,7 @@ public class TrainDeparture {
   private String destination;
   private LocalTime departureTime;
   private LocalTime delay;
+  private LocalTime newDepartureTime;
 
   public TrainDeparture(String line, int trainNumber, String destination,
       LocalTime departureTime) {
@@ -70,7 +71,9 @@ public class TrainDeparture {
 
   public void setDelay(LocalTime delay) {
     this.delay = this.delay.plusHours(delay.getHour()).plusMinutes(delay.getMinute());
-    LocalTime newDepartureTime = departureTime.plusHours(delay.getHour()).plusMinutes(delay.getMinute());
-    setDepartureTime(newDepartureTime);
+  }
+
+  public LocalTime getNewDepartureTime(){
+    return this.departureTime.plusHours(this.delay.getHour()).plusMinutes(this.delay.getMinute());
   }
 }

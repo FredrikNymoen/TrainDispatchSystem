@@ -16,6 +16,7 @@ public class TrainDispatchApp {
   public void init(){
     userInputHandler = new UserInputHandler();
     inputReader = new Scanner(System.in);
+
   }
   public void start(){
     while (!choice.equals(Utility.QUIT)){

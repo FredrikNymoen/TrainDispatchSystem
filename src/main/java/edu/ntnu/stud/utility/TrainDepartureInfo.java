@@ -7,5 +7,7 @@ public enum TrainDepartureInfo {
   DESTINATION,
   LINE,
   TRACK,
-  TIME
+  WRONG_TIME,
+  WRONG_HOUR_OR_MINUTE,
+  TIME_BEFORE_CURRENT_TIME
 }

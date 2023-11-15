@@ -12,6 +12,8 @@ public class Utility {
 
   public static final String VALID = "valid";
   public static final String INVALID = "INVALID";
+  public static final String WRONG_HOUR_OR_MINUTE = "The hour needs to be between 0 and 23 and the minutes needs to be between 0 and 59";
+  public static final String TIME_BEFORE_CURRENT_TIME = "The time cannot be before the current time";
   public static final String TRAIN_NUMBER_EXISTS = "Train number exists";
 
   public static final String[] OPTIONS = {

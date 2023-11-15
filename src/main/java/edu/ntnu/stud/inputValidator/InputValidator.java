@@ -5,11 +5,11 @@ import edu.ntnu.stud.utility.Utility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
+import java.util.logging.*;
 import java.util.HashMap;
 
 public class InputValidator {
-
-
+  private static final Logger logger = Logger.getLogger(InputValidator.class.getName());
 
   public String readValidTrack(String track){
     String response;
@@ -29,14 +29,24 @@ public class InputValidator {
     return response;
   }
 
-  public String readValidLocalTime(String time) {
-    String response;
+  public String readValidLocalTime(String time, Station station) {
+    String response="";
     try {
-      LocalTime.parse(time);
-      response = Utility.VALID;
-    } catch (DateTimeParseException | IllegalArgumentException e) {
-      response = Utility.INVALID;
-    }
+      if(LocalTime.parse(time).isBefore(station.getTime())){
+        response = Utility.TIME_BEFORE_CURRENT_TIME;
+      }
+      else{
+        response = Utility.VALID;
+      }
+    } catch (DateTimeParseException e) {
+      //logger.log(Level.WARNING, e.getMessage());
+        if (e.getMessage().contains("Text '" + time + "' could not be parsed at")){
+          response = Utility.INVALID;
+        } else{
+          response = Utility.WRONG_HOUR_OR_MINUTE;
+        }
+
+      }
     return response;
   }
 
@@ -44,8 +54,8 @@ public class InputValidator {
     String response;
     try {
       int trainNumberInt = Integer.parseInt(trainNumber);
-      if (checkIfExist && station.getDepartures().containsKey(trainNumberInt)){
-        response=Utility.TRAIN_NUMBER_EXISTS;
+      if (checkIfExist && station.checkIfTrainNumberExist(trainNumberInt)){
+          response=Utility.TRAIN_NUMBER_EXISTS;
       }
       else{
         response=Utility.VALID;
