@@ -1,6 +1,7 @@
 package edu.ntnu.stud.userInputHandler;
 
 import edu.ntnu.stud.station.Station;
+import edu.ntnu.stud.utility.ColorPrint;
 import edu.ntnu.stud.utility.TrainDepartureInfo;
 import edu.ntnu.stud.utility.Utility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
@@ -62,7 +63,7 @@ public class UserInputHandler {
     boolean flag = false;
     String trainNumber = "";
     do {
-      printer.printMessage("Write a train number");
+      printer.printWhiteText("Write a train number");
       trainNumber = inputReader.nextLine();
       String returnString = validator.readValidTrainNumber(trainNumber,station,invalidIfNumberExist);
       if (returnString.equals(Utility.VALID)){
@@ -80,7 +81,7 @@ public class UserInputHandler {
     boolean flag = false;
     String destination = "";
     do {
-      printer.printMessage("Write a destination");
+      printer.printWhiteText("Write a destination");
       destination = inputReader.nextLine();
       String returnString = validator.readValidString(destination);
       if (returnString.equals(Utility.VALID)){
@@ -98,7 +99,7 @@ public class UserInputHandler {
     boolean flag = false;
     String line = "";
     do {
-      printer.printMessage("Type a line for the train");
+      printer.printWhiteText("Type a line for the train");
       line = inputReader.nextLine();
       String returnString = validator.readValidString(line);
       if (returnString.equals(Utility.VALID)){
@@ -115,7 +116,7 @@ public class UserInputHandler {
     boolean flag = false;
     String time = "";
     do {
-      printer.printMessage("What is the " + typeOfTime + "?");
+      printer.printWhiteText("What is the " + typeOfTime + "?");
       time = inputReader.nextLine();
       String returnString = validator.readValidLocalTime(time);
       if (returnString.equals(Utility.VALID)){
@@ -132,7 +133,7 @@ public class UserInputHandler {
     boolean flag = false;
     String track = "";
     do {
-      printer.printMessage("Type a track number");
+      printer.printWhiteText("Type a track number");
       track = inputReader.nextLine();
       String returnString = validator.readValidTrack(track);
       if (returnString.equals(Utility.VALID)){
@@ -152,16 +153,22 @@ public class UserInputHandler {
     pause();
   }
 
-  public void getDepartures(){
+  public void getDepartures(boolean pause){
     header();
     ((ArrayList<TrainDeparture>) station.getSortedDepartures()).forEach(this::printTrainDeparture);
-    pause();
+    if(pause){
+      pause();
+    }
+    else{
+      printer.emptyPrint();
+    }
   }
 
   public void setTrack(){
+    getDepartures(false);
     int trainNumber = askForTrainNumber(false);
     if (checkIfTrainNumberExist(trainNumber)){
-      printer.printMessage("Type the new track number");
+      printer.printWhiteText(ColorPrint.ANSI_UNDERLINE + "Type the new track number");
       int track = askForTrackNumber();
       station.setTrack(trainNumber,track);
       header();
@@ -175,7 +182,8 @@ public class UserInputHandler {
   }
 
   public void setDelay(){
-    printer.printMessage("Type the train number to the train you want to delay");
+    getDepartures(false);
+    printer.printWhiteText("Type the train number to the train you want to delay");
     int trainNumber = askForTrainNumber(false);
     if (checkIfTrainNumberExist(trainNumber)){
       LocalTime delay = askForTime("delay");
@@ -189,7 +197,7 @@ public class UserInputHandler {
   }
 
   public void setTime(){
-    printer.printMessage("Current time is " + station.getTime());
+    printer.printWhiteText("Current time is " + station.getTime());
     LocalTime time = askForTime("new time");
     station.setTime(time);
     pause();
@@ -213,7 +221,7 @@ public class UserInputHandler {
     String destination = askForDestination();
     ArrayList<TrainDeparture> destinationTrains=station.searchForTrainByDestination(destination);
     if(destinationTrains.isEmpty()){
-      printer.printMessage("No trains to " + destination);
+      printer.printWhiteText("No trains to " + destination);
     }
     else{
       header();
@@ -223,6 +231,6 @@ public class UserInputHandler {
   }
 
   public void quit(){
-    printer.printMessage("Goodbye!");
+    printer.printWhiteText("Goodbye!");
   }
 }

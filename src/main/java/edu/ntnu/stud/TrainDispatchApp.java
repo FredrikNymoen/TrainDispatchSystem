@@ -23,7 +23,7 @@ public class TrainDispatchApp {
       choice=inputReader.nextLine();
 
       switch (choice){
-        case Utility.SHOW_DEPARTURES -> userInputHandler.getDepartures();
+        case Utility.SHOW_DEPARTURES -> userInputHandler.getDepartures(true);
         case Utility.SET_DEPARTURE -> userInputHandler.setDeparture();
         case Utility.SET_TRACK ->  userInputHandler.setTrack();
         case Utility.SET_DELAY -> userInputHandler.setDelay();
@@ -40,8 +40,6 @@ public class TrainDispatchApp {
     TrainDispatchApp trainDispatchApp = new TrainDispatchApp();
     trainDispatchApp.init();
     trainDispatchApp.start();
-
-
   }
 }
 

@@ -8,8 +8,8 @@ import java.time.LocalTime;
 
 public class Printer {
 
-  private String trainOutputPlacement="%-14s | %-4s | %-12s | %-12s | %-5s | %-8s";
-
+  private final String trainOutputPlacement= "%-14s | %-4s | %-12s | %-12s | %-5s | %-8s";
+  private final String trainOutputPlacementWhiteLines= "%-14s" + ColorPrint.ANSI_WHITE + " | " + ColorPrint.ANSI_RESET + "%-4s" + ColorPrint.ANSI_WHITE + " | " + ColorPrint.ANSI_RESET + "%-12s" + ColorPrint.ANSI_WHITE + " | " + ColorPrint.ANSI_RESET + "%-12s" + ColorPrint.ANSI_WHITE + " | " + ColorPrint.ANSI_RESET + "%-5s" + ColorPrint.ANSI_WHITE + " | " + ColorPrint.ANSI_RESET + "%-8s";
 
   public void emptyPrint(){
     System.out.println();
@@ -17,13 +17,15 @@ public class Printer {
 
   public void printMenu(){
     for(String option : Utility.OPTIONS){
-      printLightBlueText(option);
+      printMessage(option);
     }
     emptyPrint();
   }
   public void printWelcome(){
-    printCyanBackgroundText(ColorPrint.ANSI_BOLD + "Welcome to the Train Dispatch System!");
-    printLightBlueText("-----------------------------------------------");
+    printYellowText(ColorPrint.ANSI_BOLD + "Welcome to the Train Dispatch System!");
+    emptyPrint();
+    printYellowText("This is a system for managing train departures at a station.");
+    printYellowText("-----------------------------------------------");
   }
   public void printWrongNumber(){
     System.out.println("####################");
@@ -32,13 +34,13 @@ public class Printer {
 
   public void printHeader(){
     System.out.println();
-    System.out.println(String.format(trainOutputPlacement,
-        "Departure time", "Line", "Train number", "Destination", "Track", "Delay"));
+    printWhiteText(ColorPrint.ANSI_UNDERLINE + String.format(trainOutputPlacement,
+        "Departure time", "Line", "Train number", "Destination", "Track", "Delay") + ColorPrint.ANSI_RESET);
   }
 
   public void printPause(){
     emptyPrint();
-    System.out.println("Please wait...");
+    printWhiteText(ColorPrint.ANSI_BOLD + "Please wait...");
     emptyPrint();
     try{
       Thread.sleep(2000);
@@ -49,7 +51,7 @@ public class Printer {
   }
 
   public void printTrainDeparture(TrainDeparture traindeparture){
-    System.out.println(String.format(trainOutputPlacement,
+    printMessage(String.format(trainOutputPlacementWhiteLines,
         traindeparture.getDepartureTime(),
         traindeparture.getLine(),
         traindeparture.getTrainNumber(),
@@ -78,10 +80,16 @@ public class Printer {
   }
 
   public void printLightBlueText(String text){
-    System.out.println(ColorPrint.ANSI_LIGHT_BLUE + text + ColorPrint.ANSI_RESET);
+    System.out.println(ColorPrint.ANSI_LIGHT_BLUE + text);
   }
-  public void printCyanBackgroundText(String text){
-    System.out.println(ColorPrint.ANSI_CYAN_BACKGROUND + text + ColorPrint.ANSI_RESET);
+
+
+  public void printYellowText(String text){
+    System.out.println(ColorPrint.ANSI_YELLOW + text);
   }
+  public void printWhiteText(String text){
+    System.out.println(ColorPrint.ANSI_WHITE + text + ColorPrint.ANSI_RESET);
+  }
+
 
 }

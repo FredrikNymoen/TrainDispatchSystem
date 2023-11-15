@@ -15,12 +15,12 @@ public class Utility {
   public static final String TRAIN_NUMBER_EXISTS = "Train number exists";
 
   public static final String[] OPTIONS = {
-      "Type 1: Show train departures",
-      "Type 2: Add train departure",
-      "Type 3: Set a track to a train departure",
-      "Type 4: Delay a train departure",
-      "Type 5: Search for a train departure by train number",
-      "Type 6: Search for a train departure by destination",
-      "Type 7: Update the time",
-      "Type 8: Quit the application"};
+      ColorPrint.ANSI_WHITE + "[Type 1]:" + ColorPrint.ANSI_RESET + " Show train departures",
+      ColorPrint.ANSI_WHITE + "[Type 2]:" + ColorPrint.ANSI_RESET + " Add train departure",
+      ColorPrint.ANSI_WHITE + "[Type 3]:" + ColorPrint.ANSI_RESET + " Set Track for Train Departure",
+      ColorPrint.ANSI_WHITE + "[Type 4]:" + ColorPrint.ANSI_RESET + " Delay Train Departure",
+      ColorPrint.ANSI_WHITE + "[Type 5]:" + ColorPrint.ANSI_RESET + " Search by Train Number",
+      ColorPrint.ANSI_WHITE + "[Type 6]:" + ColorPrint.ANSI_RESET + " Search by Destination",
+      ColorPrint.ANSI_WHITE + "[Type 7]:" + ColorPrint.ANSI_RESET + " Update the time",
+      ColorPrint.ANSI_WHITE + "[Type 8]:" + ColorPrint.ANSI_RESET + " Quit Application"};
   }
