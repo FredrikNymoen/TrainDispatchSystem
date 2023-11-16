@@ -19,6 +19,7 @@ public class TrainDispatchApp {
 
   }
   public void start(){
+    userInputHandler.printWelcome();
     userInputHandler.makeInitialDepartures();
 
     while (!choice.equals(Utility.QUIT)){

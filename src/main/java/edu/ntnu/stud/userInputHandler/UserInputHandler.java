@@ -2,13 +2,13 @@ package edu.ntnu.stud.userInputHandler;
 
 import edu.ntnu.stud.station.Station;
 import edu.ntnu.stud.utility.ColorPrint;
-import edu.ntnu.stud.utility.TrainDepartureInfo;
+import edu.ntnu.stud.utility.ValidationResponses;
+import edu.ntnu.stud.utility.TypeOfTime;
 import edu.ntnu.stud.utility.Utility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
 import edu.ntnu.stud.inputValidator.InputValidator;
 import edu.ntnu.stud.printer.Printer;
 import java.time.LocalTime;
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Scanner;
 
@@ -24,12 +24,15 @@ public class UserInputHandler {
     station = new Station();
     validator = new InputValidator();
     printer = new Printer();
-    printer.printWelcome();
   }
 
+  public void printWelcome(){
+    printer.printWelcome();
+  }
   public void menu(){
     printer.printMenu();
   }
+
 
   public void wrongNumber(){
     printer.printWrongNumber();
@@ -51,12 +54,9 @@ public class UserInputHandler {
     printer.emptyPrint();
 
     int trainNumber = askForTrainNumber(true);
-    String destination = askForDestination();
-    String line = askForLine();
-    LocalTime departureTime = askForTime("departure time");
-
-    station.setDeparture(trainNumber, destination, line, departureTime);
+    station.setDeparture(trainNumber, askForDestination(), askForLine(), askForTime(TypeOfTime.DEPARTURE_TIME));
     showDeparture(trainNumber);
+
   }
 
 
@@ -66,15 +66,12 @@ public class UserInputHandler {
     do {
       printer.printWhiteText("Write a train number");
       trainNumber = inputReader.nextLine();
-      String returnString = validator.readValidTrainNumber(trainNumber,station,invalidIfNumberExist);
-      if (returnString.equals(Utility.VALID)){
-        flag = true;
-      } else if (returnString.equals(Utility.TRAIN_NUMBER_EXISTS)) {
-        printer.printErrorMessage(TrainDepartureInfo.TRAIN_NUMBER_ALREADY_EXIST);
-      } else {
-        printer.printErrorMessage(TrainDepartureInfo.TRAIN_NUMBER_NOT_NUMBER);
+      switch (validator.readValidTrainNumber(trainNumber,station,invalidIfNumberExist)) {
+        case VALID -> flag = true;
+        case TRAIN_NUMBER_EXIST -> printer.printErrorMessage(ValidationResponses.TRAIN_NUMBER_EXIST);
+        case TRAIN_NUMBER_NOT_NUMBER -> printer.printErrorMessage(ValidationResponses.TRAIN_NUMBER_NOT_NUMBER);
       }
-    }while (!flag);
+    } while (!flag);
     return Integer.parseInt(trainNumber);
   }
 
@@ -84,12 +81,9 @@ public class UserInputHandler {
     do {
       printer.printWhiteText("Write a destination");
       destination = inputReader.nextLine();
-      String returnString = validator.readValidString(destination);
-      if (returnString.equals(Utility.VALID)){
-        flag=true;
-      }
-      else{
-        printer.printErrorMessage(TrainDepartureInfo.DESTINATION);
+      switch (validator.readValidString(destination,"destination")){
+        case VALID -> flag = true;
+        case EMPTY_DESTINATION -> printer.printErrorMessage(ValidationResponses.EMPTY_DESTINATION);
       }
     } while (!flag);
     return destination.substring(0,1).toUpperCase()
@@ -102,35 +96,25 @@ public class UserInputHandler {
     do {
       printer.printWhiteText("Type a line for the train");
       line = inputReader.nextLine();
-      String returnString = validator.readValidString(line);
-      if (returnString.equals(Utility.VALID)){
-        flag=true;
-      }
-      else {
-        printer.printErrorMessage(TrainDepartureInfo.LINE);
+      switch (validator.readValidString(line,"line")) {
+        case VALID -> flag = true;
+        case EMPTY_LINE -> printer.printErrorMessage(ValidationResponses.EMPTY_LINE);
       }
     } while (!flag);
     return line;
   }
 
-  public LocalTime askForTime(String typeOfTime){
+  public LocalTime askForTime(TypeOfTime typeOfTime){
     boolean flag = false;
     String time = "";
     do {
-      printer.printWhiteText("What is the " + typeOfTime + "?");
+      printer.printWhiteText("What is the " + typeOfTime.getTypeOfTime() + "?");
       time = inputReader.nextLine();
-      String returnString = validator.readValidLocalTime(time,station,typeOfTime);
-      if (returnString.equals(Utility.VALID)){
-        flag=true;
-      }
-      else if (returnString.equals(Utility.TIME_BEFORE_CURRENT_TIME)){
-        printer.printErrorMessage(TrainDepartureInfo.TIME_BEFORE_CURRENT_TIME);
-      }
-      else if (returnString.equals(Utility.WRONG_HOUR_OR_MINUTE)){
-        printer.printErrorMessage(TrainDepartureInfo.WRONG_HOUR_OR_MINUTE);
-      }
-      else {
-        printer.printErrorMessage(TrainDepartureInfo.WRONG_TIME);
+      switch (validator.readValidLocalTime(time, station, typeOfTime)) {
+        case VALID -> flag = true;
+        case TIME_BEFORE_CURRENT_TIME -> printer.printErrorMessage(ValidationResponses.TIME_BEFORE_CURRENT_TIME);
+        case WRONG_HOUR_OR_MINUTE -> printer.printErrorMessage(ValidationResponses.WRONG_HOUR_OR_MINUTE);
+        case WRONG_TIME_FORMAT -> printer.printErrorMessage(ValidationResponses.WRONG_TIME_FORMAT);
       }
     } while (!flag);
     return LocalTime.parse(time);
@@ -142,12 +126,9 @@ public class UserInputHandler {
     do {
       printer.printWhiteText("Type a track number");
       track = inputReader.nextLine();
-      String returnString = validator.readValidTrack(track);
-      if (returnString.equals(Utility.VALID)){
-        flag=true;
-      }
-      else {
-        printer.printErrorMessage(TrainDepartureInfo.TRACK);
+      switch (validator.readValidTrack(track)) {
+        case VALID -> flag = true;
+        case WRONG_TRACK_NUMBER -> printer.printErrorMessage(ValidationResponses.WRONG_TRACK_NUMBER);
       }
     } while (!flag);
     return Integer.parseInt(track);
@@ -183,7 +164,7 @@ public class UserInputHandler {
       pause();
     }
     else {
-      printer.printErrorMessage(TrainDepartureInfo.TRAIN_NUMBER_NOT_EXIST);
+      printer.printErrorMessage(ValidationResponses.TRAIN_NUMBER_NOT_EXIST);
     }
 
   }
@@ -195,16 +176,21 @@ public class UserInputHandler {
     int trainNumber = askForTrainNumber(false);
     do {
       if (checkIfTrainNumberExist(trainNumber)) {
-        LocalTime delay = askForTime("delay");
-        String response = validator.readValidDelay(station.searchForTrainByNumber(trainNumber),
-            delay);
-        if (response.equals(Utility.VALID)) {
-          station.setDelay(trainNumber, delay);
-          showDeparture(trainNumber);
-          flag = true;
-        } else {
-          printer.printErrorMessage(TrainDepartureInfo.DELAY_TOO_LONG);
+        LocalTime delay = askForTime(TypeOfTime.DELAY);
+        switch (validator.readValidDelay(station.searchForTrainByNumber(trainNumber),
+            delay)) {
+          case VALID:
+            station.setDelay(trainNumber, delay);
+            showDeparture(trainNumber);
+            flag = true;
+            break;
+          case DELAY_TOO_LONG:
+            printer.printErrorMessage(ValidationResponses.DELAY_TOO_LONG);
+            break;
         }
+      } else {
+        printer.printErrorMessage(ValidationResponses.TRAIN_NUMBER_NOT_EXIST);
+        flag = true;
       }
     } while(!flag);
 
@@ -212,7 +198,7 @@ public class UserInputHandler {
 
   public void setTime(){
     printer.printWhiteText(ColorPrint.ANSI_UNDERLINE + "Current time is " + station.getTime() + ColorPrint.ANSI_RESET);
-    LocalTime time = askForTime("new time");
+    LocalTime time = askForTime(TypeOfTime.NEW_TIME);
     station.setTime(time);
     pause();
   }
@@ -223,7 +209,7 @@ public class UserInputHandler {
       showDeparture(trainNumber);
     }
     else {
-      printer.printErrorMessage(TrainDepartureInfo.TRAIN_NUMBER_NOT_EXIST);
+      printer.printErrorMessage(ValidationResponses.TRAIN_NUMBER_NOT_EXIST);
     }
   }
 

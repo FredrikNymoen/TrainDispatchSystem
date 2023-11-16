@@ -1,0 +1,23 @@
+package edu.ntnu.stud.utility;
+
+public enum ValidationResponses {
+  VALID(""),
+  TRAIN_NUMBER_NOT_NUMBER("The train number has to be a number"),
+  TRAIN_NUMBER_NOT_EXIST("The train number does not exist"),
+  TRAIN_NUMBER_EXIST("The train number already exist"),
+  EMPTY_DESTINATION("The destination cannot be empty"),
+  EMPTY_LINE("The line cannot be empty"),
+  WRONG_TRACK_NUMBER("The track has to be a number over 0"),
+  WRONG_TIME_FORMAT("The time has to be in the format HH:MM"),
+  WRONG_HOUR_OR_MINUTE("The hour needs to be between 0 and 23 and the minutes needs to be between 0 and 59"),
+  TIME_BEFORE_CURRENT_TIME("The time cannot be before the current time"),
+  DELAY_TOO_LONG("Train delays must be scheduled before midnight");
+
+  private String validationRespons;
+  ValidationResponses(String validationRespons){
+    this.validationRespons = validationRespons;
+  }
+  public String getValidationRespons(){
+    return validationRespons;
+  }
+}

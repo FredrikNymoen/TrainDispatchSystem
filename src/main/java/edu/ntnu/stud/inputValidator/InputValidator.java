@@ -1,94 +1,93 @@
 package edu.ntnu.stud.inputValidator;
 
 import edu.ntnu.stud.station.Station;
+import edu.ntnu.stud.utility.TypeOfTime;
 import edu.ntnu.stud.utility.Utility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
+import edu.ntnu.stud.utility.ValidationResponses;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 import java.util.logging.*;
-import java.util.HashMap;
 
 public class InputValidator {
   private static final Logger logger = Logger.getLogger(InputValidator.class.getName());
 
-  public String readValidTrack(String track){
-    String response;
+  public ValidationResponses readValidTrack(String track){
+    ValidationResponses response;
     try {
       int trackInt = Integer.parseInt(track);
       if (trackInt<=0){
         //throw new NumberFormatException("Track number cannot be negative or zero");
-        response = Utility.INVALID;
+        response = ValidationResponses.WRONG_TRACK_NUMBER;
       }
       else {
-        response = Utility.VALID;
+        response = ValidationResponses.VALID;
       }
     }
     catch (NumberFormatException e){
-      response = Utility.INVALID;
+      response = ValidationResponses.WRONG_TRACK_NUMBER;
     }
     return response;
   }
 
-  public String readValidLocalTime(String time, Station station,String typeOfTime) {
-    String response="";
+  public ValidationResponses readValidLocalTime(String time, Station station, TypeOfTime typeOfTime){
+    ValidationResponses response;
     try {
-      if (LocalTime.parse(time).isBefore(station.getTime()) && !typeOfTime.equals("delay")){
-        response = Utility.TIME_BEFORE_CURRENT_TIME;
+      if (LocalTime.parse(time).isBefore(station.getTime()) && !typeOfTime.equals(TypeOfTime.DELAY)){
+        response = ValidationResponses.TIME_BEFORE_CURRENT_TIME;
       } else {
-        response = Utility.VALID;
+        response = ValidationResponses.VALID;
       }
     } catch (DateTimeParseException e) {
-      //logger.log(Level.WARNING, e.getMessage());
       if (e.getMessage().contains("Text '" + time + "' could not be parsed at")) {
-        response = Utility.INVALID;
+        response = ValidationResponses.WRONG_TIME_FORMAT;
       } else {
-        response = Utility.WRONG_HOUR_OR_MINUTE;
+        response = ValidationResponses.WRONG_HOUR_OR_MINUTE;
       }
     }
     return response;
   }
 
-  public String readValidDelay(TrainDeparture trainDeparture, LocalTime delay) {
-    String response = Utility.VALID;
+  public ValidationResponses readValidDelay(TrainDeparture trainDeparture, LocalTime delay) {
+    ValidationResponses response = ValidationResponses.VALID;
     int totalHours = delay.getHour() + trainDeparture.getLatestTime().getHour();
     int totalMinutes = delay.getMinute() + trainDeparture.getLatestTime().getMinute();
     if (totalHours + (totalMinutes/60)>=24) {
-      response = Utility.INVALID;
+      response = ValidationResponses.DELAY_TOO_LONG;
     }
     return response;
   }
 
-  public String readValidTrainNumber(String trainNumber, Station station, boolean checkIfExist){
-    String response;
+  public ValidationResponses readValidTrainNumber(String trainNumber, Station station, boolean checkIfExist){
+    ValidationResponses response;
     try {
       int trainNumberInt = Integer.parseInt(trainNumber);
       if (checkIfExist && station.checkIfTrainNumberExist(trainNumberInt)){
-          response=Utility.TRAIN_NUMBER_EXISTS;
+          response=ValidationResponses.TRAIN_NUMBER_EXIST;
       }
       else{
-        response=Utility.VALID;
+        response=ValidationResponses.VALID;
       }
     }
     catch(NumberFormatException e){
-      response=Utility.INVALID;
+      response=ValidationResponses.TRAIN_NUMBER_NOT_NUMBER;
     }
     return response;
   }
 
 
-  public String readValidString(String string){
-    String response;
-    try {
-      if (string.trim().isEmpty()){
-        throw new IllegalArgumentException();
+  public ValidationResponses readValidString(String string, String type){
+    ValidationResponses response;
+    if (string.trim().isEmpty()){
+      if (type.equals("line")){
+        response = ValidationResponses.EMPTY_LINE;
       }
-      else {
-        response = Utility.VALID;
+      else{
+        response = ValidationResponses.EMPTY_DESTINATION;
       }
     }
-    catch (IllegalArgumentException e){
-      // logg feil melding e.getMessage()
-      response = Utility.INVALID;
+    else {
+      response = ValidationResponses.VALID;
     }
     return response;
   }

@@ -1,11 +1,9 @@
 package edu.ntnu.stud.printer;
 
-import edu.ntnu.stud.station.Station;
 import edu.ntnu.stud.utility.ColorPrint;
-import edu.ntnu.stud.utility.TrainDepartureInfo;
+import edu.ntnu.stud.utility.ValidationResponses;
 import edu.ntnu.stud.utility.Utility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
-import java.awt.Color;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
@@ -81,29 +79,16 @@ public class Printer {
     return response;
   }
 
+
+
+  public void printErrorMessage(ValidationResponses validationResponses){
+    System.out.println(ColorPrint.ANSI_RED + validationResponses.getValidationRespons() + ColorPrint.ANSI_RESET);
+    emptyPrint();
+  }
+
   public void printMessage(String message){
     System.out.println(message);
   }
-
-  public void printErrorMessage(TrainDepartureInfo trainDepartureInfo){
-    switch (trainDepartureInfo){
-      case TRAIN_NUMBER_NOT_NUMBER -> System.err.println("The train number has to be a number");
-      case TRAIN_NUMBER_NOT_EXIST -> System.err.println("The train number does not exist");
-      case TRAIN_NUMBER_ALREADY_EXIST -> System.err.println("The train number already exist");
-      case DESTINATION -> System.err.println("The destination cannot be empty");
-      case LINE -> System.err.println("The line cannot be empty");
-      case TRACK -> System.err.println("The track has to be a number over 0");
-      case WRONG_TIME -> System.err.println("The time has to be in the format HH:MM");
-      case WRONG_HOUR_OR_MINUTE -> System.err.println("The hour needs to be between 0 and 23 and the minutes needs to be between 0 and 59");
-      case TIME_BEFORE_CURRENT_TIME -> System.err.println("The time cannot be before the current time");
-      case DELAY_TOO_LONG -> System.err.println("Train delays must be scheduled before midnight");
-    }
-
-    emptyPrint();
-
-  }
-
-
   public void printYellowText(String text){
     System.out.println(ColorPrint.ANSI_YELLOW + text);
   }
