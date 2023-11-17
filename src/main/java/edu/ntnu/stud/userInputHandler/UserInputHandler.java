@@ -2,9 +2,9 @@ package edu.ntnu.stud.userInputHandler;
 
 import edu.ntnu.stud.station.Station;
 import edu.ntnu.stud.utility.ColorPrint;
+import edu.ntnu.stud.utility.TrainOptions;
 import edu.ntnu.stud.utility.ValidationResponses;
 import edu.ntnu.stud.utility.TypeOfTime;
-import edu.ntnu.stud.utility.Utility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
 import edu.ntnu.stud.inputValidator.InputValidator;
 import edu.ntnu.stud.printer.Printer;
@@ -153,7 +153,6 @@ public class UserInputHandler {
   }
 
   public void setTrack(){
-    getDepartures(false);
     int trainNumber = askForTrainNumber(false);
     if (checkIfTrainNumberExist(trainNumber)){
       printer.printWhiteText(ColorPrint.ANSI_UNDERLINE + "Type the new track number");
@@ -172,13 +171,12 @@ public class UserInputHandler {
   public void setDelay(){
     boolean flag = false;
     getDepartures(false);
-    printer.printWhiteText(ColorPrint.ANSI_UNDERLINE + "Type the train number to the train you want to delay" + ColorPrint.ANSI_RESET);
+    printer.printWhiteText(ColorPrint.ANSI_UNDERLINE + "Enter the train number for the train you wish to delay. To return to the menu, simply type 'menu'." + ColorPrint.ANSI_RESET);
     int trainNumber = askForTrainNumber(false);
     do {
       if (checkIfTrainNumberExist(trainNumber)) {
         LocalTime delay = askForTime(TypeOfTime.DELAY);
-        switch (validator.readValidDelay(station.searchForTrainByNumber(trainNumber),
-            delay)) {
+        switch (validator.readValidDelay(station.searchForTrainByNumber(trainNumber), delay)) {
           case VALID:
             station.setDelay(trainNumber, delay);
             showDeparture(trainNumber);
@@ -227,6 +225,22 @@ public class UserInputHandler {
       header();
       destinationTrains.forEachRemaining(this::printTrainDeparture);
       pause();
+    }
+  }
+
+
+  public void isEmptyDepartures(TrainOptions function) {
+    if (station.getSortedDepartures().hasNext()) {
+      switch (function) {
+        case GET_DEPARTURES -> getDepartures(true); // "true" means "pause
+        case SET_TRACK -> setTrack();
+        case SET_DELAY -> setDelay();
+        case SEARCH_FOR_TRAIN_BY_NUMBER -> searchForTrainByNumber();
+        case SEARCH_FOR_TRAIN_BY_DESTINATION -> searchForTrainByDestination();
+      }
+    }
+    else {
+      printer.printErrorMessage(ValidationResponses.NO_TRAIN_DEPARTURES);
     }
   }
 

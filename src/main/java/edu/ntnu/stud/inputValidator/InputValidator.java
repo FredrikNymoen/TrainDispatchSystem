@@ -15,9 +15,7 @@ public class InputValidator {
   public ValidationResponses readValidTrack(String track){
     ValidationResponses response;
     try {
-      int trackInt = Integer.parseInt(track);
-      if (trackInt<=0){
-        //throw new NumberFormatException("Track number cannot be negative or zero");
+      if (Integer.parseInt(track)<=0){
         response = ValidationResponses.WRONG_TRACK_NUMBER;
       }
       else {
@@ -56,6 +54,7 @@ public class InputValidator {
       response = ValidationResponses.DELAY_TOO_LONG;
     }
     return response;
+
   }
 
   public ValidationResponses readValidTrainNumber(String trainNumber, Station station, boolean checkIfExist){

@@ -1,5 +1,6 @@
 package edu.ntnu.stud;
 
+import edu.ntnu.stud.utility.TrainOptions;
 import edu.ntnu.stud.utility.Utility;
 import edu.ntnu.stud.userInputHandler.UserInputHandler;
 import java.util.Scanner;
@@ -27,15 +28,24 @@ public class TrainDispatchApp {
       choice=inputReader.nextLine();
 
       switch (choice){
-        case Utility.SHOW_DEPARTURES -> userInputHandler.getDepartures(true);
-        case Utility.SET_DEPARTURE -> userInputHandler.setDeparture();
-        case Utility.SET_TRACK ->  userInputHandler.setTrack();
-        case Utility.SET_DELAY -> userInputHandler.setDelay();
-        case Utility.SEARCH_TRAIN_BY_NUMBER -> userInputHandler.searchForTrainByNumber();
-        case Utility.SEARCH_TRAIN_BY_DESTINATION -> userInputHandler.searchForTrainByDestination();
-        case Utility.SET_TIME -> userInputHandler.setTime();
-        case Utility.QUIT -> userInputHandler.quit();
-        default-> userInputHandler.wrongNumber();
+        case Utility.SHOW_DEPARTURES ->
+            userInputHandler.isEmptyDepartures(TrainOptions.GET_DEPARTURES);
+        case Utility.SET_DEPARTURE ->
+            userInputHandler.setDeparture();
+        case Utility.SET_TRACK ->
+            userInputHandler.isEmptyDepartures(TrainOptions.SET_TRACK);
+        case Utility.SET_DELAY ->
+            userInputHandler.isEmptyDepartures(TrainOptions.SET_DELAY);
+        case Utility.SEARCH_TRAIN_BY_NUMBER ->
+            userInputHandler.isEmptyDepartures(TrainOptions.SEARCH_FOR_TRAIN_BY_NUMBER);
+        case Utility.SEARCH_TRAIN_BY_DESTINATION ->
+            userInputHandler.isEmptyDepartures(TrainOptions.SEARCH_FOR_TRAIN_BY_DESTINATION);
+        case Utility.SET_TIME ->
+            userInputHandler.setTime();
+        case Utility.QUIT ->
+            userInputHandler.quit();
+        default ->
+            userInputHandler.wrongNumber();
       }
     }
   }

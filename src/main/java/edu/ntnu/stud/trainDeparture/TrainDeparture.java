@@ -7,22 +7,19 @@ package edu.ntnu.stud.trainDeparture;
 import java.time.LocalTime;
 
 public class TrainDeparture {
-  private int track; //4
+  private int track = -1; //4
   private String line; //RE30, 999, 340
   private int trainNumber; //61,63,
   private String destination;
   private LocalTime departureTime;
-  private LocalTime delay;
-  //private LocalTime newDepartureTime=LocalTime.parse("00:00");
+  private LocalTime delay = LocalTime.parse("00:00");
 
   public TrainDeparture(String line, int trainNumber, String destination,
       LocalTime departureTime) {
-    this.line = line;
-    this.trainNumber = trainNumber;
-    this.destination = destination;
-    this.departureTime = departureTime;
-    this.delay = LocalTime.parse("00:00");
-    this.track = -1;
+    setLine(line);
+    setTrainNumber(trainNumber);
+    setDestination(destination);
+    setDepartureTime(departureTime);
   }
 
   public int getTrack() {
