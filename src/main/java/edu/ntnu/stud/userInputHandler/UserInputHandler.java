@@ -13,10 +13,11 @@ import java.util.Iterator;
 import java.util.Scanner;
 
 public class UserInputHandler {
-  private Scanner inputReader;
+  private final Scanner inputReader;
+  private final InputValidator validator;
+  private final Printer printer;
   private Station station;
-  private InputValidator validator;
-  private Printer printer;
+
 
   public UserInputHandler()
   {
@@ -56,9 +57,7 @@ public class UserInputHandler {
     int trainNumber = askForTrainNumber(true);
     station.setDeparture(trainNumber, askForDestination(), askForLine(), askForTime(TypeOfTime.DEPARTURE_TIME));
     showDeparture(trainNumber);
-
   }
-
 
   public int askForTrainNumber(boolean invalidIfNumberExist){
     boolean flag = false;
@@ -166,6 +165,15 @@ public class UserInputHandler {
       printer.printErrorMessage(ValidationResponses.TRAIN_NUMBER_NOT_EXIST);
     }
 
+  }
+
+
+  public void checkIfQuitted(){
+    printer.printWhiteText(ColorPrint.ANSI_UNDERLINE + "Do you want to quit? (y/n)" + ColorPrint.ANSI_RESET);
+    String answer = inputReader.nextLine();
+    if (answer.equals("y")){
+      quit();
+    }
   }
 
   public void setDelay(){

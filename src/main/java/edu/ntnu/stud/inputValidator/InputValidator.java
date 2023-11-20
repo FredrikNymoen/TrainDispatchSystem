@@ -10,10 +10,9 @@ import java.time.format.DateTimeParseException;
 import java.util.logging.*;
 
 public class InputValidator {
-  private static final Logger logger = Logger.getLogger(InputValidator.class.getName());
 
   public ValidationResponses readValidTrack(String track){
-    ValidationResponses response;
+    ValidationResponses response = null;
     try {
       if (Integer.parseInt(track)<=0){
         response = ValidationResponses.WRONG_TRACK_NUMBER;
@@ -29,7 +28,7 @@ public class InputValidator {
   }
 
   public ValidationResponses readValidLocalTime(String time, Station station, TypeOfTime typeOfTime){
-    ValidationResponses response;
+    ValidationResponses response = null;
     try {
       if (LocalTime.parse(time).isBefore(station.getTime()) && !typeOfTime.equals(TypeOfTime.DELAY)){
         response = ValidationResponses.TIME_BEFORE_CURRENT_TIME;
@@ -58,7 +57,7 @@ public class InputValidator {
   }
 
   public ValidationResponses readValidTrainNumber(String trainNumber, Station station, boolean checkIfExist){
-    ValidationResponses response;
+    ValidationResponses response = null;
     try {
       int trainNumberInt = Integer.parseInt(trainNumber);
       if (checkIfExist && station.checkIfTrainNumberExist(trainNumberInt)){
@@ -76,7 +75,7 @@ public class InputValidator {
 
 
   public ValidationResponses readValidString(String string, String type){
-    ValidationResponses response;
+    ValidationResponses response = null;
     if (string.trim().isEmpty()){
       if (type.equals("line")){
         response = ValidationResponses.EMPTY_LINE;

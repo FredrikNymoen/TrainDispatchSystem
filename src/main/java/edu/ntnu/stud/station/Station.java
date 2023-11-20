@@ -31,13 +31,10 @@ public class Station {
     this.time = time;
   }
 
-
-
   public void setTrack(int trainNumber,int track){
     TrainDeparture trainDeparture = departures.get(trainNumber);
     trainDeparture.setTrack(track);
   }
-
 
   public void setDelay(int trainNumber,LocalTime delay){
     departures.get(trainNumber).setDelay(delay);
@@ -60,7 +57,6 @@ public class Station {
         .toList() // Collect into a list
         .iterator(); // Obtain iterator from the list
   }
-
 
   public boolean checkIfTrainNumberExist(int trainNumber){
     return departures.containsKey(trainNumber);

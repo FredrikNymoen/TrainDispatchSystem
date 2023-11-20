@@ -70,14 +70,11 @@ public class TrainDeparture {
     this.delay = this.delay.plusHours(delay.getHour()).plusMinutes(delay.getMinute());
   }
 
-  public LocalTime getNewDepartureTime(){
-    return this.departureTime.plusHours(this.delay.getHour()).plusMinutes(this.delay.getMinute());
-  }
-
   public LocalTime getLatestTime() {
-    LocalTime laterTime = getDepartureTime();
-    if (getNewDepartureTime().isAfter(getDepartureTime())) {
-      laterTime=getNewDepartureTime();
+    LocalTime laterTime = departureTime;
+    LocalTime delayedDepartureTime = departureTime.plusHours(delay.getHour()).plusMinutes(delay.getMinute());
+    if (delayedDepartureTime.isAfter(departureTime)) {
+      laterTime=delayedDepartureTime;
     }
     return laterTime;
   }

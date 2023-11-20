@@ -53,32 +53,17 @@ public class Printer {
   }
 
   public void printTrainDeparture(TrainDeparture traindeparture){
+    LocalTime delayedTime = traindeparture.getDepartureTime().plusHours(traindeparture.getDelay().getHour())
+        .plusMinutes(traindeparture.getDelay().getMinute());
     printMessage(String.format(trainOutputPlacementWhiteLines,
-        formatTime(traindeparture,"originalTime") + "   " + formatTime(traindeparture,"delayedTime") + " ",
+        (delayedTime.equals(traindeparture.getDepartureTime()) ? traindeparture.getDepartureTime()
+            : ColorPrint.ANSI_STRIKETHROUGH + traindeparture.getDepartureTime() + ColorPrint.ANSI_RESET + "   " + ColorPrint.ANSI_YELLOW + delayedTime + ColorPrint.ANSI_RESET + " "),
         traindeparture.getLine(),
         traindeparture.getTrainNumber(),
         traindeparture.getDestination(),
         (traindeparture.getTrack() == -1 ? "-" : traindeparture.getTrack()),
         traindeparture.getDelay().equals(LocalTime.parse("00:00")) ? "" : traindeparture.getDelay()));
   }
-  private String formatTime(TrainDeparture trainDeparture,String type) {
-    String response="";
-    if (type.equals("originalTime")) {
-      if(trainDeparture.getDelay().equals(LocalTime.parse("00:00"))){
-        response = trainDeparture.getDepartureTime().format(DateTimeFormatter.ofPattern("HH:mm"));
-      }
-      else{
-        response = ColorPrint.ANSI_STRIKETHROUGH + trainDeparture.getDepartureTime().format(DateTimeFormatter.ofPattern("HH:mm")) + ColorPrint.ANSI_RESET;
-      }
-
-    } else {
-      if (!trainDeparture.getDelay().equals(LocalTime.parse("00:00"))) {
-        response = ColorPrint.ANSI_YELLOW + trainDeparture.getNewDepartureTime().format(DateTimeFormatter.ofPattern("HH:mm")) + ColorPrint.ANSI_RESET;
-      }
-    }
-    return response;
-  }
-
 
 
   public void printErrorMessage(ValidationResponses validationResponses){
