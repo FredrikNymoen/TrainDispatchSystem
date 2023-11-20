@@ -3,7 +3,7 @@ package edu.ntnu.stud.utility;
 public enum ValidationResponses {
   VALID(""),
   NO_TRAIN_DEPARTURES("No trains been added yet"),
-  TRAIN_NUMBER_NOT_NUMBER("The train number has to be a number"),
+  TRAIN_NUMBER_NOT_VALID_NUMBER("The train number has to be a number between 1 and 1000"),
   TRAIN_NUMBER_NOT_EXIST("The train number does not exist"),
   TRAIN_NUMBER_EXIST("The train number already exist"),
   EMPTY_DESTINATION("The destination cannot be empty"),

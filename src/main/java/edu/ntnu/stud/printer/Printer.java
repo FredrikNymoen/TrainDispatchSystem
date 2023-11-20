@@ -18,20 +18,19 @@ public class Printer {
 
   public void printMenu(){
     for(String option : Utility.OPTIONS){
-      printMessage(option);
+      System.out.println(option);
     }
-    emptyPrint();
   }
   public void printWelcome(){
     printYellowText(ColorPrint.ANSI_BOLD + "Welcome to the Train Dispatch System!");
-    emptyPrint();
+    System.out.println();
     printYellowText("This is a system for managing train departures at a station.");
     printYellowText("-----------------------------------------------");
   }
   public void printWrongNumber(){
-    emptyPrint();
+    System.out.println();
     System.out.println("Choose a number between 1 and 8!");
-    emptyPrint();
+    System.out.println();
   }
 
   public void printHeader(){
@@ -41,9 +40,9 @@ public class Printer {
   }
 
   public void printPause(){
-    emptyPrint();
+    System.out.println();
     printWhiteText(ColorPrint.ANSI_BOLD + "Please wait...");
-    emptyPrint();
+    System.out.println();
     try{
       Thread.sleep(2000);
     }
@@ -55,7 +54,7 @@ public class Printer {
   public void printTrainDeparture(TrainDeparture traindeparture){
     LocalTime delayedTime = traindeparture.getDepartureTime().plusHours(traindeparture.getDelay().getHour())
         .plusMinutes(traindeparture.getDelay().getMinute());
-    printMessage(String.format(trainOutputPlacementWhiteLines,
+    System.out.println(String.format(trainOutputPlacementWhiteLines,
         (delayedTime.equals(traindeparture.getDepartureTime()) ? traindeparture.getDepartureTime()
             : ColorPrint.ANSI_STRIKETHROUGH + traindeparture.getDepartureTime() + ColorPrint.ANSI_RESET + "   " + ColorPrint.ANSI_YELLOW + delayedTime + ColorPrint.ANSI_RESET + " "),
         traindeparture.getLine(),
@@ -68,19 +67,49 @@ public class Printer {
 
   public void printErrorMessage(ValidationResponses validationResponses){
     System.out.println(ColorPrint.ANSI_RED + validationResponses.getValidationRespons() + ColorPrint.ANSI_RESET);
-    emptyPrint();
+    System.out.println();
   }
 
-  public void printMessage(String message){
-    System.out.println(message);
-  }
   public void printYellowText(String text){
-    System.out.println(ColorPrint.ANSI_YELLOW + text);
+    System.out.println(ColorPrint.ANSI_YELLOW + text + ColorPrint.ANSI_RESET);
   }
   public void printWhiteText(String text){
     System.out.println(ColorPrint.ANSI_WHITE + text + ColorPrint.ANSI_RESET);
   }
-
+  public void printWriteTrainNumber(){
+    printWhiteText("Write a train number. (Number between 1 and 1000)");
+  }
+  public void printWriteDestination(){
+    printWhiteText("Write a destination");
+  }
+  public void printWriteLine(){
+    printWhiteText("Write a line for the train");
+  }
+  public void printWriteTime(String time){
+    printWhiteText("What is the " + time + "? (On the format HH:MM)");
+  }
+  public void printSetTrack(){
+    printWhiteText(ColorPrint.ANSI_UNDERLINE + "Set a track for the train (number over 0)" + ColorPrint.ANSI_RESET);
+  }
+  public void printWriteTrack(){
+    printWhiteText("Write a track number. (Number over 0)");
+  }
+  public void printSetDelay(){
+    printWhiteText(ColorPrint.ANSI_UNDERLINE + "Add a delay for the train. (On the format HH:MM)" + ColorPrint.ANSI_RESET);
+  }
+  public void printCurrentTime(LocalTime currentTime){
+    printWhiteText(ColorPrint.ANSI_UNDERLINE + "Current time is " + currentTime + ColorPrint.ANSI_RESET);
+  }
+  public void printNoTrainsToDestination(String destination){
+    System.out.println();
+    printWhiteText("No trains to " + destination);
+  }
+  public void printGoodbye(){
+    printWhiteText(ColorPrint.ANSI_BOLD + "Goodbye!" + ColorPrint.ANSI_RESET);
+  }
+  public void printBackToMenuQuestion(){
+    printWhiteText("Do you want to go back to the menu? (y/n)");
+  }
 
 
 }

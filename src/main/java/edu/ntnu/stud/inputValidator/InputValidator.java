@@ -2,23 +2,18 @@ package edu.ntnu.stud.inputValidator;
 
 import edu.ntnu.stud.station.Station;
 import edu.ntnu.stud.utility.TypeOfTime;
-import edu.ntnu.stud.utility.Utility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
 import edu.ntnu.stud.utility.ValidationResponses;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
-import java.util.logging.*;
 
 public class InputValidator {
 
   public ValidationResponses readValidTrack(String track){
-    ValidationResponses response = null;
+    ValidationResponses response = ValidationResponses.VALID;
     try {
       if (Integer.parseInt(track)<=0){
         response = ValidationResponses.WRONG_TRACK_NUMBER;
-      }
-      else {
-        response = ValidationResponses.VALID;
       }
     }
     catch (NumberFormatException e){
@@ -28,12 +23,10 @@ public class InputValidator {
   }
 
   public ValidationResponses readValidLocalTime(String time, Station station, TypeOfTime typeOfTime){
-    ValidationResponses response = null;
+    ValidationResponses response = ValidationResponses.VALID;
     try {
       if (LocalTime.parse(time).isBefore(station.getTime()) && !typeOfTime.equals(TypeOfTime.DELAY)){
         response = ValidationResponses.TIME_BEFORE_CURRENT_TIME;
-      } else {
-        response = ValidationResponses.VALID;
       }
     } catch (DateTimeParseException e) {
       if (e.getMessage().contains("Text '" + time + "' could not be parsed at")) {
@@ -57,25 +50,24 @@ public class InputValidator {
   }
 
   public ValidationResponses readValidTrainNumber(String trainNumber, Station station, boolean checkIfExist){
-    ValidationResponses response = null;
+    ValidationResponses response = ValidationResponses.VALID;
     try {
       int trainNumberInt = Integer.parseInt(trainNumber);
       if (checkIfExist && station.checkIfTrainNumberExist(trainNumberInt)){
           response=ValidationResponses.TRAIN_NUMBER_EXIST;
-      }
-      else{
-        response=ValidationResponses.VALID;
+      } else if(trainNumberInt<1 || trainNumberInt>1000) {
+        response=ValidationResponses.TRAIN_NUMBER_NOT_VALID_NUMBER;
       }
     }
     catch(NumberFormatException e){
-      response=ValidationResponses.TRAIN_NUMBER_NOT_NUMBER;
+      response=ValidationResponses.TRAIN_NUMBER_NOT_VALID_NUMBER;
     }
     return response;
   }
 
 
   public ValidationResponses readValidString(String string, String type){
-    ValidationResponses response = null;
+    ValidationResponses response = ValidationResponses.VALID;
     if (string.trim().isEmpty()){
       if (type.equals("line")){
         response = ValidationResponses.EMPTY_LINE;
@@ -83,9 +75,6 @@ public class InputValidator {
       else{
         response = ValidationResponses.EMPTY_DESTINATION;
       }
-    }
-    else {
-      response = ValidationResponses.VALID;
     }
     return response;
   }
