@@ -1,7 +1,6 @@
 package edu.ntnu.stud.userInputHandler;
 
 import edu.ntnu.stud.station.Station;
-import edu.ntnu.stud.utility.ColorPrint;
 import edu.ntnu.stud.utility.TrainOptions;
 import edu.ntnu.stud.utility.ValidationResponses;
 import edu.ntnu.stud.utility.TypeOfTime;
@@ -39,13 +38,13 @@ public class UserInputHandler {
   }
 
   public void setDeparture(){
+    printer.emptyPrint();
     int trainNumber = askForTrainNumber(true);
     station.setDeparture(trainNumber, askForDestination(), askForLine(), askForTime(TypeOfTime.DEPARTURE_TIME));
     showDeparture(trainNumber);
   }
 
   public int askForTrainNumber(boolean invalidIfNumberExist){
-    printer.emptyPrint();
     boolean flag = false;
     String trainNumber = "";
     do {
@@ -66,9 +65,10 @@ public class UserInputHandler {
     do {
       printer.printWriteDestination();
       destination = inputReader.nextLine();
-      switch (validator.readValidString(destination,"destination")){
+      switch (validator.readValidDestination(destination)){
         case VALID -> flag = true;
         case EMPTY_DESTINATION -> printer.printErrorMessage(ValidationResponses.EMPTY_DESTINATION);
+        case WRONG_DESTINATION -> printer.printErrorMessage(ValidationResponses.WRONG_DESTINATION);
       }
     } while (!flag);
     return destination.substring(0,1).toUpperCase()
@@ -81,9 +81,11 @@ public class UserInputHandler {
     do {
       printer.printWriteLine();
       line = inputReader.nextLine();
-      switch (validator.readValidString(line,"line")) {
+      switch (validator.readValidLine(line)) {
         case VALID -> flag = true;
         case EMPTY_LINE -> printer.printErrorMessage(ValidationResponses.EMPTY_LINE);
+        case TOO_MANY_CHARACTERS_IN_LINE -> printer.printErrorMessage(ValidationResponses.TOO_MANY_CHARACTERS_IN_LINE);
+        case WRONG_LINE -> printer.printErrorMessage(ValidationResponses.WRONG_LINE);
       }
     } while (!flag);
     return line;
@@ -138,6 +140,7 @@ public class UserInputHandler {
   }
 
   public void setTrack(){
+    printer.emptyPrint();
     int trainNumber = askForTrainNumber(false);
     if (checkIfTrainNumberExist(trainNumber)){
       printer.printSetTrack();
@@ -203,6 +206,7 @@ public class UserInputHandler {
   }
 
   public void searchForTrainByNumber(){
+    printer.emptyPrint();
     int trainNumber = askForTrainNumber(false);
     if (checkIfTrainNumberExist(trainNumber)) {
       showDeparture(trainNumber);

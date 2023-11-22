@@ -12,7 +12,7 @@ public class InputValidator {
   public ValidationResponses readValidTrack(String track){
     ValidationResponses response = ValidationResponses.VALID;
     try {
-      if (Integer.parseInt(track)<=0){
+      if (Integer.parseInt(track)<=0 || Integer.parseInt(track)>18){
         response = ValidationResponses.WRONG_TRACK_NUMBER;
       }
     }
@@ -66,15 +66,24 @@ public class InputValidator {
   }
 
 
-  public ValidationResponses readValidString(String string, String type){
+  public ValidationResponses readValidLine(String string){
     ValidationResponses response = ValidationResponses.VALID;
     if (string.trim().isEmpty()){
-      if (type.equals("line")){
-        response = ValidationResponses.EMPTY_LINE;
-      }
-      else{
-        response = ValidationResponses.EMPTY_DESTINATION;
-      }
+      response = ValidationResponses.EMPTY_LINE;
+    } else if (string.length()>4){
+      response = ValidationResponses.TOO_MANY_CHARACTERS_IN_LINE;
+    } else if (!string.matches("[a-zA-Z0-9]+")){
+      response = ValidationResponses.WRONG_LINE;
+    }
+    return response;
+  }
+  
+  public ValidationResponses readValidDestination(String string){
+    ValidationResponses response = ValidationResponses.VALID;
+    if (string.trim().isEmpty()){
+      response = ValidationResponses.EMPTY_DESTINATION;
+    } else if (!string.matches("[a-zA-Z]+")) {
+      response = ValidationResponses.WRONG_DESTINATION;
     }
     return response;
   }

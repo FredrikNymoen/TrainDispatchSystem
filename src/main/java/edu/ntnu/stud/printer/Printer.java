@@ -89,13 +89,13 @@ public class Printer {
     printWhiteText("What is the " + time + "? (On the format HH:MM)");
   }
   public void printSetTrack(){
-    printWhiteText(ColorPrint.ANSI_UNDERLINE + "Set a track for the train (number over 0)" + ColorPrint.ANSI_RESET);
+    printWhiteText(ColorPrint.ANSI_UNDERLINE + "Set a track for the train" + ColorPrint.ANSI_RESET);
   }
   public void printWriteTrack(){
     printWhiteText("Write a track number. (Number over 0)");
   }
   public void printSetDelay(){
-    printWhiteText(ColorPrint.ANSI_UNDERLINE + "Add a delay for the train. (On the format HH:MM)" + ColorPrint.ANSI_RESET);
+    printWhiteText(ColorPrint.ANSI_UNDERLINE + "Add a delay for the train" + ColorPrint.ANSI_RESET);
   }
   public void printCurrentTime(LocalTime currentTime){
     printWhiteText(ColorPrint.ANSI_UNDERLINE + "Current time is " + currentTime + ColorPrint.ANSI_RESET);
