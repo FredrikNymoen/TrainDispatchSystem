@@ -4,6 +4,7 @@ import edu.ntnu.stud.utility.ColorPrint;
 import edu.ntnu.stud.utility.ValidationResponses;
 import edu.ntnu.stud.utility.Utility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
+import java.awt.Color;
 import java.time.LocalTime;
 import java.util.concurrent.CompletableFuture;
 
@@ -17,17 +18,28 @@ public class Printer {
     System.out.println();
   }
 
+  public void printSeparator(){
+    System.out.println();
+    System.out.println("----------------------------------------------------------------------");
+    System.out.println();
+  }
+
   public void printMenu(LocalTime currentTime){
-    System.out.println("Current time is " + currentTime);
+    System.out.println("Current time: " + ColorPrint.ANSI_WHITE + ColorPrint.ANSI_BLACK_BACKGROUND + currentTime + ColorPrint.ANSI_RESET);
     for(String option : Utility.OPTIONS){
       System.out.println(option);
     }
+    printArrow();
   }
+
+  public void printArrow(){
+    System.out.print("➜: ");
+  }
+
   public void printWelcome(){
     printYellowText(ColorPrint.ANSI_BOLD + "Welcome to the Train Dispatch System!");
     System.out.println();
     printYellowText("This is a system for managing train departures at a station.");
-    printYellowText(ColorPrint.ANSI_BOLD + "Current time is 00:00" + ColorPrint.ANSI_RESET);
     printYellowText("-----------------------------------------------");
   }
   public void printWrongNumber(){
@@ -68,37 +80,43 @@ public class Printer {
   }
   public void printWriteTrainNumber(){
     printWhiteText("Write a train number. (Number between 1 and 1000)");
+    printArrow();
   }
   public void printWriteDestination(){
     printWhiteText("Write a destination");
+    printArrow();
   }
   public void printWriteLine(){
     printWhiteText("Write a line for the train");
+    printArrow();
   }
   public void printWriteTime(String time){
     printWhiteText("What is the " + time + "? (On the format HH:MM)");
+    printArrow();
   }
   public void printSetTrack(){
     printWhiteText(ColorPrint.ANSI_UNDERLINE + "Set a track for the train" + ColorPrint.ANSI_RESET);
   }
   public void printWriteTrack(){
     printWhiteText("Write a track number. (Number over 0)");
+    printArrow();
   }
   public void printSetDelay(){
     printWhiteText(ColorPrint.ANSI_UNDERLINE + "Add a delay for the train" + ColorPrint.ANSI_RESET);
   }
   public void printCurrentTime(LocalTime currentTime){
-    printWhiteText(ColorPrint.ANSI_UNDERLINE + "Current time is " + currentTime + ColorPrint.ANSI_RESET);
+    printWhiteText(ColorPrint.ANSI_UNDERLINE + "Current time is " + ColorPrint.ANSI_BLACK_BACKGROUND + currentTime + ColorPrint.ANSI_RESET);
   }
   public void printNoTrainsToDestination(String destination){
     System.out.println();
-    printWhiteText("No trains to " + destination);
+    printWhiteText(ColorPrint.ANSI_BOLD + "No trains to " + destination + ColorPrint.ANSI_RESET);
   }
   public void printGoodbye(){
     printWhiteText(ColorPrint.ANSI_BOLD + "Goodbye!" + ColorPrint.ANSI_RESET);
   }
   public void printBackToMenuQuestion(){
     printWhiteText("Do you want to go back to the menu? (y/n)");
+    printArrow();
   }
 
   public void printYesOrNo() {

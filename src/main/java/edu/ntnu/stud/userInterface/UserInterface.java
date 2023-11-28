@@ -12,6 +12,7 @@ import java.time.LocalTime;
 import java.util.Iterator;
 import java.util.Scanner;
 
+
 public class UserInterface {
   private final Scanner inputReader;
   private final InputValidator validator;
@@ -68,7 +69,7 @@ public class UserInterface {
   }
 
   public void setDeparture(){
-    printer.emptyPrint();
+    printer.printSeparator();
     int trainNumber = askForTrainNumber(true);
     station.setDeparture(trainNumber, askForDestination(), askForLine(), askForTime(TypeOfTime.DEPARTURE_TIME));
     showDeparture(trainNumber);
@@ -155,25 +156,25 @@ public class UserInterface {
   public void showDeparture(int trainNumber){
     printer.printHeader();
     printer.printTrainDeparture(station.searchForTrainByNumber(trainNumber));
-    printer.emptyPrint();
+    printer.printSeparator();
   }
 
   public void getDepartures(){
     printer.printHeader();
     station.getSortedDepartures().forEachRemaining(printer::printTrainDeparture);
-    printer.emptyPrint();
+    printer.printSeparator();
   }
 
   public void setTrack(){
-    printer.emptyPrint();
+    printer.printSeparator();
+    printer.printSetTrack();
     int trainNumber = askForTrainNumber(false);
     if (checkIfTrainNumberExist(trainNumber)){
-      printer.printSetTrack();
       int track = askForTrackNumber();
       station.setTrack(trainNumber,track);
       printer.printHeader();
       printer.printTrainDeparture(station.searchForTrainByNumber(trainNumber));
-      printer.emptyPrint();
+      printer.printSeparator();
     }
     else {
       printer.printErrorMessage(ValidationResponses.TRAIN_NUMBER_NOT_EXIST);
@@ -197,8 +198,6 @@ public class UserInterface {
         default -> printer.printYesOrNo();
       }
     } while(!flag);
-
-    printer.emptyPrint();
   }
 
   public void addDelay(){
@@ -226,12 +225,12 @@ public class UserInterface {
   }
 
   public void updateTime(){
-    printer.emptyPrint();
+    printer.printSeparator();
     printer.printCurrentTime(station.getTime());
     LocalTime time = askForTime(TypeOfTime.NEW_TIME);
     station.setTime(time);
-    printer.emptyPrint();
     removePreviousDepartures();
+    printer.printSeparator();
   }
 
   private void removePreviousDepartures() {
@@ -245,7 +244,7 @@ public class UserInterface {
   }
 
   public void searchForTrainByNumber(){
-    printer.emptyPrint();
+    printer.printSeparator();
     int trainNumber = askForTrainNumber(false);
     if (checkIfTrainNumberExist(trainNumber)) {
       showDeparture(trainNumber);
@@ -260,13 +259,13 @@ public class UserInterface {
   }
 
   public void searchForTrainByDestination(){
-    printer.emptyPrint();
+    printer.printSeparator();
     String destination = askForDestination();
     Iterator<TrainDeparture> destinationTrains=station.searchForTrainByDestination(destination);
     if(destinationTrains.hasNext()){
       printer.printHeader();
       destinationTrains.forEachRemaining(printer::printTrainDeparture);
-      printer.emptyPrint();
+      printer.printSeparator();
     }
     else{
       printer.printNoTrainsToDestination(destination);
