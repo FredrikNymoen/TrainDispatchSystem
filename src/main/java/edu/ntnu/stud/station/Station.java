@@ -32,8 +32,7 @@ public class Station {
   }
 
   public void setTrack(int trainNumber,int track){
-    TrainDeparture trainDeparture = departures.get(trainNumber);
-    trainDeparture.setTrack(track);
+    departures.get(trainNumber).setTrack(track);
   }
 
   public void setDelay(int trainNumber,LocalTime delay){
@@ -45,20 +44,25 @@ public class Station {
   }
 
   public Iterator<TrainDeparture> searchForTrainByDestination(String destination){
-    return departures.values()
-            .stream().filter(traindeparture -> traindeparture.getDestination().equals(destination))
-            .toList().iterator();
+    return departures.values().stream()
+        .filter(traindeparture -> traindeparture.getDestination().equals(destination))
+        .sorted(Comparator.comparing(TrainDeparture::getDepartureTime)) // Sort by original departure time
+        .toList() // Collect into a list
+        .iterator(); // Obtain iterator from the list
   }
 
   public Iterator<TrainDeparture> getSortedDepartures() {
     return departures.values().stream() // Convert to stream
-        .filter(trainDeparture -> !(trainDeparture.getLatestTime()).isBefore(time)) // Filter out departures before the specified time
-        .sorted(Comparator.comparing(TrainDeparture::getDepartureTime)) // Sort by departure time or the delayed time
+        .sorted(Comparator.comparing(TrainDeparture::getDepartureTime)) // Sort by original departure time
         .toList() // Collect into a list
         .iterator(); // Obtain iterator from the list
   }
 
   public boolean checkIfTrainNumberExist(int trainNumber){
     return departures.containsKey(trainNumber);
+  }
+
+  public void removeTrain(int trainNumber){
+    departures.remove(trainNumber);
   }
 }

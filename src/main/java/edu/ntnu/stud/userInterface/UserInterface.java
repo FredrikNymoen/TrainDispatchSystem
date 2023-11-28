@@ -1,7 +1,8 @@
-package edu.ntnu.stud.userInputHandler;
+package edu.ntnu.stud.userInterface;
 
 import edu.ntnu.stud.station.Station;
 import edu.ntnu.stud.utility.TrainOptions;
+import edu.ntnu.stud.utility.Utility;
 import edu.ntnu.stud.utility.ValidationResponses;
 import edu.ntnu.stud.utility.TypeOfTime;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
@@ -11,14 +12,15 @@ import java.time.LocalTime;
 import java.util.Iterator;
 import java.util.Scanner;
 
-public class UserInputHandler {
+public class UserInterface {
   private final Scanner inputReader;
   private final InputValidator validator;
   private final Printer printer;
   private Station station;
+  private String choice="";
 
 
-  public UserInputHandler() {
+  public UserInterface() {
     inputReader = new Scanner(System.in);
     station = new Station();
     validator = new InputValidator();
@@ -29,12 +31,40 @@ public class UserInputHandler {
     printer.printWelcome();
   }
 
-  public void menu(){
-    printer.printMenu();
+  public void printMenu(){
+    printer.printMenu(station.getTime());
   }
 
   public void wrongNumber(){
     printer.printWrongNumber();
+  }
+
+  public void menu() {
+    while (!choice.equals(Utility.QUIT)){
+      printMenu();
+      choice=inputReader.nextLine();
+
+      switch (choice){
+        case Utility.SHOW_DEPARTURES ->
+            isEmptyDepartures(TrainOptions.GET_DEPARTURES);
+        case Utility.SET_DEPARTURE ->
+            setDeparture();
+        case Utility.SET_TRACK ->
+            isEmptyDepartures(TrainOptions.SET_TRACK);
+        case Utility.SET_DELAY ->
+            isEmptyDepartures(TrainOptions.SET_DELAY);
+        case Utility.SEARCH_TRAIN_BY_NUMBER ->
+            isEmptyDepartures(TrainOptions.SEARCH_FOR_TRAIN_BY_NUMBER);
+        case Utility.SEARCH_TRAIN_BY_DESTINATION ->
+            isEmptyDepartures(TrainOptions.SEARCH_FOR_TRAIN_BY_DESTINATION);
+        case Utility.SET_TIME ->
+            updateTime();
+        case Utility.QUIT ->
+            quit();
+        default ->
+            wrongNumber();
+      }
+    }
   }
 
   public void setDeparture(){
@@ -125,18 +155,13 @@ public class UserInputHandler {
   public void showDeparture(int trainNumber){
     printer.printHeader();
     printer.printTrainDeparture(station.searchForTrainByNumber(trainNumber));
-    printer.printPause();
+    printer.emptyPrint();
   }
 
-  public void getDepartures(boolean pause){
+  public void getDepartures(){
     printer.printHeader();
     station.getSortedDepartures().forEachRemaining(printer::printTrainDeparture);
-    if(pause){
-      printer.printPause();
-    }
-    else{
-      printer.emptyPrint();
-    }
+    printer.emptyPrint();
   }
 
   public void setTrack(){
@@ -148,7 +173,7 @@ public class UserInputHandler {
       station.setTrack(trainNumber,track);
       printer.printHeader();
       printer.printTrainDeparture(station.searchForTrainByNumber(trainNumber));
-      printer.printPause();
+      printer.emptyPrint();
     }
     else {
       printer.printErrorMessage(ValidationResponses.TRAIN_NUMBER_NOT_EXIST);
@@ -159,22 +184,25 @@ public class UserInputHandler {
 
 
   public void askForNewSearch(TrainOptions trainOption){
-    printer.printBackToMenuQuestion();
-    String answer = inputReader.nextLine();
-    if (answer.equals("n")){
-      switch(trainOption){
-        case SET_TRACK -> setTrack();
-        case SET_DELAY -> setDelay();
-        case SEARCH_FOR_TRAIN_BY_NUMBER -> searchForTrainByNumber();
-        case SEARCH_FOR_TRAIN_BY_DESTINATION -> searchForTrainByDestination();
-        default -> printer.printErrorMessage(ValidationResponses.WRONG_TIME_FORMAT);
+    boolean flag = false;
+    do{
+      printer.printBackToMenuQuestion();
+      switch(inputReader.nextLine())
+      {
+        case Utility.YES -> flag = true;
+        case Utility.NO -> {
+          flag = true;
+          isEmptyDepartures(trainOption);
+        }
+        default -> printer.printYesOrNo();
       }
-    }
+    } while(!flag);
+
     printer.emptyPrint();
   }
 
-  public void setDelay(){
-    getDepartures(false);
+  public void addDelay(){
+    getDepartures();
     printer.printSetDelay();
     int trainNumber = askForTrainNumber(false);
 
@@ -197,12 +225,23 @@ public class UserInputHandler {
 
   }
 
-  public void setTime(){
+  public void updateTime(){
     printer.emptyPrint();
     printer.printCurrentTime(station.getTime());
     LocalTime time = askForTime(TypeOfTime.NEW_TIME);
     station.setTime(time);
-    printer.printPause();
+    printer.emptyPrint();
+    removePreviousDepartures();
+  }
+
+  private void removePreviousDepartures() {
+    Iterator<TrainDeparture> departures = station.getSortedDepartures();
+    while (departures.hasNext()) {
+      TrainDeparture currentDeparture = departures.next();
+      if (currentDeparture.getLatestTime().isBefore(station.getTime())) {
+        station.removeTrain(currentDeparture.getTrainNumber());
+      }
+    }
   }
 
   public void searchForTrainByNumber(){
@@ -227,7 +266,7 @@ public class UserInputHandler {
     if(destinationTrains.hasNext()){
       printer.printHeader();
       destinationTrains.forEachRemaining(printer::printTrainDeparture);
-      printer.printPause();
+      printer.emptyPrint();
     }
     else{
       printer.printNoTrainsToDestination(destination);
@@ -239,9 +278,9 @@ public class UserInputHandler {
   public void isEmptyDepartures(TrainOptions function) {
     if (station.getSortedDepartures().hasNext()) {
       switch (function) {
-        case GET_DEPARTURES -> getDepartures(true); // "true" means "pause
+        case GET_DEPARTURES -> getDepartures(); // "true" means "pause
         case SET_TRACK -> setTrack();
-        case SET_DELAY -> setDelay();
+        case SET_DELAY -> addDelay();
         case SEARCH_FOR_TRAIN_BY_NUMBER -> searchForTrainByNumber();
         case SEARCH_FOR_TRAIN_BY_DESTINATION -> searchForTrainByDestination();
       }

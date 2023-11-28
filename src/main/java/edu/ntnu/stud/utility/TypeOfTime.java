@@ -4,7 +4,7 @@ public enum TypeOfTime {
   DEPARTURE_TIME("departure time"),
   DELAY("delay"),
   NEW_TIME("new time");
-  private String typeOfTime;
+  private final String typeOfTime;
   TypeOfTime(String typeOfTime){
     this.typeOfTime = typeOfTime;
   }

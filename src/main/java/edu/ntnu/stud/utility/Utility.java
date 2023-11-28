@@ -10,6 +10,8 @@ public class Utility {
   public static final String SET_TIME = "7";
   public static final String QUIT = "8";
 
+  public static final String NO = "n";
+  public static final String YES = "y";
 
   public static final String[] OPTIONS = {
       ColorPrint.ANSI_WHITE + "[Type 1]:" + ColorPrint.ANSI_RESET + " Show train departures",

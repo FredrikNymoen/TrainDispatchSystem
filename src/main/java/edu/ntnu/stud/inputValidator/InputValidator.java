@@ -9,10 +9,15 @@ import java.time.format.DateTimeParseException;
 
 public class InputValidator {
 
+  private final int MAX_TRACKS = 18;
+  private final int MAX_TRAIN_NUMBER = 1000;
+  private final int MIN_TRAIN_NUMBER = 1;
+  private final int MAX_LINE_LENGTH = 4;
+
   public ValidationResponses readValidTrack(String track){
     ValidationResponses response = ValidationResponses.VALID;
     try {
-      if (Integer.parseInt(track)<=0 || Integer.parseInt(track)>18){
+      if (Integer.parseInt(track)<=0 || Integer.parseInt(track)>MAX_TRACKS){
         response = ValidationResponses.WRONG_TRACK_NUMBER;
       }
     }
@@ -55,7 +60,7 @@ public class InputValidator {
       int trainNumberInt = Integer.parseInt(trainNumber);
       if (checkIfExist && station.checkIfTrainNumberExist(trainNumberInt)){
           response=ValidationResponses.TRAIN_NUMBER_EXIST;
-      } else if(trainNumberInt<1 || trainNumberInt>1000) {
+      } else if(trainNumberInt<MIN_TRAIN_NUMBER || trainNumberInt>MAX_TRAIN_NUMBER) {
         response=ValidationResponses.TRAIN_NUMBER_NOT_VALID_NUMBER;
       }
     }
@@ -70,7 +75,7 @@ public class InputValidator {
     ValidationResponses response = ValidationResponses.VALID;
     if (string.trim().isEmpty()){
       response = ValidationResponses.EMPTY_LINE;
-    } else if (string.length()>4){
+    } else if (string.length()>MAX_LINE_LENGTH){
       response = ValidationResponses.TOO_MANY_CHARACTERS_IN_LINE;
     } else if (!string.matches("[a-zA-Z0-9]+")){
       response = ValidationResponses.WRONG_LINE;

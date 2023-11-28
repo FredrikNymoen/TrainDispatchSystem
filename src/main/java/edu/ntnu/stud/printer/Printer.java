@@ -5,18 +5,20 @@ import edu.ntnu.stud.utility.ValidationResponses;
 import edu.ntnu.stud.utility.Utility;
 import edu.ntnu.stud.trainDeparture.TrainDeparture;
 import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
+import java.util.concurrent.CompletableFuture;
 
 public class Printer {
 
   private final String trainOutputPlacement= "%-14s | %-4s | %-12s | %-12s | %-5s | %-8s";
   private final String trainOutputPlacementWhiteLines= "%-14s" + ColorPrint.ANSI_WHITE + " | " + ColorPrint.ANSI_RESET + "%-4s" + ColorPrint.ANSI_WHITE + " | " + ColorPrint.ANSI_RESET + "%-12s" + ColorPrint.ANSI_WHITE + " | " + ColorPrint.ANSI_RESET + "%-12s" + ColorPrint.ANSI_WHITE + " | " + ColorPrint.ANSI_RESET + "%-5s" + ColorPrint.ANSI_WHITE + " | " + ColorPrint.ANSI_RESET + "%-8s";
 
+
   public void emptyPrint(){
     System.out.println();
   }
 
-  public void printMenu(){
+  public void printMenu(LocalTime currentTime){
+    System.out.println("Current time is " + currentTime);
     for(String option : Utility.OPTIONS){
       System.out.println(option);
     }
@@ -25,11 +27,12 @@ public class Printer {
     printYellowText(ColorPrint.ANSI_BOLD + "Welcome to the Train Dispatch System!");
     System.out.println();
     printYellowText("This is a system for managing train departures at a station.");
+    printYellowText(ColorPrint.ANSI_BOLD + "Current time is 00:00" + ColorPrint.ANSI_RESET);
     printYellowText("-----------------------------------------------");
   }
   public void printWrongNumber(){
     System.out.println();
-    System.out.println("Choose a number between 1 and 8!");
+    System.out.println(ColorPrint.ANSI_RED + "Choose a number between 1 and 8!" + ColorPrint.ANSI_RESET);
     System.out.println();
   }
 
@@ -37,18 +40,6 @@ public class Printer {
     System.out.println();
     printWhiteText(ColorPrint.ANSI_UNDERLINE + String.format(trainOutputPlacement,
         "Departure time", "Line", "Train number", "Destination", "Track", "Delay") + ColorPrint.ANSI_RESET);
-  }
-
-  public void printPause(){
-    System.out.println();
-    printWhiteText(ColorPrint.ANSI_BOLD + "Please wait...");
-    System.out.println();
-    try{
-      Thread.sleep(2000);
-    }
-    catch (InterruptedException e){
-      System.err.println("Thread interrupted");
-    }
   }
 
   public void printTrainDeparture(TrainDeparture traindeparture){
@@ -63,7 +54,6 @@ public class Printer {
         (traindeparture.getTrack() == -1 ? "-" : traindeparture.getTrack()),
         traindeparture.getDelay().equals(LocalTime.parse("00:00")) ? "" : traindeparture.getDelay()));
   }
-
 
   public void printErrorMessage(ValidationResponses validationResponses){
     System.out.println(ColorPrint.ANSI_RED + validationResponses.getValidationRespons() + ColorPrint.ANSI_RESET);
@@ -111,5 +101,7 @@ public class Printer {
     printWhiteText("Do you want to go back to the menu? (y/n)");
   }
 
-
+  public void printYesOrNo() {
+    System.out.println(ColorPrint.ANSI_RED + "Please answer with 'y' or 'n'" + ColorPrint.ANSI_RESET);
+  }
 }

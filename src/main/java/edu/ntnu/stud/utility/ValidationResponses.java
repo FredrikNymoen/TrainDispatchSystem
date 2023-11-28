@@ -17,7 +17,7 @@ public enum ValidationResponses {
   TIME_BEFORE_CURRENT_TIME("The time cannot be before the current time"),
   DELAY_TOO_LONG("Train delays must be scheduled before midnight");
 
-  private String validationRespons;
+  private final String validationRespons;
   ValidationResponses(String validationRespons){
     this.validationRespons = validationRespons;
   }
