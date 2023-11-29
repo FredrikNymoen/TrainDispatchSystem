@@ -8,16 +8,15 @@ import edu.ntnu.stud.userInterface.UserInterface;
 public class TrainDispatchApp {
   private UserInterface userInterface;
 
-
   public void init(){
     userInterface = new UserInterface();
   }
+
   public void start(){
     userInterface.printWelcome();
     userInterface.makeInitialDepartures();
     userInterface.menu();
   }
-
 
   public static void main(String[] args) {
     TrainDispatchApp trainDispatchApp = new TrainDispatchApp();
@@ -25,15 +24,3 @@ public class TrainDispatchApp {
     trainDispatchApp.start();
   }
 }
-
-
-
-
-//vise oversikt over togavgangene sortert etter tidspunkt
-//legge inn en ny togavgang (ikke mulig å legge inn et tog med tognummer tilsvarende eksisterende tog i listen)
-//Tildele spor til en togavgang, ved først å søke opp togavgang basert på tognummer, og så sette spor
-//Legge inn forsinkelse på en togavgang, ved å først søke etter etter en gitt togavgang basert på tognummer, og så sette forsinkelse
-//søke etter en togavgang basert på tognummer
-//søke etter togavgang basert på destinasjon
-//oppdatere klokken(tidspunktet på dagen) - ved å spørre bruker etter nytt klokkeslett
-//avslutte applikasjonen
