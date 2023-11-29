@@ -4,6 +4,7 @@ import edu.ntnu.stud.station.Station;
 import edu.ntnu.stud.utility.TypeOfTime;
 import edu.ntnu.stud.utility.ValidationResponses;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
 /**
@@ -53,17 +54,14 @@ public class InputValidator {
       TypeOfTime typeOfTime) {
     ValidationResponses response = ValidationResponses.VALID;
     try {
-      if (LocalTime.parse(time).isBefore(currentTime) && !typeOfTime.equals(
+      if (time.length() > 5){ //if user tries to write something like 20:20:20 to add seconds, something that I don't support
+        response = ValidationResponses.WRONG_TIME_FORMAT;
+      } else if (LocalTime.parse(time).isBefore(currentTime) && !typeOfTime.equals(
           TypeOfTime.DELAY)) { //if the user tries to set the departure time or new time to a time before the current time
         response = ValidationResponses.TIME_BEFORE_CURRENT_TIME;
       }
     } catch (DateTimeParseException e) {
-      if (e.getMessage().contains("Text '" + time
-          + "' could not be parsed at")) { //if the user tries to set the departure time, new time or delay to a time that is not in the format HH:MM
-        response = ValidationResponses.WRONG_TIME_FORMAT;
-      } else { //the hour or minute of the time is not between 0 and 23 or 0 and 59
-        response = ValidationResponses.WRONG_HOUR_OR_MINUTE;
-      }
+      response = ValidationResponses.WRONG_TIME_FORMAT;
     }
     return response;
   }
@@ -130,7 +128,7 @@ public class InputValidator {
     } else if (string.length() > MAX_LINE_LENGTH) { //if the user writes more than 4 characters
       response = ValidationResponses.TOO_MANY_CHARACTERS_IN_LINE;
     } else if (!string.matches(
-        "[a-zA-Z0-9]+")) { //if the user writes anything else than letters or numbers
+        "[a-zA-ZæøåÆØÅ0-9]+")) { //if the user writes anything else than letters or numbers
       response = ValidationResponses.WRONG_LINE;
     }
     return response;
@@ -147,8 +145,10 @@ public class InputValidator {
     ValidationResponses response = ValidationResponses.VALID;
     if (string.trim().isEmpty()) { //if the user only writes spaces or nothing
       response = ValidationResponses.EMPTY_DESTINATION;
-    } else if (!string.matches("[a-zA-Z]+")) { //if the user writes anything else than letters
+    } else if (!string.matches("[a-zA-ZæøåÆØÅ]+")) { //if the user writes anything else than letters
       response = ValidationResponses.WRONG_DESTINATION;
+    } else if(string.length() > 15){ //if the user writes more than 15 characters
+      response = ValidationResponses.DESTINATION_MORE_THAN_15_CHARACTERS;
     }
     return response;
   }

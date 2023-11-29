@@ -13,11 +13,11 @@ import java.time.LocalTime;
  * @Version: v1.5.0 (2023-11-28)
  */
 public class Printer {
-  private final String trainOutputPlacement = "%-14s | %-4s | %-12s | %-12s | %-5s | %-8s"; //the placement for the train departure information
+  private final String trainOutputPlacement = "%-14s | %-4s | %-12s | %-16s | %-5s | %-8s"; //the placement for the train departure information
   private final String trainOutputPlacementWhiteLines =
       "%-14s" + ColorPrint.ANSI_WHITE + " | " + ColorPrint.ANSI_RESET + "%-4s"
           + ColorPrint.ANSI_WHITE + " | " + ColorPrint.ANSI_RESET + "%-12s" + ColorPrint.ANSI_WHITE
-          + " | " + ColorPrint.ANSI_RESET + "%-12s" + ColorPrint.ANSI_WHITE + " | "
+          + " | " + ColorPrint.ANSI_RESET + "%-16s" + ColorPrint.ANSI_WHITE + " | "
           + ColorPrint.ANSI_RESET + "%-5s" + ColorPrint.ANSI_WHITE + " | " + ColorPrint.ANSI_RESET
           + "%-8s"; //the placement for the train departure information with white lines
 
@@ -33,8 +33,14 @@ public class Printer {
    */
   public void printSeparator() {
     System.out.println();
-    System.out.println("----------------------------------------------------------------------");
+    System.out.println("--------------------------------------------------------------------------");
     System.out.println();
+  }
+
+
+  public void printSmallSeparator() {
+    System.out.println();
+    System.out.println("--------------------------------------------------------------------------");
   }
 
   /**
@@ -100,6 +106,8 @@ public class Printer {
         (traindeparture.getTrack() == -1 ? "-" : traindeparture.getTrack()), //if the train has no track, there will be a dash instead of a number.
         traindeparture.getDelay().equals(LocalTime.parse("00:00")) ? ""
             : traindeparture.getDelay())); //if the train is not delayed, the delay will be empty.
+
+
   }
 
   /**
@@ -140,7 +148,7 @@ public class Printer {
    * asks the user to write a destination
    */
   public void printWriteDestination() {
-    printWhiteText("Write a destination");
+    printWhiteText("Write a destination (only letters)");
     printArrow();
   }
 
@@ -148,7 +156,7 @@ public class Printer {
    * asks the user to write a line
    */
   public void printWriteLine() {
-    printWhiteText("Write a line for the train");
+    printWhiteText("Write a line for the train (max 4 characters)");
     printArrow();
   }
 
@@ -165,7 +173,7 @@ public class Printer {
    * asks the user to write a track number
    */
   public void printWriteTrack() {
-    printWhiteText("Write a track number. (Number over 0)");
+    printWhiteText("Write a track number. (Number between 1 and 100)");
     printArrow();
   }
 
@@ -173,6 +181,7 @@ public class Printer {
    * The headline for the menu option "Set Track for Train Departure"
    */
   public void printSetTrack() {
+    System.out.println();
     printWhiteText(ColorPrint.ANSI_UNDERLINE + "Set a track for the train" + ColorPrint.ANSI_RESET);
   }
 
@@ -180,7 +189,21 @@ public class Printer {
    * The headline for the menu option "Delay Train Departure"
    */
   public void printSetDelay() {
+    System.out.println();
     printWhiteText(ColorPrint.ANSI_UNDERLINE + "Add a delay for the train" + ColorPrint.ANSI_RESET);
+  }
+
+  public void printSearchForTrainByNumber() {
+    System.out.println();
+    printWhiteText(ColorPrint.ANSI_UNDERLINE + "Search for train by train number" + ColorPrint.ANSI_RESET);
+  }
+
+  /**
+   * The headline for the menu option "Search by destination"
+   */
+  public void printSearchForTrainByDestination() {
+    System.out.println();
+    printWhiteText(ColorPrint.ANSI_UNDERLINE + "Search for train by destination" + ColorPrint.ANSI_RESET);
   }
 
   /**
@@ -198,12 +221,14 @@ public class Printer {
   public void printNoTrainsToDestination(String destination) {
     System.out.println();
     printWhiteText(ColorPrint.ANSI_BOLD + "No trains to " + destination + ColorPrint.ANSI_RESET);
+    System.out.println();
   }
 
   /**
    * Prints a goodbye message when the user quits the program.
    */
   public void printGoodbye() {
+    System.out.println();
     printWhiteText(ColorPrint.ANSI_BOLD + "Goodbye!" + ColorPrint.ANSI_RESET);
   }
 
@@ -221,5 +246,13 @@ public class Printer {
   public void printYesOrNo() {
     System.out.println(
         ColorPrint.ANSI_RED + "Please answer with 'y' or 'n'" + ColorPrint.ANSI_RESET);
+  }
+
+  /**
+   * Headline for the train departures that gets removed
+   */
+  public void printDepartedTrains() {
+    System.out.println();
+    printWhiteText(ColorPrint.ANSI_BOLD + "Removed trains after this time update:" + ColorPrint.ANSI_RESET);
   }
 }

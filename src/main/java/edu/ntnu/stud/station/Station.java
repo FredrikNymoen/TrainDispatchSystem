@@ -10,8 +10,9 @@ import java.util.Iterator;
 /**
  * Station class is responsible for containing the train departures and the current time.
  *
- * @Author: Fredrik Nymoen
- * @Version: v1.5.0 (2023-11-28)
+ * @author Fredrik Nymoen
+ * @version v1.5.0 (2023-11-28)
+ * @see TrainDeparture
  */
 public class Station {
   private LocalTime time=LocalTime.parse("00:00"); //the current time. Default is 00:00.
@@ -119,7 +120,8 @@ public class Station {
    * Removes a train from the departures HashMap by the trains number
    * @param trainNumber the trains number
    */
-  public void removeTrain(int trainNumber){
+  public boolean removeTrain(int trainNumber){
     departures.remove(trainNumber);
+    return departures.containsKey(trainNumber);
   }
 }
