@@ -117,8 +117,7 @@ public class UserInterface {
         case VALID -> flag = true;
         case TRAIN_NUMBER_EXIST ->
             printer.printErrorMessage(ValidationResponses.TRAIN_NUMBER_EXIST);
-        case TRAIN_NUMBER_NOT_VALID_NUMBER ->
-            printer.printErrorMessage(ValidationResponses.TRAIN_NUMBER_NOT_VALID_NUMBER);
+        default -> printer.printErrorMessage(ValidationResponses.INVALID_TRAIN_NUMBER);
       }
     } while (!flag);
     return Integer.parseInt(trainNumber);
@@ -142,7 +141,7 @@ public class UserInterface {
           flag = true;
         }
         case EMPTY_DESTINATION -> printer.printErrorMessage(ValidationResponses.EMPTY_DESTINATION);
-        case WRONG_DESTINATION -> printer.printErrorMessage(ValidationResponses.WRONG_DESTINATION);
+        default -> printer.printErrorMessage(ValidationResponses.INVALID_DESTINATION);
       }
     } while (!flag);
     return destination.substring(0, 1).toUpperCase()
@@ -165,7 +164,7 @@ public class UserInterface {
         case EMPTY_LINE -> printer.printErrorMessage(ValidationResponses.EMPTY_LINE);
         case TOO_MANY_CHARACTERS_IN_LINE ->
             printer.printErrorMessage(ValidationResponses.TOO_MANY_CHARACTERS_IN_LINE);
-        case WRONG_LINE -> printer.printErrorMessage(ValidationResponses.WRONG_LINE);
+        default -> printer.printErrorMessage(ValidationResponses.INVALID_LINE);
       }
     } while (!flag);
     return line;
@@ -187,7 +186,7 @@ public class UserInterface {
         case VALID -> flag = true;
         case TIME_BEFORE_CURRENT_TIME ->
             printer.printErrorMessage(ValidationResponses.TIME_BEFORE_CURRENT_TIME);
-        case WRONG_TIME_FORMAT -> printer.printErrorMessage(ValidationResponses.WRONG_TIME_FORMAT);
+        default -> printer.printErrorMessage(ValidationResponses.INVALID_TIME_FORMAT);
       }
     } while (!flag);
     return LocalTime.parse(time);
@@ -206,9 +205,10 @@ public class UserInterface {
       track = inputReader.nextLine();
       switch (validator.readValidTrack(track)) {
         case VALID -> flag = true;
-        case WRONG_TRACK_NUMBER ->
-            printer.printErrorMessage(ValidationResponses.WRONG_TRACK_NUMBER);
+        default ->
+            printer.printErrorMessage(ValidationResponses.INVALID_TRACK_NUMBER);
       }
+
     } while (!flag);
     return Integer.parseInt(track);
   }

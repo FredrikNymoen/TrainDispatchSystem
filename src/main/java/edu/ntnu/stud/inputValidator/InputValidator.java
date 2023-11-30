@@ -4,7 +4,6 @@ import edu.ntnu.stud.station.Station;
 import edu.ntnu.stud.utility.TypeOfTime;
 import edu.ntnu.stud.utility.ValidationResponses;
 import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
 /**
@@ -32,11 +31,11 @@ public class InputValidator {
     try {
       if (Integer.parseInt(track) <= 0 || Integer.parseInt(track)
           > MAX_TRACKS) { //if the user tries to set the track to a number that is not between 1 and 100
-        response = ValidationResponses.WRONG_TRACK_NUMBER;
+        response = ValidationResponses.INVALID_TRACK_NUMBER;
       }
     } catch (
         NumberFormatException e) { //if the user tries to set the track to something that is not a number
-      response = ValidationResponses.WRONG_TRACK_NUMBER;
+      response = ValidationResponses.INVALID_TRACK_NUMBER;
     }
     return response;
   }
@@ -56,13 +55,13 @@ public class InputValidator {
     try {
       if (time.length()
           > 5) { //if user tries to write something like 20:20:20 to add seconds, something that I don't support
-        response = ValidationResponses.WRONG_TIME_FORMAT;
+        response = ValidationResponses.INVALID_TIME_FORMAT;
       } else if (LocalTime.parse(time).isBefore(currentTime) && !typeOfTime.equals(
           TypeOfTime.DELAY)) { //if the user tries to set the departure time or new time to a time before the current time
         response = ValidationResponses.TIME_BEFORE_CURRENT_TIME;
       }
     } catch (DateTimeParseException e) {
-      response = ValidationResponses.WRONG_TIME_FORMAT;
+      response = ValidationResponses.INVALID_TIME_FORMAT;
     }
     return response;
   }
@@ -106,11 +105,11 @@ public class InputValidator {
         response = ValidationResponses.TRAIN_NUMBER_EXIST;
       } else if (trainNumberInt < MIN_TRAIN_NUMBER || trainNumberInt
           > MAX_TRAIN_NUMBER) { //if the user tries to set the train number to a number that is not between 1 and 1000
-        response = ValidationResponses.TRAIN_NUMBER_NOT_VALID_NUMBER;
+        response = ValidationResponses.INVALID_TRAIN_NUMBER;
       }
     } catch (
         NumberFormatException e) { //if the user tries to set the train number to something that is not a number
-      response = ValidationResponses.TRAIN_NUMBER_NOT_VALID_NUMBER;
+      response = ValidationResponses.INVALID_TRAIN_NUMBER;
     }
     return response;
   }
@@ -130,7 +129,7 @@ public class InputValidator {
       response = ValidationResponses.TOO_MANY_CHARACTERS_IN_LINE;
     } else if (!string.matches(
         "[a-zA-ZæøåÆØÅ0-9]+")) { //if the user writes anything else than letters or numbers
-      response = ValidationResponses.WRONG_LINE;
+      response = ValidationResponses.INVALID_LINE;
     }
     return response;
   }
@@ -147,7 +146,7 @@ public class InputValidator {
     if (string.trim().isEmpty()) { //if the user only writes spaces or nothing
       response = ValidationResponses.EMPTY_DESTINATION;
     } else if (!string.matches("[a-zA-ZæøåÆØÅ]+")) { //if the user writes anything else than letters
-      response = ValidationResponses.WRONG_DESTINATION;
+      response = ValidationResponses.INVALID_DESTINATION;
     } else if (string.length() > 15) { //if the user writes more than 15 characters
       response = ValidationResponses.DESTINATION_MORE_THAN_15_CHARACTERS;
     }
