@@ -33,8 +33,8 @@ public class UserInterface {
   private String choice = "";
 
   /**
-   * Constructor for objects of class UserInterface. It initializes the Scanner, Station,
-   * InputValidator and Printer.
+   * This constructor initializes objects from the Scanner, Station,
+   * InputValidator and Printer classes.
    */
   public UserInterface() {
     inputReader = new Scanner(System.in);
@@ -103,17 +103,17 @@ public class UserInterface {
   /**
    * Makes the user write a train number until it is valid.
    *
-   * @param invalidIfNumberExist if true, the method will print an error message if the train number
+   * @param makingNewTrainDeparture if true, the method will print an error message if the train number
    *                             already exists
    * @return the train number as an integer
    */
-  public int askForTrainNumber(boolean invalidIfNumberExist) {
+  public int askForTrainNumber(boolean makingNewTrainDeparture) {
     boolean flag = false;
     String trainNumber = "";
     do {
       printer.printWriteTrainNumber();
       trainNumber = inputReader.nextLine();
-      switch (validator.readValidTrainNumber(trainNumber, station, invalidIfNumberExist)) {
+      switch (validator.readValidTrainNumber(trainNumber, station, makingNewTrainDeparture)) {
         case VALID -> flag = true;
         case TRAIN_NUMBER_EXIST ->
             printer.printErrorMessage(ValidationResponses.TRAIN_NUMBER_EXIST);

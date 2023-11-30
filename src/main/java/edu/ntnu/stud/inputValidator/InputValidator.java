@@ -24,7 +24,7 @@ public class InputValidator {
    * Validates the input for track.
    *
    * @param track the track the user wants to set the train to
-   * @return a ValidationResponses enum based on the input (VALID or WRONG_TRACK_NUMBER)
+   * @return a ValidationResponses enum based on the input ({@link ValidationResponses#VALID} or {@link ValidationResponses#INVALID_TRACK_NUMBER})
    */
   public ValidationResponses readValidTrack(String track) {
     ValidationResponses response = ValidationResponses.VALID;
@@ -46,8 +46,7 @@ public class InputValidator {
    * @param time        the time the user wants the departure time, new time or delay to be set to.
    * @param currentTime the current time.
    * @param typeOfTime  the type of time the user wants to set (departure time, new time or delay).
-   * @return a ValidationResponses enum based on the input (VALID, WRONG_TIME_FORMAT,
-   * WRONG_HOUR_OR_MINUTE or TIME_BEFORE_CURRENT_TIME).
+   * @return a ValidationResponses enum based on the input ({@link ValidationResponses#VALID}, {@link ValidationResponses#INVALID_TIME_FORMAT} or {@link ValidationResponses#TIME_BEFORE_CURRENT_TIME})
    */
   public ValidationResponses readValidLocalTime(String time, LocalTime currentTime,
       TypeOfTime typeOfTime) {
@@ -68,10 +67,12 @@ public class InputValidator {
 
   /**
    * Checks if the user tries to delay the train past midnight.
+   * <p>
+   * The delay input will always be on the right format "hh:mm", because the method {@link #readValidLocalTime(String, LocalTime, TypeOfTime)} checks if the input is on the right format before this method is called.
    *
    * @param departureTime the departure time of the train
    * @param delay         the delay of the train
-   * @return a ValidationResponses enum based on the input (VALID or DELAY_TOO_LONG)
+   * @return a ValidationResponses enum based on the input ({@link ValidationResponses#VALID} or {@link ValidationResponses#DELAY_TOO_LONG})
    */
   public ValidationResponses readValidDelay(LocalTime departureTime, LocalTime delay) {
     ValidationResponses response = ValidationResponses.VALID;
@@ -90,18 +91,17 @@ public class InputValidator {
    *
    * @param trainNumber  the train number the user wants to set the train to
    * @param station      the station the train is on
-   * @param checkIfExist if true, the method will give an error message if the train number already
+   * @param makingNewTrainDeparture if true, the method will give an error message if the train number already
    *                     exist.
-   * @return a ValidationResponses enum based on the input (VALID, TRAIN_NUMBER_NOT_VALID_NUMBER or
-   * TRAIN_NUMBER_EXIST)
+   * @return a ValidationResponses enum based on the input ({@link ValidationResponses#VALID}, {@link ValidationResponses#INVALID_TRAIN_NUMBER} or {@link ValidationResponses#TRAIN_NUMBER_EXIST})
    */
   public ValidationResponses readValidTrainNumber(String trainNumber, Station station,
-      boolean checkIfExist) {
+      boolean makingNewTrainDeparture) {
     ValidationResponses response = ValidationResponses.VALID;
     try {
       int trainNumberInt = Integer.parseInt(trainNumber);
-      if (checkIfExist && station.checkIfTrainNumberExist(
-          trainNumberInt)) { //if the user tries to set the train number to a number that already exist, and checkIfExist is true
+      if (makingNewTrainDeparture && station.checkIfTrainNumberExist(
+          trainNumberInt)) { //if the user tries to make a new train departure with a train number that already exist
         response = ValidationResponses.TRAIN_NUMBER_EXIST;
       } else if (trainNumberInt < MIN_TRAIN_NUMBER || trainNumberInt
           > MAX_TRAIN_NUMBER) { //if the user tries to set the train number to a number that is not between 1 and 1000
@@ -118,8 +118,7 @@ public class InputValidator {
    * Validates the input for line.
    *
    * @param string the line the user wants to set the train to
-   * @return a ValidationResponses enum based on the input (VALID, EMPTY_LINE,
-   * TOO_MANY_CHARACTERS_IN_LINE or WRONG_LINE)
+   * @return a ValidationResponses enum based on the input ({@link ValidationResponses#VALID}, {@link ValidationResponses#EMPTY_LINE}, {@link ValidationResponses#TOO_MANY_CHARACTERS_IN_LINE} or {@link ValidationResponses#INVALID_LINE})
    */
   public ValidationResponses readValidLine(String string) {
     ValidationResponses response = ValidationResponses.VALID;
@@ -138,8 +137,7 @@ public class InputValidator {
    * Validates the input for destination.
    *
    * @param string the destination the user wants to set the train to
-   * @return a ValidationResponses enum based on the input (VALID, EMPTY_DESTINATION or
-   * WRONG_DESTINATION)
+   * @return a ValidationResponses enum based on the input ({@link ValidationResponses#VALID}, {@link ValidationResponses#EMPTY_DESTINATION}, {@link ValidationResponses#INVALID_DESTINATION} or {@link ValidationResponses#DESTINATION_MORE_THAN_15_CHARACTERS})
    */
   public ValidationResponses readValidDestination(String string) {
     ValidationResponses response = ValidationResponses.VALID;
