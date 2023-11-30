@@ -247,7 +247,7 @@ public class UserInterface {
     int trainNumber = askForTrainNumber(false);
     if (station.checkIfTrainNumberExist(trainNumber)) {
       int track = askForTrackNumber();
-      station.setTrack(trainNumber, track);
+      station.setTrackForTrain(trainNumber, track);
       printer.printHeader();
       printer.printTrainDeparture(station.getTrainDeparture(trainNumber));
       printer.printSeparator();
@@ -299,7 +299,7 @@ public class UserInterface {
       switch (validator.readValidDelay(station.getTrainDeparture(trainNumber).getLatestTime(),
           delay)) {
         case VALID -> {
-          station.setDelay(trainNumber, delay);
+          station.setDelayForTrain(trainNumber, delay);
           showDeparture(trainNumber);
         }
         case DELAY_TOO_LONG -> {
@@ -339,7 +339,7 @@ public class UserInterface {
         false); //false because we don't want an error message if the train number exist
 
     if (station.checkIfTrainNumberExist(trainNumber)) {
-      if (station.checkIfTrainWithTrainNumberHasDeparted(trainNumber)) {
+      if (station.checkIfTrainHasDeparted(trainNumber)) {
         printer.trainHasDeparted(station.getTrainDeparture(trainNumber));
         printer.printSeparator();
       } else {

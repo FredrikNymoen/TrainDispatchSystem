@@ -65,7 +65,7 @@ public class Station {
    * @param trainNumber the trains number
    * @param track       the track the train is set to
    */
-  public void setTrack(int trainNumber, int track) {
+  public void setTrackForTrain(int trainNumber, int track) {
     departures.get(trainNumber).setTrack(track);
   }
 
@@ -75,7 +75,7 @@ public class Station {
    * @param trainNumber the trains number
    * @param delay       the delay to the train
    */
-  public void setDelay(int trainNumber, LocalTime delay) {
+  public void setDelayForTrain(int trainNumber, LocalTime delay) {
     departures.get(trainNumber).setDelay(delay);
   }
 
@@ -139,7 +139,7 @@ public class Station {
    * @param trainNumber the trains number
    * @return true if the train with the given train number has departed, false if not
    */
-  public boolean checkIfTrainWithTrainNumberHasDeparted(int trainNumber) {
+  public boolean checkIfTrainHasDeparted(int trainNumber) {
     return departures.get(trainNumber).getLatestTime().isBefore(time);
   }
 }
