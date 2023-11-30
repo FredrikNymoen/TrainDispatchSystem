@@ -1,15 +1,17 @@
 
 package edu.ntnu.stud.trainDeparture;
+
 import java.time.LocalTime;
 
 /**
- * TrainDeparture class is responsible for holding information about a train departure.
- * It holds information about the track, line, train number, destination, departure time and delay.
+ * TrainDeparture class is responsible for holding information about a train departure. It holds
+ * information about the track, line, train number, destination, departure time and delay.
  *
  * @author Fredrik Nymoen
  * @version v1.5.0 (2023-11-28)
  */
 public class TrainDeparture {
+
   private int track = -1; //the track the train is on
   private String line = ""; //the train departures line (F.eks L1,L2,RE30)
   private int trainNumber; //the train number is unique for each train
@@ -20,9 +22,9 @@ public class TrainDeparture {
   /**
    * Constructor for TrainDeparture
    *
-   * @param line the line the train is on
-   * @param trainNumber the trains number
-   * @param destination the trains destination
+   * @param line          the line the train is on
+   * @param trainNumber   the trains number
+   * @param destination   the trains destination
    * @param departureTime the trains departure time
    */
   public TrainDeparture(String line, int trainNumber, String destination,
@@ -35,6 +37,7 @@ public class TrainDeparture {
 
   /**
    * Returns the track the train is on
+   *
    * @return the track the train is on
    */
   public int getTrack() {
@@ -43,6 +46,7 @@ public class TrainDeparture {
 
   /**
    * Sets the track the train is on
+   *
    * @param track the track the train is on
    */
   public void setTrack(int track) {
@@ -51,6 +55,7 @@ public class TrainDeparture {
 
   /**
    * Returns the line to the train
+   *
    * @return the line to the train
    */
   public String getLine() {
@@ -59,6 +64,7 @@ public class TrainDeparture {
 
   /**
    * Sets the line to the train
+   *
    * @param line the line to the train
    */
   public void setLine(String line) {
@@ -67,6 +73,7 @@ public class TrainDeparture {
 
   /**
    * Returns the trains number
+   *
    * @return the trains number
    */
   public int getTrainNumber() {
@@ -75,6 +82,7 @@ public class TrainDeparture {
 
   /**
    * Sets the trains number
+   *
    * @param trainNumber the trains number
    */
   public void setTrainNumber(int trainNumber) {
@@ -83,6 +91,7 @@ public class TrainDeparture {
 
   /**
    * Returns the trains destination
+   *
    * @return the trains destination
    */
   public String getDestination() {
@@ -91,6 +100,7 @@ public class TrainDeparture {
 
   /**
    * Sets the trains destination
+   *
    * @param destination the trains destination
    */
   public void setDestination(String destination) {
@@ -99,6 +109,7 @@ public class TrainDeparture {
 
   /**
    * Returns the trains departure time
+   *
    * @return the trains departure time
    */
   public LocalTime getDepartureTime() {
@@ -107,6 +118,7 @@ public class TrainDeparture {
 
   /**
    * Sets the trains departure time
+   *
    * @param departureTime the trains departure time
    */
   public void setDepartureTime(LocalTime departureTime) {
@@ -115,6 +127,7 @@ public class TrainDeparture {
 
   /**
    * Returns the trains delay
+   *
    * @return the trains delay as a LocalTime object.
    */
   public LocalTime getDelay() {
@@ -123,6 +136,7 @@ public class TrainDeparture {
 
   /**
    * Sets the trains delay
+   *
    * @param delay the trains delay as a LocalTime object.
    */
   public void setDelay(LocalTime delay) {
@@ -130,15 +144,17 @@ public class TrainDeparture {
   }
 
   /**
-   * Returns the trains latest time.
-   * If the train is delayed, the latest time is the departure time plus the delay.
+   * Returns the trains latest time. If the train is delayed, the latest time is the departure time
+   * plus the delay.
+   *
    * @return the trains latest time as a LocalTime object.
    */
   public LocalTime getLatestTime() {
     LocalTime laterTime = departureTime;
-    LocalTime delayedDepartureTime = departureTime.plusHours(delay.getHour()).plusMinutes(delay.getMinute());
+    LocalTime delayedDepartureTime = departureTime.plusHours(delay.getHour())
+        .plusMinutes(delay.getMinute());
     if (delayedDepartureTime.isAfter(departureTime)) { //if the train is delayed
-      laterTime=delayedDepartureTime;
+      laterTime = delayedDepartureTime;
     }
     return laterTime;
   }

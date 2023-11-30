@@ -7,6 +7,7 @@ package edu.ntnu.stud.utility;
  * @Version: v1.5.0 (2023-11-28)
  */
 public class ColorPrint {
+
   public static final String ANSI_RESET = "\u001B[0m"; //resets the text in terminal
   public static final String ANSI_RED = "\u001B[31m"; //sets the text color to red
   public static final String ANSI_YELLOW = "\u001B[93m"; //sets the text color to yellow

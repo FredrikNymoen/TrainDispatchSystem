@@ -15,33 +15,35 @@ import java.util.Iterator;
  * @see TrainDeparture
  */
 public class Station {
-  private LocalTime time=LocalTime.parse("00:00"); //the current time. Default is 00:00.
+
+  private LocalTime time = LocalTime.parse("00:00"); //the current time. Default is 00:00.
   private HashMap<Integer, TrainDeparture> departures; //the trains that are departing from the station is stored in a HashMap
 
   /**
-   * Constructor for Station.
-   * Initializes the HashMap departures.
+   * Constructor for Station. Initializes the HashMap departures.
    */
-  public Station()
-  {
-    departures= new HashMap<>();
+  public Station() {
+    departures = new HashMap<>();
   }
 
   /**
    * Makes a new TrainDeparture object and puts it in the HashMap departures.
-   * @param trainNumber the trains number
-   * @param destination the trains destination
-   * @param line the line the train is on
+   *
+   * @param trainNumber   the trains number
+   * @param destination   the trains destination
+   * @param line          the line the train is on
    * @param departureTime the trains departure time
    */
-  public void setDeparture(int trainNumber,String destination,String line,
-      LocalTime departureTime){
-    TrainDeparture trainDeparture = new TrainDeparture(line,trainNumber,destination,departureTime);
-    departures.put(trainNumber,trainDeparture);
+  public void setDeparture(int trainNumber, String destination, String line,
+      LocalTime departureTime) {
+    TrainDeparture trainDeparture = new TrainDeparture(line, trainNumber, destination,
+        departureTime);
+    departures.put(trainNumber, trainDeparture);
   }
 
   /**
    * Returns the current time
+   *
    * @return the current time as LocalTime
    */
   public LocalTime getTime() {
@@ -50,6 +52,7 @@ public class Station {
 
   /**
    * Updates the current time
+   *
    * @param time the new time
    */
   public void setTime(LocalTime time) {
@@ -58,70 +61,85 @@ public class Station {
 
   /**
    * sets the track for a train
+   *
    * @param trainNumber the trains number
-   * @param track the track the train is set to
+   * @param track       the track the train is set to
    */
-  public void setTrack(int trainNumber,int track){
+  public void setTrack(int trainNumber, int track) {
     departures.get(trainNumber).setTrack(track);
   }
 
   /**
    * sets the delay for a train
+   *
    * @param trainNumber the trains number
-   * @param delay the delay to the train
+   * @param delay       the delay to the train
    */
-  public void setDelay(int trainNumber,LocalTime delay){
+  public void setDelay(int trainNumber, LocalTime delay) {
     departures.get(trainNumber).setDelay(delay);
   }
 
   /**
    * Gets the train departure with the given train number
+   *
    * @param trainNumber the trains number
    * @return the TrainDeparture object with the given train number
    */
-  public TrainDeparture getTrainDeparture(int trainNumber){
+  public TrainDeparture getTrainDeparture(int trainNumber) {
     return departures.get(trainNumber);
   }
 
   /**
-   * Makes the departures HashMap into a sorted iterator by departure time, and filtered by destination and returns it.
+   * Makes the departures HashMap into a sorted iterator by departure time, and filtered by
+   * destination and returns it.
+   *
    * @param destination the destination the user wants to search for
    * @return an iterator that are sorted and filtered by destination
    */
-  public Iterator<TrainDeparture> searchForTrainByDestination(String destination){
+  public Iterator<TrainDeparture> searchForTrainByDestination(String destination) {
     return departures.values().stream() // Convert to stream
-        .filter(traindeparture -> traindeparture.getDestination().equals(destination)) // Filter by destination
-        .sorted(Comparator.comparing(TrainDeparture::getDepartureTime)) // Sort by the train departures original departure time
+        .filter(traindeparture -> !traindeparture.getDepartureTime()
+            .isBefore(time)) //filtrerer ut alle avganger som er før klokken
+        .filter(traindeparture -> traindeparture.getDestination()
+            .equals(destination)) // Filter by destination
+        .sorted(Comparator.comparing(
+            TrainDeparture::getDepartureTime)) // Sort by the train departures original departure time
         .toList() // Collect into a list
         .iterator(); // Obtain iterator from the list
   }
 
   /**
    * Makes the departures HashMap into a sorted iterator by departure time and returns it.
+   *
    * @return an iterator that are sorted by departure time
    */
   public Iterator<TrainDeparture> getSortedDepartures() {
     return departures.values().stream() // Convert to stream
-        .sorted(Comparator.comparing(TrainDeparture::getDepartureTime)) // Sort by the train departures original departure time
+        .filter(traindeparture -> !traindeparture.getDepartureTime()
+            .isBefore(time)) //filtrerer ut alle avganger som er før klokken
+        .sorted(Comparator.comparing(
+            TrainDeparture::getDepartureTime)) // Sort by the train departures original departure time
         .toList() // Collect into a list
         .iterator(); // Obtain iterator from the list
   }
 
   /**
    * Checks if the train number exists in the departures HashMap
+   *
    * @param trainNumber the trains number
    * @return true if the train number exists in the departures HashMap, false if not
    */
-  public boolean checkIfTrainNumberExist(int trainNumber){
+  public boolean checkIfTrainNumberExist(int trainNumber) {
     return departures.containsKey(trainNumber);
   }
 
   /**
-   * Removes a train from the departures HashMap by the trains number
+   * Checks if the train with the given train number has departed
+   *
    * @param trainNumber the trains number
+   * @return true if the train with the given train number has departed, false if not
    */
-  public boolean removeTrain(int trainNumber){
-    departures.remove(trainNumber);
-    return departures.containsKey(trainNumber);
+  public boolean checkIfTrainWithTrainNumberHasDeparted(int trainNumber) {
+    return departures.get(trainNumber).getLatestTime().isBefore(time);
   }
 }

@@ -54,7 +54,8 @@ public class InputValidator {
       TypeOfTime typeOfTime) {
     ValidationResponses response = ValidationResponses.VALID;
     try {
-      if (time.length() > 5){ //if user tries to write something like 20:20:20 to add seconds, something that I don't support
+      if (time.length()
+          > 5) { //if user tries to write something like 20:20:20 to add seconds, something that I don't support
         response = ValidationResponses.WRONG_TIME_FORMAT;
       } else if (LocalTime.parse(time).isBefore(currentTime) && !typeOfTime.equals(
           TypeOfTime.DELAY)) { //if the user tries to set the departure time or new time to a time before the current time
@@ -147,7 +148,7 @@ public class InputValidator {
       response = ValidationResponses.EMPTY_DESTINATION;
     } else if (!string.matches("[a-zA-ZæøåÆØÅ]+")) { //if the user writes anything else than letters
       response = ValidationResponses.WRONG_DESTINATION;
-    } else if(string.length() > 15){ //if the user writes more than 15 characters
+    } else if (string.length() > 15) { //if the user writes more than 15 characters
       response = ValidationResponses.DESTINATION_MORE_THAN_15_CHARACTERS;
     }
     return response;

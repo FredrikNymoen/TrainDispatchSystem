@@ -25,6 +25,7 @@ import java.util.Scanner;
  * @see Station
  */
 public class UserInterface {
+
   private final Scanner inputReader; //Scanner for reading user input
   private final InputValidator validator; //InputValidator for validating user input
   private final Printer printer; //Printer for printing messages
@@ -57,8 +58,8 @@ public class UserInterface {
   }
 
   /**
-   * Presents the menu for the user, and awaits input from the user.
-   * The user has 8 different options from the menu.
+   * Presents the menu for the user, and awaits input from the user. The user has 8 different
+   * options from the menu.
    */
   public void menu() {
     while (!choice.equals(MenuOptions.QUIT)) {
@@ -86,13 +87,14 @@ public class UserInterface {
   }
 
   /**
-   * Makes the user write a train number, destination, line and departure time.
-   * Then it makes a traindeparture object with a method in station, and adds it to the hashmap.
-   * At last, it calls the method that prints the traindeparture.
+   * Makes the user write a train number, destination, line and departure time. Then it makes a
+   * traindeparture object with a method in station, and adds it to the hashmap. At last, it calls
+   * the method that prints the traindeparture.
    */
   public void setDeparture() {
     printer.printSeparator();
-    int trainNumber = askForTrainNumber(true);
+    int trainNumber = askForTrainNumber(
+        true); //true because we want an error message if the train number exist
     station.setDeparture(trainNumber, askForDestination(), askForLine(),
         askForTime(TypeOfTime.DEPARTURE_TIME));
     showDeparture(trainNumber);
@@ -101,7 +103,8 @@ public class UserInterface {
   /**
    * Makes the user write a train number until it is valid.
    *
-   * @param invalidIfNumberExist if true, the method will print an error message if the train number already exists
+   * @param invalidIfNumberExist if true, the method will print an error message if the train number
+   *                             already exists
    * @return the train number as an integer
    */
   public int askForTrainNumber(boolean invalidIfNumberExist) {
@@ -225,6 +228,7 @@ public class UserInterface {
    * Prints all the train departures that haven't left the station yet, sorted by departure time.
    */
   public void getDepartures(boolean onlyShowsDepartures) {
+    printer.printSmallSeparator();
     printer.printHeader();
     station.getSortedDepartures().forEachRemaining(printer::printTrainDeparture);
     if (onlyShowsDepartures) {
@@ -233,16 +237,15 @@ public class UserInterface {
   }
 
   /**
-   * Makes the user write a train number until it is valid.
-   * Then it makes the user write a track number until it is valid.
-   * Then it calls the method that sets the track for the train.
+   * Makes the user write a train number until it is valid. Then it makes the user write a track
+   * number until it is valid. Then it calls the method that sets the track for the train.
    */
   public void setTrack() {
-    printer.printSmallSeparator();
-    getDepartures(false); //false because we don't only want to show the departures. We also want to set a track.
+    getDepartures(
+        false); //false because we don't only want to show the departures. We also want to set a track.
     printer.printSetTrack();
     int trainNumber = askForTrainNumber(false);
-    if (checkIfTrainNumberExist(trainNumber)) {
+    if (station.checkIfTrainNumberExist(trainNumber)) {
       int track = askForTrackNumber();
       station.setTrack(trainNumber, track);
       printer.printHeader();
@@ -256,11 +259,11 @@ public class UserInterface {
   }
 
   /**
-   * Asks the user if they want to return to the menu.
-   * If the user writes "y", it returns to the menu.
-   * If the user writes "n", it stays in the option the user asked for.
+   * Asks the user if they want to return to the menu. If the user writes "y", it returns to the
+   * menu. If the user writes "n", it stays in the option the user asked for.
    *
-   * @param trainOption option that the user chose from the menu (set track, set delay, search for train by number or search for train by destination)
+   * @param trainOption option that the user chose from the menu (set track, set delay, search for
+   *                    train by number or search for train by destination)
    */
   public void askForNewSearch(TrainOptions trainOption) {
     boolean flag = false;
@@ -281,19 +284,20 @@ public class UserInterface {
   }
 
   /**
-   * Makes the user write a train number until it is valid.
-   * Then it makes the user write a delay until it is valid.
-   * Then it calls the method that sets the delay for the train.
+   * Makes the user write a train number until it is valid. Then it makes the user write a delay
+   * until it is valid. Then it calls the method that sets the delay for the train.
    */
   public void addDelay() {
-    printer.printSmallSeparator();
-    getDepartures(false); //false because we don't only want to show the departures. We also want to add delay.
+    getDepartures(
+        false); //false because we don't only want to show the departures. We also want to add delay.
     printer.printSetDelay();
-    int trainNumber = askForTrainNumber(false); //false because we don't want an error message if the train number exist
+    int trainNumber = askForTrainNumber(
+        false); //false because we don't want an error message if the train number exist
 
-    if (checkIfTrainNumberExist(trainNumber)) {
+    if (station.checkIfTrainNumberExist(trainNumber)) {
       LocalTime delay = askForTime(TypeOfTime.DELAY);
-      switch (validator.readValidDelay(station.getTrainDeparture(trainNumber).getLatestTime(), delay)) {
+      switch (validator.readValidDelay(station.getTrainDeparture(trainNumber).getLatestTime(),
+          delay)) {
         case VALID -> {
           station.setDelay(trainNumber, delay);
           showDeparture(trainNumber);
@@ -310,43 +314,37 @@ public class UserInterface {
   }
 
   /**
-   * Updates the time.
-   * Calls the method that removes all the train departures that have left the station.
+   * Updates the time. Calls the method that removes all the train departures that have left the
+   * station.
    */
   public void updateTime() {
     printer.printSeparator();
-    printer.printCurrentTime(station.getTime());
+    printer.printUpdateTheTime(station.getTime());
     LocalTime time = askForTime(TypeOfTime.NEW_TIME);
     station.setTime(time);
-    removePreviousDepartures();
+    printer.printNewTime(station.getTime());
     printer.printSeparator();
   }
 
-  /**
-   * Removes all the train departures that have left the station.
-   */
-  public void removePreviousDepartures() {
-    printer.printDepartedTrains();
-    printer.printHeader();
-    station.getSortedDepartures().forEachRemaining(trainDeparture -> {
-      if (trainDeparture.getLatestTime().isBefore(station.getTime())) {
-        printer.printTrainDeparture(trainDeparture);
-        station.removeTrain(trainDeparture.getTrainNumber());
-      }
-    });
-  }
 
   /**
-   * Makes the user write a train number until it is valid.
-   * Then it calls the method that prints the train departure based on train number
+   * Makes the user write a train number until it is valid. Then it calls the method that prints the
+   * train departure based on train number
    */
   public void searchForTrainByNumber() {
-    printer.printSmallSeparator();
-    getDepartures(false);
+    getDepartures(
+        false); //false because we don't want a separator between the departures and the search for train by number
     printer.printSearchForTrainByNumber();
-    int trainNumber = askForTrainNumber(false);
-    if (checkIfTrainNumberExist(trainNumber)) {
-      showDeparture(trainNumber);
+    int trainNumber = askForTrainNumber(
+        false); //false because we don't want an error message if the train number exist
+
+    if (station.checkIfTrainNumberExist(trainNumber)) {
+      if (station.checkIfTrainWithTrainNumberHasDeparted(trainNumber)) {
+        printer.trainHasDeparted(station.getTrainDeparture(trainNumber));
+        printer.printSeparator();
+      } else {
+        showDeparture(trainNumber);
+      }
     } else {
       printer.printErrorMessage(ValidationResponses.TRAIN_NUMBER_NOT_EXIST);
       askForNewSearch(TrainOptions.SEARCH_FOR_TRAIN_BY_NUMBER);
@@ -354,21 +352,10 @@ public class UserInterface {
   }
 
   /**
-   * Checks if the train number exists in the hashmap.
-   *
-   * @param trainNumber the train number that is to be checked
-   * @return true if the train number exists, false if it doesn't
-   */
-  public boolean checkIfTrainNumberExist(int trainNumber) {
-    return station.checkIfTrainNumberExist(trainNumber);
-  }
-
-  /**
-   * Makes the user write a destination until it is valid.
-   * Then it calls the method that prints all the train departures that have the same destination as the one the user wrote.
+   * Makes the user write a destination until it is valid. Then it calls the method that prints all
+   * the train departures that have the same destination as the one the user wrote.
    */
   public void searchForTrainByDestination() {
-    printer.printSmallSeparator();
     getDepartures(false);
     printer.printSearchForTrainByDestination();
     String destination = askForDestination();
@@ -384,16 +371,16 @@ public class UserInterface {
   }
 
   /**
-   * Checks if the train list is empty.
-   * If it isn't empty, it calls the method that the user chose from the menu.
-   * If it is empty, it prints an error message.
+   * Checks if the train list is empty. If it isn't empty, it calls the method that the user chose
+   * from the menu. If it is empty, it prints an error message.
    *
    * @param function the method that the user chose from the menu
    */
   public void isEmptyDepartures(TrainOptions function) {
     if (station.getSortedDepartures().hasNext()) {
       switch (function) {
-        case GET_DEPARTURES -> getDepartures(true); //true because we only want to show the departures
+        case GET_DEPARTURES ->
+            getDepartures(true); //true because we only want to show the departures
         case SET_TRACK -> setTrack();
         case SET_DELAY -> addDelay();
         case SEARCH_FOR_TRAIN_BY_NUMBER -> searchForTrainByNumber();

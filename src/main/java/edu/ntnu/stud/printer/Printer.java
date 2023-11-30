@@ -13,6 +13,7 @@ import java.time.LocalTime;
  * @Version: v1.5.0 (2023-11-28)
  */
 public class Printer {
+
   private final String trainOutputPlacement = "%-14s | %-4s | %-12s | %-16s | %-5s | %-8s"; //the placement for the train departure information
   private final String trainOutputPlacementWhiteLines =
       "%-14s" + ColorPrint.ANSI_WHITE + " | " + ColorPrint.ANSI_RESET + "%-4s"
@@ -33,28 +34,40 @@ public class Printer {
    */
   public void printSeparator() {
     System.out.println();
-    System.out.println("--------------------------------------------------------------------------");
+    System.out.println(
+        "--------------------------------------------------------------------------");
     System.out.println();
   }
 
 
   public void printSmallSeparator() {
     System.out.println();
-    System.out.println("--------------------------------------------------------------------------");
+    System.out.println(
+        "--------------------------------------------------------------------------");
   }
 
   /**
    * Prints the menu with the help of the Utility class variable OPTIONS
+   *
    * @param currentTime the current time
    */
   public void printMenu(LocalTime currentTime) {
-    System.out.println(
-        "Current time: " + ColorPrint.ANSI_WHITE + ColorPrint.ANSI_BLACK_BACKGROUND + currentTime
-            + ColorPrint.ANSI_RESET);
+    printCurrentTime(currentTime);
     for (String option : MenuOptions.OPTIONS) { //prints all the options in the OPTIONS array from the Utility class
       System.out.println(option);
     }
     printArrow();
+  }
+
+  /**
+   * Prints the current time
+   *
+   * @param currentTime the current time
+   */
+  public void printCurrentTime(LocalTime currentTime) {
+    System.out.println(
+        "Current time: " + ColorPrint.ANSI_WHITE + ColorPrint.ANSI_BLACK_BACKGROUND + currentTime
+            + ColorPrint.ANSI_RESET);
   }
 
   /**
@@ -68,7 +81,8 @@ public class Printer {
   }
 
   /**
-   * Prints an error message that the user must choose a number between 1 and 8 when the user is on the menu.
+   * Prints an error message that the user must choose a number between 1 and 8 when the user is on
+   * the menu.
    */
   public void printWrongNumber() {
     System.out.println();
@@ -82,28 +96,35 @@ public class Printer {
    */
   public void printHeader() {
     System.out.println();
-    printWhiteText(ColorPrint.ANSI_UNDERLINE + String.format(trainOutputPlacement, //the placement for the train departure information
+    printWhiteText(ColorPrint.ANSI_UNDERLINE + String.format(trainOutputPlacement,
+        //the placement for the train departure information
         "Departure time", "Line", "Train number", "Destination", "Track", "Delay")
         + ColorPrint.ANSI_RESET);
   }
 
   /**
-   * Prints a train departure. It prints the departure time, line, train number, destination, track and delay.
-   * If the train is delayed, the original departure time gets a strikethrough and the delayed time show up next to it in yellow.
-   * If the train has no track, there will be a dash instead of a number.
-   * If the train is not delayed, the delay will be empty.
+   * Prints a train departure. It prints the departure time, line, train number, destination, track
+   * and delay. If the train is delayed, the original departure time gets a strikethrough and the
+   * delayed time show up next to it in yellow. If the train has no track, there will be a dash
+   * instead of a number. If the train is not delayed, the delay will be empty.
+   *
    * @param traindeparture the train departure to be printed
    */
   public void printTrainDeparture(TrainDeparture traindeparture) {
-    System.out.println(String.format(trainOutputPlacementWhiteLines, //the placement for the train departure information with white lines
-        (traindeparture.getLatestTime().equals(traindeparture.getDepartureTime()) ? traindeparture.getDepartureTime()
+    System.out.println(String.format(trainOutputPlacementWhiteLines,
+        //the placement for the train departure information with white lines
+        (traindeparture.getLatestTime().equals(traindeparture.getDepartureTime())
+            ? traindeparture.getDepartureTime()
             : ColorPrint.ANSI_STRIKETHROUGH + traindeparture.getDepartureTime()
-                + ColorPrint.ANSI_RESET + "   " + ColorPrint.ANSI_YELLOW + traindeparture.getLatestTime()
-                + ColorPrint.ANSI_RESET + " "), //if the train is delayed, the original departure time gets a strikethrough and the delayed time show up next to it in yellow.
+                + ColorPrint.ANSI_RESET + "   " + ColorPrint.ANSI_YELLOW
+                + traindeparture.getLatestTime()
+                + ColorPrint.ANSI_RESET + " "),
+        //if the train is delayed, the original departure time gets a strikethrough and the delayed time show up next to it in yellow.
         traindeparture.getLine(),
         traindeparture.getTrainNumber(),
         traindeparture.getDestination(),
-        (traindeparture.getTrack() == -1 ? "-" : traindeparture.getTrack()), //if the train has no track, there will be a dash instead of a number.
+        (traindeparture.getTrack() == -1 ? "-" : traindeparture.getTrack()),
+        //if the train has no track, there will be a dash instead of a number.
         traindeparture.getDelay().equals(LocalTime.parse("00:00")) ? ""
             : traindeparture.getDelay())); //if the train is not delayed, the delay will be empty.
 
@@ -112,6 +133,7 @@ public class Printer {
 
   /**
    * Prints a message in red based on the ValidationResponses enum.
+   *
    * @param validationResponses the ValidationResponses enum
    */
   public void printErrorMessage(ValidationResponses validationResponses) {
@@ -122,6 +144,7 @@ public class Printer {
 
   /**
    * prints a message in yellow
+   *
    * @param text the text to be printed in yellow
    */
   public void printYellowText(String text) {
@@ -130,6 +153,7 @@ public class Printer {
 
   /**
    * prints a message in white
+   *
    * @param text the text to be printed in white
    */
   public void printWhiteText(String text) {
@@ -162,6 +186,7 @@ public class Printer {
 
   /**
    * asks the user to write a time (departure time, new time or delay)
+   *
    * @param time the type of time the user wants to set (departure time, new time or delay)
    */
   public void printWriteTime(String time) {
@@ -195,7 +220,8 @@ public class Printer {
 
   public void printSearchForTrainByNumber() {
     System.out.println();
-    printWhiteText(ColorPrint.ANSI_UNDERLINE + "Search for train by train number" + ColorPrint.ANSI_RESET);
+    printWhiteText(
+        ColorPrint.ANSI_UNDERLINE + "Search for train by train number" + ColorPrint.ANSI_RESET);
   }
 
   /**
@@ -203,19 +229,22 @@ public class Printer {
    */
   public void printSearchForTrainByDestination() {
     System.out.println();
-    printWhiteText(ColorPrint.ANSI_UNDERLINE + "Search for train by destination" + ColorPrint.ANSI_RESET);
+    printWhiteText(
+        ColorPrint.ANSI_UNDERLINE + "Search for train by destination" + ColorPrint.ANSI_RESET);
   }
 
   /**
    * The headline for the menu option "Update the time"
    */
-  public void printCurrentTime(LocalTime currentTime) {
-    System.out.println(ColorPrint.ANSI_UNDERLINE + "Current time is " + ColorPrint.ANSI_WHITE + ColorPrint.ANSI_BLACK_BACKGROUND
-        + currentTime + ColorPrint.ANSI_RESET);
+  public void printUpdateTheTime(LocalTime currentTime) {
+    printWhiteText(ColorPrint.ANSI_UNDERLINE + "Update the time" + ColorPrint.ANSI_RESET);
+    printCurrentTime(currentTime);
+    System.out.println("Notice: To not update the time, just write the current time");
   }
 
   /**
    * Informs the user that there are noe trains departing to the destination the user searched for.
+   *
    * @param destination the destination the user searched for
    */
   public void printNoTrainsToDestination(String destination) {
@@ -248,11 +277,17 @@ public class Printer {
         ColorPrint.ANSI_RED + "Please answer with 'y' or 'n'" + ColorPrint.ANSI_RESET);
   }
 
-  /**
-   * Headline for the train departures that gets removed
-   */
-  public void printDepartedTrains() {
+  public void trainHasDeparted(TrainDeparture trainDeparture) {
     System.out.println();
-    printWhiteText(ColorPrint.ANSI_BOLD + "Removed trains after this time update:" + ColorPrint.ANSI_RESET);
+    printYellowText(
+        ColorPrint.ANSI_BOLD + "The " + trainDeparture.getLine() + " train with train number "
+            + trainDeparture.getTrainNumber() + " has already departed to "
+            + trainDeparture.getDestination() + " " + trainDeparture.getDepartureTime()
+            + ColorPrint.ANSI_RESET);
+  }
+
+  public void printNewTime(LocalTime newTime) {
+    System.out.println();
+    printWhiteText(ColorPrint.ANSI_BOLD + "The new time is: " + newTime + ColorPrint.ANSI_RESET);
   }
 }

@@ -6,13 +6,14 @@ import edu.ntnu.stud.userInterface.UserInterface;
  * This is the main class for the train dispatch application.
  */
 public class TrainDispatchApp {
+
   private UserInterface userInterface;
 
-  public void init(){
+  public void init() {
     userInterface = new UserInterface();
   }
 
-  public void start(){
+  public void start() {
     userInterface.printWelcome();
     userInterface.makeInitialDepartures();
     userInterface.menu();
