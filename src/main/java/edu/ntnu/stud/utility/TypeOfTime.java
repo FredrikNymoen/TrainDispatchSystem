@@ -7,21 +7,23 @@ public enum TypeOfTime {
   DEPARTURE_TIME("departure time"), //the time the train is supposed to depart
   DELAY("delay"), //the delay for the train
   NEW_TIME("new time"); //the new time on the day
-  private final String typeOfTime;
+  private final String typeTime;
 
   /**
    * Constructor for TypeOfTime.
-   * @param typeOfTime the type of time
+   *
+   * @param typeOfTime the type of time.
    */
-  TypeOfTime(String typeOfTime){
-    this.typeOfTime = typeOfTime;
+  TypeOfTime(String typeOfTime) {
+    this.typeTime = typeOfTime;
   }
 
   /**
    * Returns the type of time.
+   *
    * @return the type of time as String
    */
-  public String getTypeOfTime(){
-    return typeOfTime;
+  public String getTypeTime() {
+    return typeTime;
   }
 }

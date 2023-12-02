@@ -1,4 +1,4 @@
-package edu.ntnu.stud.inputValidator;
+package edu.ntnu.stud.inputvalidator;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -6,7 +6,6 @@ import edu.ntnu.stud.utility.TypeOfTime;
 import edu.ntnu.stud.utility.ValidationResponses;
 import edu.ntnu.stud.station.Station;
 import java.time.LocalTime;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

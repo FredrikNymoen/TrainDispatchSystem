@@ -1,4 +1,4 @@
-package edu.ntnu.stud.trainDeparture;
+package edu.ntnu.stud.traindeparture;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
@@ -123,7 +123,7 @@ class TrainDepartureTest {
   @Test
   void negativeSetDestination() {
     trainDeparture.setDestination("Oslo");
-    assertNotEquals("Drammen", trainDeparture.getDestination());
+    assertNotEquals("Bergen", trainDeparture.getDestination());
   }
 
   /**

@@ -1,5 +1,5 @@
 
-package edu.ntnu.stud.trainDeparture;
+package edu.ntnu.stud.traindeparture;
 
 import java.time.LocalTime;
 
@@ -20,7 +20,7 @@ public class TrainDeparture {
   private LocalTime delay = LocalTime.parse("00:00"); //the trains delay
 
   /**
-   * Constructor for TrainDeparture
+   * Constructor for TrainDeparture.
    *
    * @param line          the line the train is on
    * @param trainNumber   the trains number
@@ -36,7 +36,7 @@ public class TrainDeparture {
   }
 
   /**
-   * Returns the track the train is on
+   * Returns the track the train is on.
    *
    * @return the track the train is on
    */
@@ -45,7 +45,7 @@ public class TrainDeparture {
   }
 
   /**
-   * Sets the track the train is on
+   * Sets the track the train is on.
    *
    * @param track the track the train is on
    */
@@ -54,7 +54,7 @@ public class TrainDeparture {
   }
 
   /**
-   * Returns the line to the train
+   * Returns the line to the train.
    *
    * @return the line to the train
    */
@@ -63,7 +63,7 @@ public class TrainDeparture {
   }
 
   /**
-   * Sets the line to the train
+   * Sets the line to the train.
    *
    * @param line the line to the train
    */
@@ -72,7 +72,7 @@ public class TrainDeparture {
   }
 
   /**
-   * Returns the trains number
+   * Returns the trains number.
    *
    * @return the trains number
    */
@@ -81,7 +81,7 @@ public class TrainDeparture {
   }
 
   /**
-   * Sets the trains number
+   * Sets the trains number.
    *
    * @param trainNumber the trains number
    */
@@ -90,7 +90,7 @@ public class TrainDeparture {
   }
 
   /**
-   * Returns the trains destination
+   * Returns the trains destination.
    *
    * @return the trains destination
    */
@@ -99,7 +99,7 @@ public class TrainDeparture {
   }
 
   /**
-   * Sets the trains destination
+   * Sets the trains destination.
    *
    * @param destination the trains destination
    */
@@ -108,7 +108,7 @@ public class TrainDeparture {
   }
 
   /**
-   * Returns the trains departure time
+   * Returns the trains departure time.
    *
    * @return the trains departure time
    */
@@ -117,7 +117,7 @@ public class TrainDeparture {
   }
 
   /**
-   * Sets the trains departure time
+   * Sets the trains departure time.
    *
    * @param departureTime the trains departure time
    */
@@ -126,7 +126,7 @@ public class TrainDeparture {
   }
 
   /**
-   * Returns the trains delay
+   * Returns the trains delay.
    *
    * @return the trains delay as a LocalTime object.
    */
@@ -135,7 +135,7 @@ public class TrainDeparture {
   }
 
   /**
-   * Sets the trains delay
+   * Sets the trains delay.
    *
    * @param delay the trains delay as a LocalTime object.
    */

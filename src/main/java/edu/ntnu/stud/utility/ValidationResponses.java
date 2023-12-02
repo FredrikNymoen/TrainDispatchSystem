@@ -22,19 +22,19 @@ public enum ValidationResponses {
   INVALID_LINE("The line can only contain letters and numbers"), //error message for line
   INVALID_TRACK_NUMBER("The track has to be a number between 0 and 100"), //error message for track
   INVALID_TIME_FORMAT(
-      "The time has to be in the format HH:MM (hours between 0 and 23, and minutes between 0 and 59)"), //error message for time
+      "The time must be in HH:MM format (hours 0-23, minutes 0-59)."), // time format error message
   TIME_BEFORE_CURRENT_TIME("The time cannot be before the current time"), //error message for time
   DELAY_TOO_LONG("Train delays must be scheduled before midnight"); //error message for delay
 
-  private final String validationRespons; //the validation response
+  private final String validationResponse; //the validation response
 
   /**
    * Constructor for the ValidationResponses enum.
    *
-   * @param validationRespons the validation response
+   * @param validationResponse the validation response
    */
-  ValidationResponses(String validationRespons) {
-    this.validationRespons = validationRespons;
+  ValidationResponses(String validationResponse) {
+    this.validationResponse = validationResponse;
   }
 
   /**
@@ -42,7 +42,7 @@ public enum ValidationResponses {
    *
    * @return the validation response as String
    */
-  public String getValidationRespons() {
-    return validationRespons;
+  public String getValidationResponse() {
+    return validationResponse;
   }
 }

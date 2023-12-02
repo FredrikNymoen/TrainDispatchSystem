@@ -2,10 +2,9 @@ package edu.ntnu.stud.station;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import edu.ntnu.stud.trainDeparture.TrainDeparture;
+import edu.ntnu.stud.traindeparture.TrainDeparture;
 import java.time.LocalTime;
 import java.util.Iterator;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -146,7 +145,7 @@ class StationTest {
   void getSortedDepartures() {
     station.setTime(LocalTime.of(7,0));
     station.setDeparture(2, "Oslo", "RE30", LocalTime.of(21,0));
-    station.setDeparture(3, "Drammen", "RE10", LocalTime.of(5,0));
+    station.setDeparture(3, "Bergen", "RE10", LocalTime.of(5,0));
     Iterator<TrainDeparture> iterator = station.getSortedDepartures();
     assertEquals(1, iterator.next().getTrainNumber());
     assertEquals(2, iterator.next().getTrainNumber());

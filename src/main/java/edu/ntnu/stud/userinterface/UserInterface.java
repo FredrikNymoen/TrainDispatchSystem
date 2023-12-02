@@ -1,17 +1,16 @@
-package edu.ntnu.stud.userInterface;
+package edu.ntnu.stud.userinterface;
 
-import edu.ntnu.stud.utility.TrainOptions; //import the enum TrainOptions
-import edu.ntnu.stud.utility.MenuOptions; //import the class Utility with static variables
-import edu.ntnu.stud.utility.ValidationResponses; //import the enum ValidationResponses
-import edu.ntnu.stud.utility.TypeOfTime; //import the enum TypeOfTime
-import edu.ntnu.stud.station.Station;
-import edu.ntnu.stud.trainDeparture.TrainDeparture;
-import edu.ntnu.stud.inputValidator.InputValidator;
+import edu.ntnu.stud.inputvalidator.InputValidator;
 import edu.ntnu.stud.printer.Printer;
+import edu.ntnu.stud.station.Station;
+import edu.ntnu.stud.traindeparture.TrainDeparture;
+import edu.ntnu.stud.utility.MenuOptions; //import the class Utility with static variables
+import edu.ntnu.stud.utility.TrainOptions; //import the enum TrainOptions
+import edu.ntnu.stud.utility.TypeOfTime; //import the enum TypeOfTime
+import edu.ntnu.stud.utility.ValidationResponses; //import the enum ValidationResponses
 import java.time.LocalTime;
 import java.util.Iterator;
 import java.util.Scanner;
-
 
 /**
  * This class represents the user interface for the train dispatch application. It calls the methods
@@ -68,28 +67,28 @@ public class UserInterface {
 
       switch (choice) {
         case MenuOptions.SHOW_DEPARTURES -> isEmptyDepartures(
-            TrainOptions.GET_DEPARTURES); //If the train list isn't empty, show all the departures sorted by departure time
+            TrainOptions.GET_DEPARTURES); //checks if hashmap is empty, if not: print all departures
         case MenuOptions.SET_DEPARTURE -> setDeparture(); //set a new departure
         case MenuOptions.SET_TRACK -> isEmptyDepartures(
             TrainOptions.SET_TRACK); //If the train list isn't empty, set a track for a train
         case MenuOptions.SET_DELAY -> isEmptyDepartures(
             TrainOptions.SET_DELAY); //If the train list isn't empty, set a delay for a train
         case MenuOptions.SEARCH_TRAIN_BY_NUMBER -> isEmptyDepartures(
-            TrainOptions.SEARCH_FOR_TRAIN_BY_NUMBER); //If the train list isn't empty, search for a train by train number
+            TrainOptions.SEARCH_FOR_TRAIN_BY_NUMBER); //if a train exists, search by number
         case MenuOptions.SEARCH_TRAIN_BY_DESTINATION -> isEmptyDepartures(
-            TrainOptions.SEARCH_FOR_TRAIN_BY_DESTINATION); //If the train list isn't empty, search for a train by destination
+            TrainOptions.SEARCH_FOR_TRAIN_BY_DESTINATION); //list not empty, search by destination
         case MenuOptions.UPDATE_TIME -> updateTime(); //update the time
         case MenuOptions.QUIT -> quit(); //quit the application
         default ->
-            printer.printWrongNumber(); //if the user types a number that isn't in the menu, print an error message
+            printer.printWrongNumber(); //if user types invalid number, print error
       }
     }
   }
 
   /**
    * Makes the user write a train number, destination, line and departure time. Then it makes a
-   * traindeparture object with a method in station, and adds it to the hashmap. At last, it calls
-   * the method that prints the traindeparture.
+   * train-departure object with a method in station, and adds it to the hashmap. At last, it calls
+   * the method that prints the train-departure.
    */
   public void setDeparture() {
     printer.printSeparator();
@@ -103,8 +102,7 @@ public class UserInterface {
   /**
    * Makes the user write a train number until it is valid.
    *
-   * @param makingNewTrainDeparture if true, the method will print an error message if the train number
-   *                             already exists
+   * @param makingNewTrainDeparture If true, method prints error if train exists
    * @return the train number as an integer
    */
   public int askForTrainNumber(boolean makingNewTrainDeparture) {
@@ -180,7 +178,7 @@ public class UserInterface {
     boolean flag = false;
     String time = "";
     do {
-      printer.printWriteTime(typeOfTime.getTypeOfTime());
+      printer.printWriteTime(typeOfTime.getTypeTime());
       time = inputReader.nextLine();
       switch (validator.readValidLocalTime(time, station.getTime(), typeOfTime)) {
         case VALID -> flag = true;
@@ -203,12 +201,11 @@ public class UserInterface {
     do {
       printer.printWriteTrack();
       track = inputReader.nextLine();
-      switch (validator.readValidTrack(track)) {
-        case VALID -> flag = true;
-        default ->
-            printer.printErrorMessage(ValidationResponses.INVALID_TRACK_NUMBER);
+      if (validator.readValidTrack(track) == ValidationResponses.VALID) {
+        flag = true;
+      } else {
+        printer.printErrorMessage(ValidationResponses.INVALID_TRACK_NUMBER);
       }
-
     } while (!flag);
     return Integer.parseInt(track);
   }
@@ -242,7 +239,7 @@ public class UserInterface {
    */
   public void setTrack() {
     getDepartures(
-        false); //false because we don't only want to show the departures. We also want to set a track.
+        false); //false, because we don't want a separator after the train departures
     printer.printSetTrack();
     int trainNumber = askForTrainNumber(false);
     if (station.checkIfTrainNumberExist(trainNumber)) {
@@ -289,23 +286,20 @@ public class UserInterface {
    */
   public void addDelay() {
     getDepartures(
-        false); //false because we don't only want to show the departures. We also want to add delay.
+        false); //false, because we don't want a separator after the train departures
     printer.printSetDelay();
     int trainNumber = askForTrainNumber(
         false); //false because we don't want an error message if the train number exist
 
     if (station.checkIfTrainNumberExist(trainNumber)) {
       LocalTime delay = askForTime(TypeOfTime.DELAY);
-      switch (validator.readValidDelay(station.getTrainDeparture(trainNumber).getLatestTime(),
-          delay)) {
-        case VALID -> {
-          station.setDelayForTrain(trainNumber, delay);
-          showDeparture(trainNumber);
-        }
-        case DELAY_TOO_LONG -> {
-          printer.printErrorMessage(ValidationResponses.DELAY_TOO_LONG);
-          askForNewSearch(TrainOptions.SET_DELAY);
-        }
+      if (validator.readValidDelay(station.getTrainDeparture(trainNumber).getLatestTime(),
+          delay) == ValidationResponses.VALID) { //valid
+        station.setDelayForTrain(trainNumber, delay);
+        showDeparture(trainNumber);
+      } else { //delays train past midnight
+        printer.printErrorMessage(ValidationResponses.DELAY_TOO_LONG);
+        askForNewSearch(TrainOptions.SET_DELAY);
       }
     } else {
       printer.printErrorMessage(ValidationResponses.TRAIN_NUMBER_NOT_EXIST);
@@ -321,8 +315,10 @@ public class UserInterface {
     printer.printSeparator();
     printer.printUpdateTheTime(station.getTime());
     LocalTime time = askForTime(TypeOfTime.NEW_TIME);
-    station.setTime(time);
-    printer.printNewTime(station.getTime());
+    if (!time.equals(station.getTime())) {
+      station.setTime(time);
+      printer.printNewTime(station.getTime());
+    }
     printer.printSeparator();
   }
 
@@ -333,7 +329,7 @@ public class UserInterface {
    */
   public void searchForTrainByNumber() {
     getDepartures(
-        false); //false because we don't want a separator between the departures and the search for train by number
+        false); //false, because we don't want a separator after the train departures
     printer.printSearchForTrainByNumber();
     int trainNumber = askForTrainNumber(
         false); //false because we don't want an error message if the train number exist
@@ -379,12 +375,12 @@ public class UserInterface {
   public void isEmptyDepartures(TrainOptions function) {
     if (station.getSortedDepartures().hasNext()) {
       switch (function) {
-        case GET_DEPARTURES ->
-            getDepartures(true); //true because we only want to show the departures
         case SET_TRACK -> setTrack();
         case SET_DELAY -> addDelay();
         case SEARCH_FOR_TRAIN_BY_NUMBER -> searchForTrainByNumber();
         case SEARCH_FOR_TRAIN_BY_DESTINATION -> searchForTrainByDestination();
+        default -> // (case GET_DEPARTURES)
+            getDepartures(true); //true because we only want to show the departures
       }
     } else {
       printer.printErrorMessage(ValidationResponses.NO_TRAIN_DEPARTURES);
@@ -398,7 +394,7 @@ public class UserInterface {
     station.setDeparture(61, "Trondheim", "RE30", LocalTime.parse("10:00"));
     station.setDeparture(65, "Oslo", "RE31", LocalTime.parse("11:30"));
     station.setDeparture(71, "Bergen", "L50", LocalTime.parse("13:45"));
-    station.setDeparture(74, "Stavanger", "L32", LocalTime.parse("15:15"));
+    station.setDeparture(74, "Oslo", "L32", LocalTime.parse("15:15"));
     station.setDeparture(78, "Drammen", "RE33", LocalTime.parse("17:30"));
   }
 

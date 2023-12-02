@@ -1,6 +1,6 @@
 package edu.ntnu.stud.station;
 
-import edu.ntnu.stud.trainDeparture.TrainDeparture;
+import edu.ntnu.stud.traindeparture.TrainDeparture;
 import java.time.LocalTime;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -17,7 +17,7 @@ import java.util.Iterator;
 public class Station {
 
   private LocalTime time = LocalTime.parse("00:00"); //the current time. Default is 00:00.
-  private HashMap<Integer, TrainDeparture> departures; //the trains that are departing from the station is stored in a HashMap
+  private HashMap<Integer, TrainDeparture> departures; //train departures stored in this HashMap
 
   /**
    * Constructor for Station. Initializes the HashMap departures.
@@ -42,7 +42,7 @@ public class Station {
   }
 
   /**
-   * Returns the current time
+   * Returns the current time.
    *
    * @return the current time as LocalTime
    */
@@ -51,7 +51,7 @@ public class Station {
   }
 
   /**
-   * Updates the current time
+   * Updates the current time.
    *
    * @param time the new time
    */
@@ -60,7 +60,7 @@ public class Station {
   }
 
   /**
-   * sets the track for a train
+   * sets the track for a train.
    *
    * @param trainNumber the trains number
    * @param track       the track the train is set to
@@ -70,7 +70,7 @@ public class Station {
   }
 
   /**
-   * sets the delay for a train
+   * sets the delay for a train.
    *
    * @param trainNumber the trains number
    * @param delay       the delay to the train
@@ -80,7 +80,7 @@ public class Station {
   }
 
   /**
-   * Gets the train departure with the given train number
+   * Gets the train departure with the given train number.
    *
    * @param trainNumber the trains number
    * @return the TrainDeparture object with the given train number
@@ -98,12 +98,12 @@ public class Station {
    */
   public Iterator<TrainDeparture> searchForTrainByDestination(String destination) {
     return departures.values().stream() // Convert to stream
-        .filter(traindeparture -> !traindeparture.getDepartureTime()
-            .isBefore(time)) //filtrerer ut alle avganger som er før klokken
+        .filter(traindeparture -> !traindeparture.getLatestTime()
+            .isBefore(time)) //filters out all departures before the current time
         .filter(traindeparture -> traindeparture.getDestination()
-            .equals(destination)) // Filter by destination
+            .equals(destination)) //filter by destination
         .sorted(Comparator.comparing(
-            TrainDeparture::getDepartureTime)) // Sort by the train departures original departure time
+            TrainDeparture::getDepartureTime)) // Sort by the trains original departure time
         .toList() // Collect into a list
         .iterator(); // Obtain iterator from the list
   }
@@ -115,16 +115,16 @@ public class Station {
    */
   public Iterator<TrainDeparture> getSortedDepartures() {
     return departures.values().stream() // Convert to stream
-        .filter(traindeparture -> !traindeparture.getDepartureTime()
-            .isBefore(time)) //filtrerer ut alle avganger som er før klokken
+        .filter(traindeparture -> !traindeparture.getLatestTime()
+            .isBefore(time)) //filters out all departures before the current tim
         .sorted(Comparator.comparing(
-            TrainDeparture::getDepartureTime)) // Sort by the train departures original departure time
-        .toList() // Collect into a list
-        .iterator(); // Obtain iterator from the list
+            TrainDeparture::getDepartureTime)) //sort by the trains original departure time
+        .toList() //collect into a list
+        .iterator(); //obtain iterator from the list
   }
 
   /**
-   * Checks if the train number exists in the departures HashMap
+   * Checks if the train number exists in the departures HashMap.
    *
    * @param trainNumber the trains number
    * @return true if the train number exists in the departures HashMap, false if not
@@ -134,7 +134,7 @@ public class Station {
   }
 
   /**
-   * Checks if the train with the given train number has departed
+   * Checks if the train with the given train number has departed.
    *
    * @param trainNumber the trains number
    * @return true if the train with the given train number has departed, false if not
