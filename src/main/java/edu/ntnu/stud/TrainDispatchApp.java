@@ -1,22 +1,22 @@
 package edu.ntnu.stud;
 
-import edu.ntnu.stud.userinterface.UserInterface;
+import edu.ntnu.stud.inputhandler.InputHandler;
 
 /**
  * This is the main class for the train dispatch application.
  */
 public class TrainDispatchApp {
 
-  private UserInterface userInterface;
+  private InputHandler inputHandler;
 
   public void init() {
-    userInterface = new UserInterface();
+    inputHandler = new InputHandler();
   }
 
   public void start() {
-    userInterface.printWelcome();
-    userInterface.makeInitialDepartures();
-    userInterface.menu();
+    inputHandler.printWelcome();
+    inputHandler.makeInitialDepartures();
+    inputHandler.menu();
   }
 
   public static void main(String[] args) {

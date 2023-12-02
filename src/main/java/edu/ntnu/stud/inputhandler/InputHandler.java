@@ -1,4 +1,4 @@
-package edu.ntnu.stud.userinterface;
+package edu.ntnu.stud.inputhandler;
 
 import edu.ntnu.stud.inputvalidator.InputValidator;
 import edu.ntnu.stud.printer.Printer;
@@ -13,7 +13,7 @@ import java.util.Iterator;
 import java.util.Scanner;
 
 /**
- * This class represents the user interface for the train dispatch application. It calls the methods
+ * This class is responsible for reading user inputs. It calls the methods
  * from other objects to validate user input, print messages and perform actions. It also contains
  * the main loop of the application.
  *
@@ -23,7 +23,7 @@ import java.util.Scanner;
  * @see Printer
  * @see Station
  */
-public class UserInterface {
+public class InputHandler {
 
   private final Scanner inputReader; //Scanner for reading user input
   private final InputValidator validator; //InputValidator for validating user input
@@ -35,7 +35,7 @@ public class UserInterface {
    * This constructor initializes objects from the Scanner, Station,
    * InputValidator and Printer classes.
    */
-  public UserInterface() {
+  public InputHandler() {
     inputReader = new Scanner(System.in);
     station = new Station();
     validator = new InputValidator();
