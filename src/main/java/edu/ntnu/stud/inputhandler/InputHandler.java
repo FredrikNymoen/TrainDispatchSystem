@@ -4,7 +4,7 @@ import edu.ntnu.stud.inputvalidator.InputValidator;
 import edu.ntnu.stud.printer.Printer;
 import edu.ntnu.stud.station.Station;
 import edu.ntnu.stud.traindeparture.TrainDeparture;
-import edu.ntnu.stud.utility.MenuOptions; //import the class Utility with static variables
+import edu.ntnu.stud.utility.MenuOptions; //import the enum with the numbers for the menu
 import edu.ntnu.stud.utility.TrainOptions; //import the enum TrainOptions
 import edu.ntnu.stud.utility.TypeOfTime; //import the enum TypeOfTime
 import edu.ntnu.stud.utility.ValidationResponses; //import the enum ValidationResponses
@@ -13,9 +13,9 @@ import java.util.Iterator;
 import java.util.Scanner;
 
 /**
- * This class is responsible for reading user inputs. It calls the methods
- * from other objects to validate user input, print messages and perform actions. It also contains
- * the main loop of the application.
+ * This class is responsible for reading user inputs. It calls the methods from other objects to
+ * validate user input, print messages and perform actions. It also contains the main loop of the
+ * application.
  *
  * @author Fredrik Nymoen
  * @version v1.5.0 (2023-11-28)
@@ -32,8 +32,8 @@ public class InputHandler {
   private String choice = "";
 
   /**
-   * This constructor initializes objects from the Scanner, Station,
-   * InputValidator and Printer classes.
+   * This constructor initializes objects from the Scanner, Station, InputValidator and Printer
+   * classes.
    */
   public InputHandler() {
     inputReader = new Scanner(System.in);
@@ -57,30 +57,45 @@ public class InputHandler {
   }
 
   /**
+   * Returns the menu option based on the user input.
+   *
+   * @param choice the user input
+   * @return the menu option
+   */
+  public MenuOptions getMenuOptionByInput(String choice) {
+    MenuOptions menuOption = MenuOptions.INVALID_INPUT; //sets the default option to invalid input
+    for (MenuOptions option : MenuOptions.values()) { //loops through all the options
+      if (option.getNumber().equals(choice)) { //if the user input matches the option number
+        menuOption = option; //set the menu option to the option
+      }
+    }
+    return menuOption;
+  }
+
+  /**
    * Presents the menu for the user, and awaits input from the user. The user has 8 different
    * options from the menu.
    */
   public void menu() {
-    while (!choice.equals(MenuOptions.QUIT)) {
+    while (!choice.equals(MenuOptions.QUIT.getNumber())) {
       printMenu(); //print menu
       choice = inputReader.nextLine();
 
-      switch (choice) {
-        case MenuOptions.SHOW_DEPARTURES -> isEmptyDepartures(
+      switch (getMenuOptionByInput(choice)) {
+        case SHOW_DEPARTURES -> isEmptyDepartures(
             TrainOptions.GET_DEPARTURES); //checks if hashmap is empty, if not: print all departures
-        case MenuOptions.SET_DEPARTURE -> setDeparture(); //set a new departure
-        case MenuOptions.SET_TRACK -> isEmptyDepartures(
+        case SET_DEPARTURE -> setDeparture(); //set a new departure
+        case SET_TRACK -> isEmptyDepartures(
             TrainOptions.SET_TRACK); //If the train list isn't empty, set a track for a train
-        case MenuOptions.SET_DELAY -> isEmptyDepartures(
+        case SET_DELAY -> isEmptyDepartures(
             TrainOptions.SET_DELAY); //If the train list isn't empty, set a delay for a train
-        case MenuOptions.SEARCH_TRAIN_BY_NUMBER -> isEmptyDepartures(
+        case SEARCH_TRAIN_BY_NUMBER -> isEmptyDepartures(
             TrainOptions.SEARCH_FOR_TRAIN_BY_NUMBER); //if a train exists, search by number
-        case MenuOptions.SEARCH_TRAIN_BY_DESTINATION -> isEmptyDepartures(
-            TrainOptions.SEARCH_FOR_TRAIN_BY_DESTINATION); //list not empty, search by destination
-        case MenuOptions.UPDATE_TIME -> updateTime(); //update the time
-        case MenuOptions.QUIT -> quit(); //quit the application
-        default ->
-            printer.printWrongNumber(); //if user types invalid number, print error
+        case SEARCH_TRAIN_BY_DESTINATION -> isEmptyDepartures(
+            TrainOptions.SEARCH_FOR_TRAIN_BY_DESTINATION);  //list not empty, search by destination
+        case UPDATE_TIME -> updateTime(); //update the time
+        case QUIT -> quit(); //quit the application
+        default -> printer.printWrongNumber(); //if user writes something that isn't on the menu
       }
     }
   }

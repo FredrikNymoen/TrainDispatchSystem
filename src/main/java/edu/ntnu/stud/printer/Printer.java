@@ -2,6 +2,7 @@ package edu.ntnu.stud.printer;
 
 import edu.ntnu.stud.traindeparture.TrainDeparture;
 import edu.ntnu.stud.utility.ColorPrint;
+import edu.ntnu.stud.utility.MenuOptions;
 import edu.ntnu.stud.utility.ValidationResponses;
 import java.time.LocalTime;
 
@@ -26,7 +27,7 @@ public class Printer {
   private final String trainOutputPlacementWhiteLines =
       String.join(ColorPrint.ANSI_WHITE + " | " + ColorPrint.ANSI_RESET, tablePlacement);
 
-  private final String[] menuOptions = {
+  private final String[] menuOptionsName = {
       "Show train departures",
       "Add train departure",
       "Set Track for Train Departure",
@@ -70,11 +71,12 @@ public class Printer {
    */
   public void printMenu(LocalTime currentTime) {
     printCurrentTime(currentTime);
-    for (int i = 0; i < menuOptions.length; i++) {
-      System.out.println(
-          ColorPrint.ANSI_WHITE + "[Type " + (i + 1) + "]:" + ColorPrint.ANSI_RESET + " "
-              + menuOptions[i]);
-    }
+      for (int i = 0; i < menuOptionsName.length; i++) {
+        MenuOptions action = MenuOptions.values()[i];
+        System.out.println(
+            ColorPrint.ANSI_WHITE + "[Type " + action.getNumber() + "]:" + ColorPrint.ANSI_RESET + " "
+                + menuOptionsName[i]);
+      }
     printArrow();
   }
 
