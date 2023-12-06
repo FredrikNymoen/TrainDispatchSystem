@@ -21,5 +21,4 @@ public class ColorPrint {
   public static final String ANSI_BOLD = "\u001B[1m"; //makes the text bold
   public static final String ANSI_UNDERLINE = "\u001B[4m"; //underlines the text
   public static final String ANSI_BLACK_BACKGROUND = "\u001B[40m"; //background color turns black
-
 }

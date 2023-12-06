@@ -27,7 +27,7 @@ public class Printer {
   private final String trainOutputPlacementWhiteLines =
       String.join(ColorPrint.ANSI_WHITE + " | " + ColorPrint.ANSI_RESET, tablePlacement);
 
-  private final String[] menuOptionsName = {
+  private final String[] menuOptionsName = { //the menu options
       "Show train departures",
       "Add train departure",
       "Set Track for Train Departure",
@@ -71,12 +71,12 @@ public class Printer {
    */
   public void printMenu(LocalTime currentTime) {
     printCurrentTime(currentTime);
-      for (int i = 0; i < menuOptionsName.length; i++) {
-        MenuOptions action = MenuOptions.values()[i];
-        System.out.println(
-            ColorPrint.ANSI_WHITE + "[Type " + action.getNumber() + "]:" + ColorPrint.ANSI_RESET + " "
-                + menuOptionsName[i]);
-      }
+    for (int i = 0; i < menuOptionsName.length; i++) {
+      MenuOptions action = MenuOptions.values()[i];
+      System.out.println(
+          ColorPrint.ANSI_WHITE + "[Type " + action.getNumber() + "]:" + ColorPrint.ANSI_RESET + " "
+              + menuOptionsName[i]);
+    }
     printArrow();
   }
 

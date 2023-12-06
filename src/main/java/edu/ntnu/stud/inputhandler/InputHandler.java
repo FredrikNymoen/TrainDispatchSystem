@@ -50,19 +50,12 @@ public class InputHandler {
   }
 
   /**
-   * Calls the method that prints the menu.
-   */
-  public void printMenu() {
-    printer.printMenu(station.getTime());
-  }
-
-  /**
    * Returns the menu option based on the user input.
    *
    * @param choice the user input
    * @return the menu option
    */
-  public MenuOptions getMenuOptionByInput(String choice) {
+  private MenuOptions getMenuOptionByInput(String choice) {
     MenuOptions menuOption = MenuOptions.INVALID_INPUT; //sets the default option to invalid input
     for (MenuOptions option : MenuOptions.values()) { //loops through all the options
       if (option.getNumber().equals(choice)) { //if the user input matches the option number
@@ -74,11 +67,11 @@ public class InputHandler {
 
   /**
    * Presents the menu for the user, and awaits input from the user. The user has 8 different
-   * options from the menu.
+   * options from the menu. This method contains the main loop of the application.
    */
   public void menu() {
     while (!choice.equals(MenuOptions.QUIT.getNumber())) {
-      printMenu(); //print menu
+      printer.printMenu(station.getTime()); //print menu
       choice = inputReader.nextLine();
 
       switch (getMenuOptionByInput(choice)) {
@@ -105,7 +98,7 @@ public class InputHandler {
    * train-departure object with a method in station, and adds it to the hashmap. At last, it calls
    * the method that prints the train-departure.
    */
-  public void setDeparture() {
+  private void setDeparture() {
     printer.printSeparator();
     int trainNumber = askForTrainNumber(
         true); //true because we want an error message if the train number exist
@@ -120,7 +113,7 @@ public class InputHandler {
    * @param makingNewTrainDeparture If true, method prints error if train exists
    * @return the train number as an integer
    */
-  public int askForTrainNumber(boolean makingNewTrainDeparture) {
+  private int askForTrainNumber(boolean makingNewTrainDeparture) {
     boolean flag = false;
     String trainNumber = "";
     do {
@@ -141,7 +134,7 @@ public class InputHandler {
    *
    * @return the destination as a string
    */
-  public String askForDestination() {
+  private String askForDestination() {
     boolean flag = false;
     String destination = "";
     do {
@@ -166,7 +159,7 @@ public class InputHandler {
    *
    * @return the line as a string
    */
-  public String askForLine() {
+  private String askForLine() {
     boolean flag = false;
     String line = "";
     do {
@@ -189,7 +182,7 @@ public class InputHandler {
    * @param typeOfTime the type of time that is asked for (departure time, delay or new time)
    * @return the time as a LocalTime object
    */
-  public LocalTime askForTime(TypeOfTime typeOfTime) {
+  private LocalTime askForTime(TypeOfTime typeOfTime) {
     boolean flag = false;
     String time = "";
     do {
@@ -210,7 +203,7 @@ public class InputHandler {
    *
    * @return the track number as an integer
    */
-  public int askForTrackNumber() {
+  private int askForTrackNumber() {
     boolean flag = false;
     String track = "";
     do {
@@ -230,7 +223,7 @@ public class InputHandler {
    *
    * @param trainNumber the train number of the train departure that is to be printed
    */
-  public void showDeparture(int trainNumber) {
+  private void showDeparture(int trainNumber) {
     printer.printHeader();
     printer.printTrainDeparture(station.getTrainDeparture(trainNumber));
     printer.printSeparator();
@@ -239,7 +232,7 @@ public class InputHandler {
   /**
    * Prints all the train departures that haven't left the station yet, sorted by departure time.
    */
-  public void getDepartures(boolean onlyShowsDepartures) {
+  private void getDepartures(boolean onlyShowsDepartures) {
     printer.printSmallSeparator();
     printer.printHeader();
     station.getSortedDepartures().forEachRemaining(printer::printTrainDeparture);
@@ -252,7 +245,7 @@ public class InputHandler {
    * Makes the user write a train number until it is valid. Then it makes the user write a track
    * number until it is valid. Then it calls the method that sets the track for the train.
    */
-  public void setTrack() {
+  private void setTrack() {
     getDepartures(
         false); //false, because we don't want a separator after the train departures
     printer.printSetTrack();
@@ -277,7 +270,7 @@ public class InputHandler {
    * @param trainOption option that the user chose from the menu (set track, set delay, search for
    *                    train by number or search for train by destination)
    */
-  public void askForNewSearch(TrainOptions trainOption) {
+  private void askForNewSearch(TrainOptions trainOption) {
     boolean flag = false;
     do {
       printer.printBackToMenuQuestion();
@@ -299,7 +292,7 @@ public class InputHandler {
    * Makes the user write a train number until it is valid. Then it makes the user write a delay
    * until it is valid. Then it calls the method that sets the delay for the train.
    */
-  public void addDelay() {
+  private void addDelay() {
     getDepartures(
         false); //false, because we don't want a separator after the train departures
     printer.printSetDelay();
@@ -326,7 +319,7 @@ public class InputHandler {
    * Updates the time. Calls the method that removes all the train departures that have left the
    * station.
    */
-  public void updateTime() {
+  private void updateTime() {
     printer.printSeparator();
     printer.printUpdateTheTime(station.getTime());
     LocalTime time = askForTime(TypeOfTime.NEW_TIME);
@@ -342,7 +335,7 @@ public class InputHandler {
    * Makes the user write a train number until it is valid. Then it calls the method that prints the
    * train departure based on train number
    */
-  public void searchForTrainByNumber() {
+  private void searchForTrainByNumber() {
     getDepartures(
         false); //false, because we don't want a separator after the train departures
     printer.printSearchForTrainByNumber();
@@ -366,7 +359,7 @@ public class InputHandler {
    * Makes the user write a destination until it is valid. Then it calls the method that prints all
    * the train departures that have the same destination as the one the user wrote.
    */
-  public void searchForTrainByDestination() {
+  private void searchForTrainByDestination() {
     getDepartures(false);
     printer.printSearchForTrainByDestination();
     String destination = askForDestination();
@@ -387,7 +380,7 @@ public class InputHandler {
    *
    * @param function the method that the user chose from the menu
    */
-  public void isEmptyDepartures(TrainOptions function) {
+  private void isEmptyDepartures(TrainOptions function) {
     if (station.getSortedDepartures().hasNext()) {
       switch (function) {
         case SET_TRACK -> setTrack();
@@ -416,7 +409,7 @@ public class InputHandler {
   /**
    * Prints a goodbye message.
    */
-  public void quit() {
+  private void quit() {
     printer.printGoodbye();
   }
 }
