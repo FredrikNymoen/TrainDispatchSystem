@@ -1,7 +1,5 @@
-package edu.ntnu.stud.inputhandler;
+package edu.ntnu.stud.userinterface;
 
-import edu.ntnu.stud.inputvalidator.InputValidator;
-import edu.ntnu.stud.printer.Printer;
 import edu.ntnu.stud.station.Station;
 import edu.ntnu.stud.traindeparture.TrainDeparture;
 import edu.ntnu.stud.utility.MenuOptions; //import the enum with the numbers for the menu
@@ -412,4 +410,5 @@ public class InputHandler {
   private void quit() {
     printer.printGoodbye();
   }
+
 }

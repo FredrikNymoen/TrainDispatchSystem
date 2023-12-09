@@ -194,8 +194,5 @@ class TrainDepartureTest {
     trainDeparture.setDelay(delay);
     assertEquals(LocalTime.of(10, 0), trainDeparture.getLatestTime(), "GetLatestTime: Returns the correct latest time.");
 
-
-
-
   }
 }

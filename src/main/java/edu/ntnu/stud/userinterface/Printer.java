@@ -1,4 +1,4 @@
-package edu.ntnu.stud.printer;
+package edu.ntnu.stud.userinterface;
 
 import edu.ntnu.stud.traindeparture.TrainDeparture;
 import edu.ntnu.stud.utility.ColorPrint;

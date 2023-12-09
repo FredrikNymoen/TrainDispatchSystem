@@ -1,4 +1,4 @@
-package edu.ntnu.stud.inputvalidator;
+package edu.ntnu.stud.userinterface;
 
 import edu.ntnu.stud.station.Station;
 import edu.ntnu.stud.utility.TypeOfTime;

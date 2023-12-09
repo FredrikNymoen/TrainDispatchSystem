@@ -1,4 +1,4 @@
-package edu.ntnu.stud.inputvalidator;
+package edu.ntnu.stud.userinterface;
 
 import static org.junit.jupiter.api.Assertions.*;
 

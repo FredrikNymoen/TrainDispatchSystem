@@ -1,6 +1,6 @@
 package edu.ntnu.stud;
 
-import edu.ntnu.stud.inputhandler.InputHandler;
+import edu.ntnu.stud.userinterface.InputHandler;
 
 /**
  * This is the main class for the train dispatch application.
