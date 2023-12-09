@@ -10,7 +10,7 @@ STUDENT ID = "Your ID"
 This project involved developing a train departure system. It includes functionality such as displaying train departures, adding new departures, assigning tracks to departures, recording delays, searching for departures by train number, searching for departures by destination, and updating the time. The system has some limitations: supporting only one station and handling time within a single day.
 
 ## Project structure
-src 
+src
 ├── main
 │   └── java
 │       ├── station
@@ -41,16 +41,16 @@ https://github.com/NTNU-BIDATA-IDATG1003-2023/mappe-idatg1003-traindispatchsyste
 
 ## How to run the project
 
-The main class is TraindDispatchApp.java, and therefore starts the system. The system is limited to 24 hours, and will start at the time 00:00. The program will show a list of options, and the user can choose an option by typing the corresponding number. The options are as following:
+The main class is TraindDispatchApp.java, and therefore starts the system. The system is limited to 24 hours, and will start at the time 00:00. The program will show a list of options, and the user can choose an option by typing the corresponding number. The options are as following:<br>
 
-[Type 1]: Show train departures
-[Type 2]: Add train departure
-[Type 3]: Set Track for Train Departure
-[Type 4]: Delay Train Departure
-[Type 5]: Search by Train Number
-[Type 6]: Search by Destination
-[Type 7]: Update the time
-[Type 8]: Quit Application
+[Type 1]: Show train departures<br>
+[Type 2]: Add train departure<br>
+[Type 3]: Set Track for Train Departure<br>
+[Type 4]: Delay Train Departure<br>
+[Type 5]: Search by Train Number<br>
+[Type 6]: Search by Destination<br>
+[Type 7]: Update the time<br>
+[Type 8]: Quit Application<br>
 
 The user can choose an option by typing the corresponding number, and the program will then execute the corresponding method. The user can quit the application by typing 8.
 
