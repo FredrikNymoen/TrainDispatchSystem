@@ -2,31 +2,62 @@
 # Portfolio project IDATA1003 - 2023
 This file uses Mark Down syntax. For more information see [here](https://www.markdownguide.org/basic-syntax/).
 
-STUDENT NAME = "Your name"  
+STUDENT NAME = "Fredrik Nymoen"  
 STUDENT ID = "Your ID"
 
 ## Project description
 
-[//]: # (TODO: Write a short description of your project/product here.)
+This project involved developing a train departure system. It includes functionality such as displaying train departures, adding new departures, assigning tracks to departures, recording delays, searching for departures by train number, searching for departures by destination, and updating the time. The system has some limitations: supporting only one station and handling time within a single day.
 
 ## Project structure
-
-[//]: # (TODO: Describe the structure of your project here. How have you used packages in your structure. Where are all sourcefiles stored. Where are all JUnit-test classes stored. etc.)
+src 
+├── main
+│   └── java
+│       ├── station
+│       │   └── Station.java
+│       ├── traindeparture
+│       │   └── TrainDeparture.java
+│       ├── userinterface
+│       │   ├── InputHandler.java
+│       │   ├── InputValidator.java
+│       │   └── Printer.java
+│       └── utility
+│           ├── ColorPrint.java
+│           ├── MenuOptions.java
+│           ├── TrainOptions.java
+│           ├── TypeOfTime.java
+│           └── ValidationResponses.java
+└── test
+    └── java
+        ├── station
+        │   └── StationTest.java
+        ├── traindeparture
+        │   └── TrainDepartureTest.java
+        └── userinterface
+            └── InputValidatorTest.java
 
 ## Link to repository
-
-[//]: # (TODO: Include a link to your repository here.)
+https://github.com/NTNU-BIDATA-IDATG1003-2023/mappe-idatg1003-traindispatchsystem-FredrikNymoen
 
 ## How to run the project
 
-[//]: # (TODO: Describe how to run your project here. What is the main class? What is the main method?
-What is the input and output of the program? What is the expected behaviour of the program?)
+The main class is TraindDispatchApp.java, and therefore starts the system. The system is limited to 24 hours, and will start at the time 00:00. The program will show a list of options, and the user can choose an option by typing the corresponding number. The options are as following:
+
+[Type 1]: Show train departures
+[Type 2]: Add train departure
+[Type 3]: Set Track for Train Departure
+[Type 4]: Delay Train Departure
+[Type 5]: Search by Train Number
+[Type 6]: Search by Destination
+[Type 7]: Update the time
+[Type 8]: Quit Application
+
+The user can choose an option by typing the corresponding number, and the program will then execute the corresponding method. The user can quit the application by typing 8.
 
 ## How to run the tests
 
-[//]: # (TODO: Describe how to run the tests here.)
+The tests can be run by running the station.StationTest.java, traindeparture.TrainDepartureTest.java and userinterface.InputValidatorTest.java files. The tests can be run by right-clicking the file and choosing F.eks "Run 'StationTest.java'". The tests can also be run by clicking the green play button in the top right corner of the file.
 
 ## References
 
-[//]: # (TODO: Include references here, if any. For example, if you have used code from the course book, include a reference to the chapter.
-Or if you have used code from a website or other source, include a link to the source.)
+https://www.w3schools.blog/ansi-colors-java
