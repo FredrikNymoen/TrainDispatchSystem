@@ -10,6 +10,9 @@ STUDENT ID = "Your ID"
 This project involved developing a train departure system. It includes functionality such as displaying train departures, adding new departures, assigning tracks to departures, recording delays, searching for departures by train number, searching for departures by destination, and updating the time. The system has some limitations: supporting only one station and handling time within a single day.
 
 ## Project structure
+Maven project with the following structure:
+
+<code>
 src
 ├── main
 │   └── java
@@ -35,6 +38,7 @@ src
         │   └── TrainDepartureTest.java
         └── userinterface
             └── InputValidatorTest.java
+</code>
 
 ## Link to repository
 https://github.com/NTNU-BIDATA-IDATG1003-2023/mappe-idatg1003-traindispatchsystem-FredrikNymoen
