@@ -116,7 +116,7 @@ public class Station {
   public Iterator<TrainDeparture> getSortedDepartures() {
     return departures.values().stream() // Convert to stream
         .filter(traindeparture -> !traindeparture.getLatestTime()
-            .isBefore(time)) //filters out all departures before the current tim
+            .isBefore(time)) //filters out all departures before the current time
         .sorted(Comparator.comparing(
             TrainDeparture::getDepartureTime)) //sort by the trains original departure time
         .toList() //collect into a list

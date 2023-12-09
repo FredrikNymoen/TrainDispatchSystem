@@ -27,7 +27,7 @@ class TrainDepartureTest {
    */
   @Test
   void getTrack() {
-    assertEquals(-1, trainDeparture.getTrack());
+    assertEquals(-1, trainDeparture.getTrack(), "GetTrack: Returns the correct track.");
   }
 
   /**
@@ -36,7 +36,7 @@ class TrainDepartureTest {
   @Test
   void positiveSetTrack() {
     trainDeparture.setTrack(4);
-    assertEquals(4, trainDeparture.getTrack());
+    assertEquals(4, trainDeparture.getTrack(), "Positive setTrack: Track set.");
   }
 
   /**
@@ -45,7 +45,7 @@ class TrainDepartureTest {
   @Test
   void negativeSetTrack() {
     trainDeparture.setTrack(4);
-    assertNotEquals(-1, trainDeparture.getTrack());
+    assertNotEquals(-1, trainDeparture.getTrack(), "Negative setTrack: Track not set correctly.");
   }
 
   /**
@@ -53,7 +53,7 @@ class TrainDepartureTest {
    */
   @Test
   void getLine() {
-    assertEquals("RE30", trainDeparture.getLine());
+    assertEquals("RE30", trainDeparture.getLine(), "GetLine: Returns the correct line.");
   }
 
   /**
@@ -62,7 +62,7 @@ class TrainDepartureTest {
   @Test
   void positiveSetLine() {
     trainDeparture.setLine("RE20");
-    assertEquals("RE20", trainDeparture.getLine());
+    assertEquals("RE20", trainDeparture.getLine(), "Positive setLine: Line set.");
   }
 
   /**
@@ -71,7 +71,7 @@ class TrainDepartureTest {
   @Test
   void negativeSetLine() {
     trainDeparture.setLine("RE20");
-    assertNotEquals("RE30", trainDeparture.getLine());
+    assertNotEquals("RE30", trainDeparture.getLine(), "Negative setLine: Line not set correctly.");
   }
 
   /**
@@ -79,7 +79,7 @@ class TrainDepartureTest {
    */
   @Test
   void getTrainNumber() {
-    assertEquals(61, trainDeparture.getTrainNumber());
+    assertEquals(61, trainDeparture.getTrainNumber(), "GetTrainNumber: Returns the correct train number.");
   }
 
   /**
@@ -88,7 +88,7 @@ class TrainDepartureTest {
   @Test
   void positiveSetTrainNumber() {
     trainDeparture.setTrainNumber(63);
-    assertEquals(63, trainDeparture.getTrainNumber());
+    assertEquals(63, trainDeparture.getTrainNumber(), "Positive setTrainNumber: Train number set.");
   }
 
   /**
@@ -97,7 +97,7 @@ class TrainDepartureTest {
   @Test
   void negativeSetTrainNumber() {
     trainDeparture.setTrainNumber(63);
-    assertNotEquals(61, trainDeparture.getTrainNumber());
+    assertNotEquals(61, trainDeparture.getTrainNumber(), "Negative setTrainNumber: Train number not set correctly.");
   }
 
   /**
@@ -105,7 +105,7 @@ class TrainDepartureTest {
    */
   @Test
   void getDestination() {
-    assertEquals("Destination", trainDeparture.getDestination());
+    assertEquals("Destination", trainDeparture.getDestination(), "GetDestination: Returns the correct destination.");
   }
 
   /**
@@ -114,7 +114,7 @@ class TrainDepartureTest {
   @Test
   void positiveSetDestination() {
     trainDeparture.setDestination("Oslo");
-    assertEquals("Oslo", trainDeparture.getDestination());
+    assertEquals("Oslo", trainDeparture.getDestination(), "Positive setDestination: Destination set.");
   }
 
   /**
@@ -123,7 +123,7 @@ class TrainDepartureTest {
   @Test
   void negativeSetDestination() {
     trainDeparture.setDestination("Oslo");
-    assertNotEquals("Bergen", trainDeparture.getDestination());
+    assertNotEquals("Bergen", trainDeparture.getDestination(), "Negative setDestination: Destination not set correctly.");
   }
 
   /**
@@ -131,7 +131,7 @@ class TrainDepartureTest {
    */
   @Test
   void getDepartureTime() {
-    assertEquals(LocalTime.of(8, 0), trainDeparture.getDepartureTime());
+    assertEquals(LocalTime.of(8, 0), trainDeparture.getDepartureTime(), "GetDepartureTime: Returns the correct departure time.");
   }
 
   /**
@@ -141,7 +141,7 @@ class TrainDepartureTest {
   void positiveSetDepartureTime() {
     LocalTime departureTime = LocalTime.of(9, 0);
     trainDeparture.setDepartureTime(departureTime);
-    assertEquals(departureTime, trainDeparture.getDepartureTime());
+    assertEquals(departureTime, trainDeparture.getDepartureTime(), "Positive setDepartureTime: Departure time set.");
   }
 
   /**
@@ -151,7 +151,7 @@ class TrainDepartureTest {
   void negativeSetDepartureTime() {
     LocalTime departureTime = LocalTime.of(9, 0);
     trainDeparture.setDepartureTime(departureTime);
-    assertNotEquals(LocalTime.of(8, 0), trainDeparture.getDepartureTime());
+    assertNotEquals(LocalTime.of(8, 0), trainDeparture.getDepartureTime(), "Negative setDepartureTime: Departure time not set correctly.");
   }
 
   /**
@@ -159,7 +159,7 @@ class TrainDepartureTest {
    */
   @Test
   void getDelay() {
-    assertEquals(LocalTime.parse("00:00"), trainDeparture.getDelay());
+    assertEquals(LocalTime.parse("00:00"), trainDeparture.getDelay(), "GetDelay: Returns the correct delay.");
   }
 
   /**
@@ -169,7 +169,7 @@ class TrainDepartureTest {
   void positiveSetDelay() {
     LocalTime delay = LocalTime.of(0, 30);
     trainDeparture.setDelay(delay);
-    assertEquals(LocalTime.of(0, 30), trainDeparture.getDelay());
+    assertEquals(LocalTime.of(0, 30), trainDeparture.getDelay(), "Positive setDelay: Delay set.");
   }
 
   /**
@@ -179,7 +179,7 @@ class TrainDepartureTest {
   void negativeSetDelay() {
     LocalTime delay = LocalTime.of(0, 30);
     trainDeparture.setDelay(delay);
-    assertNotEquals(LocalTime.parse("00:00"), trainDeparture.getDelay());
+    assertNotEquals(LocalTime.parse("00:00"), trainDeparture.getDelay(), "Negative setDelay: Delay not set correctly.");
   }
 
   /**
@@ -192,6 +192,10 @@ class TrainDepartureTest {
     trainDeparture.setDepartureTime(departureTime);
     LocalTime delay = LocalTime.of(1, 0);
     trainDeparture.setDelay(delay);
-    assertEquals(LocalTime.of(10, 0), trainDeparture.getLatestTime());
+    assertEquals(LocalTime.of(10, 0), trainDeparture.getLatestTime(), "GetLatestTime: Returns the correct latest time.");
+
+
+
+
   }
 }
