@@ -3,7 +3,6 @@
 This file uses Mark Down syntax. For more information see [here](https://www.markdownguide.org/basic-syntax/).
 
 STUDENT NAME = "Fredrik Nymoen"  
-STUDENT ID = "Your ID"
 
 ## Project description
 
