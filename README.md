@@ -12,33 +12,36 @@ This project involved developing a train departure system. It includes functiona
 ## Project structure
 Maven project with the following structure:
 
-<code>
+```
 src
 ├── main
 │   └── java
-│       ├── station
-│       │   └── Station.java
-│       ├── traindeparture
-│       │   └── TrainDeparture.java
-│       ├── userinterface
-│       │   ├── InputHandler.java
-│       │   ├── InputValidator.java
-│       │   └── Printer.java
-│       └── utility
-│           ├── ColorPrint.java
-│           ├── MenuOptions.java
-│           ├── TrainOptions.java
-│           ├── TypeOfTime.java
-│           └── ValidationResponses.java
+│       └── edu.ntnu.stud
+│           ├── station
+│           │   └── Station.java
+│           ├── traindeparture
+│           │   └── TrainDeparture.java
+│           ├── userinterface
+│           │   ├── InputHandler.java
+│           │   ├── InputValidator.java
+│           │   └── Printer.java
+│           └── utility
+│               ├── ColorPrint.java
+│               ├── MenuOptions.java
+│               ├── TrainOptions.java
+│               ├── TypeOfTime.java
+│               └── ValidationResponses.java
 └── test
     └── java
-        ├── station
-        │   └── StationTest.java
-        ├── traindeparture
-        │   └── TrainDepartureTest.java
-        └── userinterface
-            └── InputValidatorTest.java
-</code>
+        └── edu.ntnu.stud
+            ├── station
+            │   └── StationTest.java
+            ├── traindeparture
+            │   └── TrainDepartureTest.java
+            └── userinterface
+                └── InputValidatorTest.java
+```
+
 
 ## Link to repository
 https://github.com/NTNU-BIDATA-IDATG1003-2023/mappe-idatg1003-traindispatchsystem-FredrikNymoen
