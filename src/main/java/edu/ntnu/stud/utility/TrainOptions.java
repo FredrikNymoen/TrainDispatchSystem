@@ -3,6 +3,9 @@ package edu.ntnu.stud.utility;
 /**
  * This enum contains the options for the user that relies on that the train-departure hashMap isn't
  * empty.
+ *
+ * @author Fredrik Nymoen
+ * @version v1.0.0
  */
 public enum TrainOptions {
   GET_DEPARTURES, //shows all the train departures

@@ -8,7 +8,7 @@ import java.time.LocalTime;
  * information about the track, line, train number, destination, departure time and delay.
  *
  * @author Fredrik Nymoen
- * @version v1.5.0 (2023-11-28)
+ * @version v1.0.0
  */
 public class TrainDeparture {
 

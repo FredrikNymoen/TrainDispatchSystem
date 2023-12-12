@@ -4,7 +4,7 @@ package edu.ntnu.stud.utility;
  * This class contains ANSI codes for terminal output.
  *
  * @author Fredrik Nymoen
- * @version v1.5.0 (2023-11-28)
+ * @version v1.0.0
  */
 public class ColorPrint {
   /**

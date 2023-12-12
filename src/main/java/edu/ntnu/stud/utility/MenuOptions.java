@@ -2,6 +2,9 @@ package edu.ntnu.stud.utility;
 
 /**
  * This enum contains the options for the user on the main menu.
+ *
+ * @author Fredrik Nymoen
+ * @version v1.0.0
  */
 public enum MenuOptions {
   SHOW_DEPARTURES("1"), //shows all the train departures

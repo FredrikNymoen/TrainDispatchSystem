@@ -16,7 +16,7 @@ import java.util.Scanner;
  * application.
  *
  * @author Fredrik Nymoen
- * @version v1.5.0 (2023-11-28)
+ * @version v1.0.0
  * @see InputValidator
  * @see Printer
  * @see Station

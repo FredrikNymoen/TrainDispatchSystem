@@ -11,7 +11,7 @@ import java.time.format.DateTimeParseException;
  * time, delay, train number, line and destination.
  *
  * @author Fredrik Nymoen
- * @version v1.5.0 (2023-11-28)
+ * @version v1.0.0
  */
 public class InputValidator {
 

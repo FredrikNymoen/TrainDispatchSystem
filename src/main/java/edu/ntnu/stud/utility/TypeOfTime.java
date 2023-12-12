@@ -2,6 +2,9 @@ package edu.ntnu.stud.utility;
 
 /**
  * This enum contains the different types of time that the user can set.
+ *
+ * @author Fredrik Nymoen
+ * @version v1.0.0
  */
 public enum TypeOfTime {
   DEPARTURE_TIME("departure time"), //the time the train is supposed to depart

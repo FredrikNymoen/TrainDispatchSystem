@@ -3,6 +3,9 @@ package edu.ntnu.stud.utility;
 /**
  * This enum contains the different responses that the validation methods can return. The validation
  * methods are in the class Validation, and they check if the user input is valid.
+ *
+ * @author Fredrik Nymoen
+ * @version v1.0.0
  */
 public enum ValidationResponses {
   VALID(""), //the input is valid
@@ -20,7 +23,7 @@ public enum ValidationResponses {
   TOO_MANY_CHARACTERS_IN_LINE(
       "The line cannot be longer than 4 characters"), //error message for line
   INVALID_LINE("The line can only contain letters and numbers"), //error message for line
-  INVALID_TRACK_NUMBER("The track has to be a number between 0 and 100"), //error message for track
+  INVALID_TRACK_NUMBER("The track has to be a number between 1 and 100"), //error message for track
   INVALID_TIME_FORMAT(
       "The time must be in HH:MM format (hours 0-23, minutes 0-59)."), // time format error message
   TIME_BEFORE_CURRENT_TIME("The time cannot be before the current time"), //error message for time

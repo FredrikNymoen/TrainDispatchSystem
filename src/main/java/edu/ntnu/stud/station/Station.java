@@ -11,7 +11,7 @@ import java.util.Iterator;
  * Station class is responsible for containing the train departures and the current time.
  *
  * @author Fredrik Nymoen
- * @version v1.5.0 (2023-11-28)
+ * @version v1.0.0
  * @see TrainDeparture
  */
 public class Station {
