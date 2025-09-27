@@ -1,12 +1,22 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-24ddc0f5d75046c5622901739e7c5dd533143b0c8e959d652212380cedb1ea36.svg)](https://classroom.github.com/a/sT7H9ZJB)
-# Portfolio project IDATA1003 - 2023
-This file uses Mark Down syntax. For more information see [here](https://www.markdownguide.org/basic-syntax/).
+# Train Dispatch System
 
-STUDENT NAME = "Fredrik Nymoen"  
+A comprehensive train departure management system built in Java that provides real-time tracking and management of train departures at a railway station.
 
-## Project description
+![Train Dispatch System](images/trainDispatchSystem.png)
 
-This project involved developing a train departure system. It includes functionality such as displaying train departures, adding new departures, assigning tracks to departures, recording delays, searching for departures by train number, searching for departures by destination, and updating the time. The system has some limitations: supporting only one station and handling time within a single day.
+## Features
+
+- **Display train departures** - View all scheduled departures in a clear, organized format
+- **Add new departures** - Register new train departures with destination, departure time, and train details
+- **Track assignment** - Assign and manage platform tracks for departures
+- **Delay management** - Record and track delays for departures
+- **Search functionality** - Find departures by train number or destination
+- **Time management** - Update system time and handle time-based operations
+- **Interactive CLI** - User-friendly command-line interface with menu-driven navigation
+
+The system is designed for single-station operations and handles scheduling within a 24-hour period.
+
+*Developed as a portfolio project for IDATA1003 Programming 1 at NTNU (2023)*
 
 ## Project structure
 Maven project with the following structure:
@@ -40,10 +50,6 @@ src
             └── userinterface
                 └── InputValidatorTest.java
 ```
-
-
-## Link to repository
-https://github.com/NTNU-BIDATA-IDATG1003-2023/mappe-idatg1003-traindispatchsystem-FredrikNymoen
 
 ## How to run the project
 
